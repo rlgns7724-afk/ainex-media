@@ -10,3 +10,4 @@
 - 2026-11-27 penny-drop | [과학 what-if] 빌딩에서 떨어진 동전, 사람을 죽일 수 있을까 | 출처: 버지니아대 Bloomfield(사이언티픽 아메리칸·라이브사이언스·UVA Today), NASA GPM, 위스콘신대 SSEC
 - 2026-11-28 mars-orbiter-units | 천억 원 화성 탐사선을 떨어뜨린 범인, 단위 하나였다 | 출처: NASA 안전 보고서(2009), IEEE 스펙트럼(1999), 기네스 세계기록
 - 2026-11-28 lightning-survive-v2 | [과학 what-if] 번개 맞은 10명 중 9명이 사는 이유 | 출처: 미국 기상청(NWS), 캐나다 환경기후변화부, 위스콘신대 SSEC, BBC 사이언스 포커스(Cooper)
+- 2026-11-30 tacoma-bridge | 시속 60km 바람에 무너진 다리, 범인은 깎아 낸 5.2m | 출처: 워싱턴주 교통부(WSDOT) 타코마 다리 역사, 미국물리학회(APS News 2016), 브리태니커
