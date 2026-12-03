@@ -34,13 +34,17 @@ bash /home/claude/ainex-media/toolkit/setup.sh
 - 약 17~19줄, 290~320음절(≈52~60초). "그런데 말이죠,"는 단독 줄. 마지막 줄은 마지막 단어에서 뒤집으며 딱 끝난다(예: "…바로 이 갈색 페인트입니다.").
 - **훅 점수제(2026-11-26 추가):** 첫 문장 후보를 `toolkit/tools/ytagent/hooks.json`의 21가지 공식(숫자 충격 The Statistic, 통념 뒤집기 Contrarian Flip, 불가능해 보이는 주장 The Impossible Claim, 질문 The Question 등)에서 서로 다른 공식으로 5개 쓴 뒤 `python3 toolkit/tools/ytagent/hookscore_ko.py hooks.txt`로 점수를 매긴다. 1위를 쓰되 약점 항목이 40 이하면 그 부분(보통 숫자 넣기)을 고쳐 다시 매긴다. 보고 때 고른 훅의 공식 이름과 점수를 한 줄로 적는다.
 
+- **길이 미리 재기(2026-12-04 추가):** TTS 생성 전에 대본(태그 포함 그대로)을 `script.txt`로 저장하고 `python3 toolkit/tools/ko_time.py script.txt --min 50 --max 62`(과학 what-if는 `--min 60 --max 85`)를 돌린다. 종료 코드 1(범위 밖)이면 생성하지 말고 대본을 고쳐 다시 잰다. 첫 줄 3초 초과 경고가 나오면 훅을 줄인다. TTS 후 `--calib 실제초`로 실제 속도를 보고 5.4에서 크게 벗어나면 LOG.md에 적는다.
+
 ## 4. TTS (ElevenLabs 커넥터)
 - `creative_generate_speech`: model_id `eleven_v4`, voice_id `ZZ4xhVcc83kZBfNIlIIz`(Manbo), generations_count 1.
-- `creative_get_generations`로 full_res_url을 받아 `curl -o narr.mp3` (elevenlabsusercontent.com 허용됨). 다시 생성하지 않는다.
+- `creative_get_generations`로 full_res_url을 받아 `curl -o narr_raw.mp3` (elevenlabsusercontent.com 허용됨; 원본 보관, §5에서 쉼을 줄여 narr.mp3를 만든다). 다시 생성하지 않는다.
 
 ## 5. 타이밍
 ```bash
 W=/home/claude/<slug>; mkdir -p $W/out $W/chk; cd $W
+python3 /home/claude/ainex-media/toolkit/tools/tighten.py narr_raw.mp3 narr.mp3 --over 0.40 --keep 0.25 --protect <일부러 둔 쉼 초,…>   # 2026-12-04: 받은 파일을 narr_raw.mp3로 저장 후 긴 쉼만 줄임
+# --protect: "그런데 말이죠," 뒤 쉼과 마지막 반전 직전 쉼 시각(silencedetect로 확인)은 남긴다. 줄인 뒤 길이가 50초 아래로 떨어지면 --keep 0.30으로 다시.
 ffmpeg -y -i narr.mp3 -ar 16000 -ac 1 n16.wav
 ffmpeg -i n16.wav -af silencedetect=noise=-35dB:d=0.18 -f null - 2>&1 | grep -o "silence_\(start\|end\): [0-9.]*" | paste - - | awk '{printf "%.2f,", ($2+$4)/2}'
 python3 /home/claude/ainex-media/toolkit/tools/asr_ts.py n16.wav /home/claude/asr/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17 tokens.json "<쉼표로 이은 무음 중간값>"
