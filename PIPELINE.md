@@ -96,7 +96,7 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 - 공개 링크: `https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일명>` (파일명은 영문·숫자만).
 
 ## 11. 예약 (Metricool 커넥터)
-- blogId `8250564`, 시간대 Asia/Seoul. 그날 16:00 공개(이미 지났으면 다음 날 16:00).
+- blogId `8250564`, 시간대 Asia/Seoul. (2026-12-06 변경: 하루 2편) 예약 칸은 매일 12:00·19:00. 지금 이후 유튜브 예약이 비어 있는 가장 빠른 칸에 넣는다.
 - 유튜브: youtubeData {title(앞 25자에 핵심, 끝에 #Shorts), type "short", privacy "public", tags 15개, category "EDUCATION", madeForKids false, isAiGeneratedContent false}. text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개).
 - **제목 검사(2026-11-26 추가):** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`를 돌려 ✗ 항목을 고친다(모바일 28자, 핵심어 앞 15자, 화면 제목과 같은 말 반복 금지, 막연한 말 금지, 숫자 하나).
 - 틱톡: 같은 시각 별도 게시물, tiktokData {title, isAigc true}, text = 캡션 2~3문장 + 해시태그 5개.
