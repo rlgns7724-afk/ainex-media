@@ -14,3 +14,4 @@
 - 2026-12-02 mosquito-rain | [과학 what-if] 50배 무거운 빗방울 맞은 모기가 사는 이유 | 출처: 조지아공대 Hu 연구팀(PNAS 2012, 조지아공대 보도자료), 사이언티픽 아메리칸, 디스커버, NPR
 - 2026-12-04 london-cholera | 500명 죽인 런던 콜레라, 범인은 기저귀 빤 물이었다 | 출처: 런던 박물관, 미국 CDC(MMWR 2004), UCLA 공중보건대학 존 스노 자료, 과학사연구소(Distillations), 브리태니커
 - 2026-12-06 water-run | [과학 what-if] 사람은 왜 물 위를 못 달릴까, 답은 달에 있다 | 출처: Minetti 외(PLoS ONE 2012, 밀라노대), Glasheen·McMahon(Nature 1996), 사이언티픽 아메리칸(2013 이그노벨상), 피직스월드(2024) | TTS 실측 70.3초→5.33자/초
+- 2026-12-06 comet-window | 56명 죽은 첫 제트기, 범인은 창문 모서리였다 | 출처: 미국 FAA(Lessons Learned, Comet 1), 영국 과학박물관 그룹(G-ALYP 동체 소장품), Aviation Safety Network, Engineers Ireland | TTS 원본 58.0초(5.39자/초), 쉼 다듬기 후 54.9초
