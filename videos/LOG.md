@@ -16,3 +16,4 @@
 - 2026-12-06 water-run | [과학 what-if] 사람은 왜 물 위를 못 달릴까, 답은 달에 있다 | 출처: Minetti 외(PLoS ONE 2012, 밀라노대), Glasheen·McMahon(Nature 1996), 사이언티픽 아메리칸(2013 이그노벨상), 피직스월드(2024) | TTS 실측 70.3초→5.33자/초
 - 2026-12-06 comet-window | 56명 죽은 첫 제트기, 범인은 창문 모서리였다 | 출처: 미국 FAA(Lessons Learned, Comet 1), 영국 과학박물관 그룹(G-ALYP 동체 소장품), Aviation Safety Network, Engineers Ireland | TTS 원본 58.0초(5.39자/초), 쉼 다듬기 후 54.9초
 - 2026-12-07 vacuum-helmet | [과학 what-if] 우주에서 헬멧 벗으면 15초, 범인은 산소였다 | 출처: 사이언티픽 아메리칸(Jay Buckey, NASA 1965 동물 실험), 라이브사이언스(NASA Kris Lehnhardt), 휴스턴대 Engines of Our Ingenuity(NASA 우주비행사 Michael Barratt) | TTS 원본 67.4초(5.28자/초), 쉼 다듬기 후 63.0초
+- 2026-12-07 chernobyl-scram | 체르노빌을 터뜨린 건 비상 정지 버튼이었다 | 출처: 세계원자력협회(WNA, 사고 경위 부록), 미국 원자력규제위원회(NRC Backgrounder), OECD 원자력기구(NEA Chernobyl Chapter I) | TTS 원본 55.8초(5.22자/초), 쉼 다듬기 후 52.9초
