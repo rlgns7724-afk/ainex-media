@@ -18,3 +18,4 @@
 - 2026-12-07 vacuum-helmet | [과학 what-if] 우주에서 헬멧 벗으면 15초, 범인은 산소였다 | 출처: 사이언티픽 아메리칸(Jay Buckey, NASA 1965 동물 실험), 라이브사이언스(NASA Kris Lehnhardt), 휴스턴대 Engines of Our Ingenuity(NASA 우주비행사 Michael Barratt) | TTS 원본 67.4초(5.28자/초), 쉼 다듬기 후 63.0초
 - 2026-12-07 chernobyl-scram | 체르노빌을 터뜨린 건 비상 정지 버튼이었다 | 출처: 세계원자력협회(WNA, 사고 경위 부록), 미국 원자력규제위원회(NRC Backgrounder), OECD 원자력기구(NEA Chernobyl Chapter I) | TTS 원본 55.8초(5.22자/초), 쉼 다듬기 후 52.9초
 - 2026-12-08 cat-fall | [과학 what-if] 고양이 32층 추락 생존, 통계가 속였다 | 출처: 미국수의사회지 JAVMA(1987, Whitney·Mehlhaff 132마리), 사이언티픽 아메리칸(생존자 편향), J Feline Med Surg(2004, Vnuk 외 119마리), PetMD | TTS 원본 69.8초(5.0자/초), 쉼 다듬기 후 65.9초
+- 2026-12-08 eastland-lifeboats | 844명 숨진 강 위 전복, 범인은 구명보트였다 | 출처: 브리태니커(Eastland disaster), 스미소니언 매거진, 미국 해안경비대(USCG Trident History), History.com | TTS 원본 59.4초(5.05자/초), 쉼 다듬기 후 55.3초
