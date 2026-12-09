@@ -19,3 +19,4 @@
 - 2026-12-07 chernobyl-scram | 체르노빌을 터뜨린 건 비상 정지 버튼이었다 | 출처: 세계원자력협회(WNA, 사고 경위 부록), 미국 원자력규제위원회(NRC Backgrounder), OECD 원자력기구(NEA Chernobyl Chapter I) | TTS 원본 55.8초(5.22자/초), 쉼 다듬기 후 52.9초
 - 2026-12-08 cat-fall | [과학 what-if] 고양이 32층 추락 생존, 통계가 속였다 | 출처: 미국수의사회지 JAVMA(1987, Whitney·Mehlhaff 132마리), 사이언티픽 아메리칸(생존자 편향), J Feline Med Surg(2004, Vnuk 외 119마리), PetMD | TTS 원본 69.8초(5.0자/초), 쉼 다듬기 후 65.9초
 - 2026-12-08 eastland-lifeboats | 844명 숨진 강 위 전복, 범인은 구명보트였다 | 출처: 브리태니커(Eastland disaster), 스미소니언 매거진, 미국 해안경비대(USCG Trident History), History.com | TTS 원본 59.4초(5.05자/초), 쉼 다듬기 후 55.3초
+- 2026-12-09 earth-stop | [과학 what-if] 지구가 멈추면 1600km 바람, 범인은 달 | 출처: NASA(2024, 달 조석 마찰 2.4ms/100년), Space.com, Astronomy, 라이브사이언스, 사이언티픽 아메리칸, ESRI(ArcUser, Fraczek) | TTS 원본 68.4초(4.8자/초), 쉼 다듬기 후 62.5초
