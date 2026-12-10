@@ -21,3 +21,4 @@
 - 2026-12-08 eastland-lifeboats | 844명 숨진 강 위 전복, 범인은 구명보트였다 | 출처: 브리태니커(Eastland disaster), 스미소니언 매거진, 미국 해안경비대(USCG Trident History), History.com | TTS 원본 59.4초(5.05자/초), 쉼 다듬기 후 55.3초
 - 2026-12-09 earth-stop | [과학 what-if] 지구가 멈추면 1600km 바람, 범인은 달 | 출처: NASA(2024, 달 조석 마찰 2.4ms/100년), Space.com, Astronomy, 라이브사이언스, 사이언티픽 아메리칸, ESRI(ArcUser, Fraczek) | TTS 원본 68.4초(4.8자/초), 쉼 다듬기 후 62.5초
 - 2026-12-09 chicago-fire | 300명 죽은 시카고 대화재, 범인은 소가 아니었다 | 출처: 미국 인구조사국(Census.gov, History and the Census 2021), 스미소니언 매거진, History.com(Carl Smith), 시카고 역사박물관 대화재 아카이브(greatchicagofire.org) | TTS 원본 60.0초(4.87자/초), 쉼 다듬기 후 55.5초 | 훅: 통념 뒤집기 81점
+- 2026-12-10 gravity-tunnel | [과학 what-if] 지구 뚫고 떨어지면 38분, 범인은 핵 | 출처: 미국 물리학 저널 AJP(2015, Klotz, McGill), 라이브사이언스, Phys.org, 웨더닷컴 | TTS 원본 68.4초(5.06자/초), 쉼 다듬기 후 64.3초 | 훅: 숫자 충격 81점
