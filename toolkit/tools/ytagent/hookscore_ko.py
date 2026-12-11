@@ -23,5 +23,5 @@ def score(h):
 if __name__ == "__main__":
     a = sys.argv[1:]
     hooks = [a[1]] if a[:1] == ["--hook"] else [l for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
-    for v, p, h in sorted(((*score(h), h) for h in hooks), reverse=True):
+    for v, p, h in sorted(((*score(h), h) for h in hooks), key=lambda x: x[0], reverse=True):
         weak = min(p, key=p.get); print(f"{v:3d}  {h}\n     약점: {weak}({p[weak]})  {json.dumps(p, ensure_ascii=False)}")

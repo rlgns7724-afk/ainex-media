@@ -24,3 +24,4 @@
 - 2026-12-10 gravity-tunnel | [과학 what-if] 지구 뚫고 떨어지면 38분, 범인은 핵 | 출처: 미국 물리학 저널 AJP(2015, Klotz, McGill), 라이브사이언스, Phys.org, 웨더닷컴 | TTS 원본 68.4초(5.06자/초), 쉼 다듬기 후 64.3초 | 훅: 숫자 충격 81점
 - 2026-12-10 halifax-explosion | 2000명 죽은 폭발, 눈을 앗아간 범인은 구경 | 출처: 브리태니커, 캐나다 공원청(Parks Canada), 캐나다 백과사전(The Canadian Encyclopedia), 미 해군연구소(USNI Naval History), History.com | TTS 원본 61.2초(5.07자/초), 쉼 다듬기 후 56.6초 | 훅: 질문 81점
 - 2026-12-11 woodpecker-brain | [과학 what-if] 딱따구리 135배 박치기, 비결은 작은 뇌 | 출처: 커런트 바이올로지(2022, 안트베르펜대 Van Wassenbergh), 사이언티픽 아메리칸, 스미스소니언 매거진, 사이언스데일리, 피직스 투데이 | TTS 원본 67.7초(4.98자/초), 쉼 다듬기 후 63.3초 | 훅: 질문 81점
+- 2026-12-11 johnstown-flood | 2,209명 삼킨 댐 붕괴, 범인은 물고기 철망 | 출처: 미국 국립공원청(NPS, South Fork Dam), 펜실베이니아 역사박물관위원회(PHMC), History.com(Erin Blakemore) | TTS 원본 58.0초(5.17자/초), 쉼 다듬기 후 54.6초 | 훅: 숫자 충격 81점 | 그림체: 레트로 포스터(styles2d retro)
