@@ -11,3 +11,4 @@ pip install -q --break-system-packages sherpa-onnx scipy numpy pillow >/dev/null
 M=/home/claude/asr/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
 if [ ! -f $M/model.onnx ]; then mkdir -p /home/claude/asr && cd /home/claude/asr && curl -sSL -o sv.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.tar.bz2 && tar xjf sv.tar.bz2 && rm sv.tar.bz2; fi
 echo "SETUP OK"
+fc-list | grep -q "Noto Sans CJK KR" || echo "경고: Noto Sans CJK KR 글꼴 없음 (retro 그림체 제목용)"

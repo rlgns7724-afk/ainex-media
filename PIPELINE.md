@@ -1,6 +1,6 @@
-# 에이넥스 2일 1쇼츠 자동 제작 절차
+# 에이넥스 1일 2쇼츠 자동 제작 절차
 
-2일에 한 번(짝수 날 10:13 KST, 2026-11-24 사용자 지시로 변경) 예약 작업이 이 문서를 따라 주제 선정 → 대본 → TTS → 3D/모션그래픽 영상 → 효과음 → 검수 → 예약까지 혼자 끝낸다.
+하루 2번(10:13, 20:13 KST, 2026-12-06 사용자 지시로 변경) 예약 작업이 이 문서를 따라 주제 선정 → 대본 → TTS → 2D 일러스트 영상 → 효과음 → 검수 → 예약까지 혼자 끝낸다.
 사용자에게 중간 승인을 받지 않는다(사용자 지시). 모든 메시지는 한국어로 쓴다.
 
 ## 0. 채널 규칙 (반드시 지킴)
@@ -10,7 +10,7 @@
 - 길이 50~62초(과학편은 60~85초). 큰 제목은 훅과 마지막에만(그 사이에는 위쪽에 작은 주제 띠를 고정, 6단계 참고). 자막(SRT) 없음, 배경음악 없음, 믹스 -14 LUFS(최종 파일 기준 -14±0.5, 부족하면 volume으로 보정; 2026-11-23 변경).
 - **두 시리즈를 번갈아 만든다(2026-11-23 사용자 지시).** `videos/LOG.md` 마지막 항목에 '[과학 what-if]'가 있으면 이번엔 역사 반전 '알고 보면 다른 사건'(아래 2~3단계 규칙), 없으면 과학 what-if '알고 보면 다른 과학'.
   - 과학 what-if: 대중문화·일상 소재의 물리·생물 질문(예: 스파이더맨 벽 타기). 출처는 논문·대학 보도자료·과학 매체 3개 이상. 대본은 질문 사다리: 상황 설정 → 다들 믿는 것 → "그런데 말이죠," → "그럼 ○○하면?"을 2~3번 → 한 줄 결론. 태그는 [curious] [serious] [pause] [sighs] [slowly] 중 4~5곳.
-  - 과학편 그림체도 기존 그림체를 쓴다(2026-11-23 사용자 지시: 회색+주황 wall_* 스타일은 쓰지 않음). 툰 3D 세트 + 2D 모션그래픽(예시 faa/nvda/glasses, 과학편 예시 wall2_*, 6단계 규칙 그대로). 큰 제목 윗줄은 '알고 보면 다른 과학'. LOG.md에 '[과학 what-if]'를 붙여 기록.
+  - **그림체(2026-12-11 사용자 지시: '각 주제에 맞게 저런 식으로'):** 툰 3D 대신 `toolkit/styles2d`의 2D 일러스트 그림체로 만든다. 과학 what-if = **모던 플랫 벡터(flat)**, 역사 반전 = **레트로 포스터(retro)**. 6단계 참고. 큰 제목 윗줄은 과학편 '알고 보면 다른 과학', 역사편 '알고 보면 다른 사건'. LOG.md에 과학편은 '[과학 what-if]'를 붙여 기록.
 - 출처는 1·2등급 언론·기관만. 출처끼리 숫자가 다르면 보수적으로 쓰거나 뺀다.
 - 정치 진영 다툼, 희생자 개인을 부각하는 이야기, 유족이 생존한 최근(약 30년 이내) 국내 참사는 피한다. 반전·웃음은 지어내지 않고 확인한 사실에서만 찾는다.
 - 결과물은 경량(crf 26)만 사용자에게 보낸다.
@@ -53,29 +53,27 @@ python3 /home/claude/onset.py tokens.json 단어1 단어2@시작초 ...   # 각 
 - `toolkit/tools/example_build_timeline.py`를 본떠 `build_timeline.py` 작성: L=(장면, [(자막 덩어리, 시작초)], 끝), KW(노란 강조어), cues. 출력은 `/home/claude/three3d/<slug>_timeline.json`, 작업 폴더에 `timeline.json`으로도 복사.
 - 자막 문구는 대본 문장 그대로(숫자는 아라비아 숫자로 표기).
 
-## 6. 화면 (Three.js 툰 + 2D 모션그래픽)
-- **위쪽 주제 띠(2026-11-26 추가):** 훅의 큰 제목이 사라진 뒤부터 마지막 큰 제목 전까지, 화면 맨 위(y≈150)에 작은 반투명 검정 띠 + 흰 글씨 40px로 짧은 주제(예: '스파이더맨 벽 타기의 진실')를 계속 띄운다. 중간에 들어온 시청자도 무슨 영상인지 알게 한다. 장면 태그 알약(y=300)과 겹치지 않게 한다.
-- **스프라이트 스태킹(선택):** 옛날 게임·자동차·픽셀 도시처럼 레트로 장면이 어울리면 `toolkit/three3d/sstack.html` 방식(픽셀 단면 여러 장을 같은 각도로 돌려 1픽셀씩 쌓기)을 한 장면에 섞어도 된다.
-- 예시: `toolkit/three3d/ff/faa_body.js` + `faa_over.js`(공항·땅속 케이블·레트로 PC 3D + 출발 안내판·레이더·달력·중고거래·돈 2D), `nvda_*`(무대·층 쌓기 3D + 주가 차트·신문 콜라주·인용 카드 2D), `glasses_*`(교실 종이인형 + 투명 분해).
-- 새 `<slug>_body.js`(3D 세트, MODE(t), state, KEYS 카메라, render3)와 `<slug>_over.js`(2D 화면들, overlays, chrome 제목·태그·출처, flashes, capOn, draw)를 작성.
-- 그림체는 장면에 맞게 여러 스킬을 골라 섞는다(사용자 지시). 시작 전에 쓸 스킬을 Skill 도구로 불러 읽는다.
-  - ainex-twist-history-toon: 툰 3D 마을 + 2D 종이인형 캐릭터, 세피아 회상, ◀◀/▶▶ 되감기 (역사 장면의 기본 뼈대)
-  - ainex-motion-graphics-10: 종이 콜라주·픽셀 레트로·키네틱 타이포·데이터 도시·네온 회로·투명 장치 분해·스케일 줌아웃·물리 연쇄 컷
-  - ainex-final-form-3d: 기계·구조물 부품이 붙는 3D, 지시선·흐름·문제/해결 인포그래픽
-  - ainex-lowpoly-3d-video: 이목구비 있는 로우폴리 사람, 근접 카메라·배경 흐림
-  - ainex-flat-illustration-video: 베이지 평면 인포그래픽(지도·도표·아이콘)
-  - ainex-code-motion-video, ainex-style-spec: 공통 렌더 방식과 자막·제목·출처 규격
-- 한 영상에 3~4가지 스타일을 섞되, 이 저장소의 페이지 구조(head.js + <slug>_body.js + over.js 앞부분 + <slug>_over.js, render3d.py)로 통합해 한 페이지에서 렌더한다.
-- 장면마다 스타일을 바꾼다: 키네틱 타이포 / 데이터 화면 / 3D 툰 세트 / 투명 분해 / 네온 회로 / 종이 콜라주. "그런데 말이죠"는 파란 화면 타이포.
-- 자막 띠(y≈1250) 근처 1150~1300에는 다른 글자를 두지 않는다. 출처 줄은 y=1700.
+## 6. 화면 (2D 일러스트 그림체, 2026-12-11 변경)
+- **그림체 고르기:** 과학 what-if → `flat`(모던 플랫 벡터: 어두운 남색 우주/실험실 배경, 선 없는 2~3단 명암, 빛무리, 입자). 역사 반전 → `retro`(레트로 포스터: 종이색 + 빨강·남색·겨자·갈색, 햇살, 망점, 거친 가장자리, 어긋난 인쇄, 종이 띠 전환). 견본: `toolkit/styles2d/flat.js`(달이 사라지면), `retro.js`(1919 당밀 홍수), 사용자가 마음에 들어 한 수준이 기준이다.
+- **구조:** `kit_common.js`(프레임·자막·큰 제목·주제 띠·장면 태그·출처·전환) + `kit_flat.js` 또는 `kit_retro.js`(색·필터·부품) + 영상마다 새로 쓰는 `<slug>_scenes.js`. 예시: `example_flat_scenes.js`, `example_retro_scenes.js`.
+- `<slug>_scenes.js`에 정할 것: `TITLE1, TITLE2, TOPIC, SOURCE, TAGS{장면:태그}, SCN{장면이름: (lt, t, dur) => SVG 문자열}`. 장면 이름은 timeline.json의 scenes 이름과 같게. lt=장면 안 시간, t=전체 시간.
+- **부품** (그대로 쓰거나 고쳐 쓰고, 주제에 필요한 사물은 같은 그림체 규칙으로 새로 그린다):
+  - flat `F.`: space, lab, glow, blob, earth, moon(dissolve), astronaut(point|wave|float), person(stand|point|shrug|think|shock, 머리 short|bob|bun, glasses), bigNum, card, arrow, bars
+  - retro `P.`: paper, sunburst, sun, skyline, ground, figure(run|stand|point|lift|fall, 모자 cap|top|bowler), newspaper, stamp, bigNum, factory, ship, waves, fire
+- **그림 규칙:** 한 장면에 주인공 사물 1개를 크게 + 배경 2~3겹(먼 배경·중간·앞) + 움직임 2가지 이상(떠다님·회전·입자·숫자 팝 등). 사람은 얼굴을 자세히 그리지 않는다(flat은 점 눈, retro는 실루엣). 실존 인물·캐릭터를 닮게 그리지 않는다. 숫자·연도는 bigNum으로 크게.
+- "그런데 말이죠" 장면 이름은 `but`으로 한다(자막을 끄고 큰 글자로 보여 줌). flat은 파란 화면, retro는 빨간 햇살 화면.
+- 자막 띠(y≈1250) 근처 1150~1300에는 다른 글자를 두지 않고, 주인공 사물이 자막에 가리지 않게 배치한다. 출처 줄 y=1700, 주제 띠 y≈150, 장면 태그 y=300.
+- 큰 제목은 훅 장면과 마지막 장면에서만 kit가 자동으로 띄운다(cues.titleOff로 훅 제목 끄는 시각 조정 가능).
 ```bash
-cd /home/claude/three3d && python3 mkpage.py <slug>
-rm -f probe/*.png; PAGE=<slug>.html python3 render3d.py probe 1 4 8 ... (20장 정도)
-python3 /home/claude/clock/sheet.py $W/chk/s1.png 1 4 8 ...   # Read로 확인 → 겹침·구도 수정 반복
+S=/home/claude/ainex-media/toolkit/styles2d
+python3 $S/mkpage2d.py flat $W/<slug>_scenes.js $W/timeline.json $W/page.html     # 역사편은 retro
+python3 $S/render2d.py $W/page.html probe $W/chk 1 4 8 ...   (장면마다 1~2장, 20장 정도)
+python3 /home/claude/clock/sheet.py $W/chk/s1.png ...   # 또는 ffmpeg hstack으로 묶어 Read로 확인 → 겹침·구도 수정 반복
 ```
 
 ## 7. 렌더 (조각 단위, 이어 하기 가능)
-- 작업 공간이 중간에 재시작될 수 있으므로 긴 백그라운드 렌더를 쓰지 않는다. 120프레임 조각으로 나눠 이미 있는 조각은 건너뛰고, `nproc`개(보통 2개) 작업자를 `timeout 540`으로 포그라운드 실행하고 조각이 다 찰 때까지 반복한다(`toolkit/tools/segrun.sh <slug> <총프레임> <폴더> <번호> <작업자수>`: 결과 파일을 .tmp로 쓰고 끝나면 mv). 다 모이면 concat. 렌더 중에는 probe를 돌리지 않는다.
+- 긴 백그라운드 렌더를 쓰지 않는다. `bash $S/segrun2d.sh $W/page.html <총프레임> $W/seg <번호> <작업자수>`를 `nproc`개(보통 2개) 작업자로 `timeout 540` 포그라운드 실행하고, 조각이 다 찰 때까지 반복한다(120프레임 조각, 있는 조각은 건너뜀, 프레임당 약 0.3~0.4초). 다 모이면 concat. 렌더 중에는 probe를 돌리지 않는다.
+- (참고) 예전 툰 3D 방식(`toolkit/three3d`, segrun.sh)은 사용자가 따로 요청할 때만 쓴다.
 
 ## 8. 효과음·믹스
 - `toolkit/tools/audio_base.py`를 복사한 뒤 put(...) 줄들을 추가(example_audio.py 참고). 장면 전환 whoosh, 숫자 thump, 팝업 pop, 반전 boom.
