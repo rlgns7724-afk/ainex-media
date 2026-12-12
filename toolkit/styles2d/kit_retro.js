@@ -2,6 +2,7 @@
 const RC = { paper: '#efdfbd', paper2: '#e4cfa4', red: '#c8392b', navy: '#1d2f4f', mustard: '#e3a63c', brown: '#3a1d10', brown2: '#6e3a1c', cream: '#f6ead0', green: '#3f6b4f', ink: '#14213d' };
 const RF = 'Noto Sans CJK KR';
 KIT.retro = {
+  mascotPal: { body: RC.navy, body2: RC.ink, belly: RC.cream, wing: RC.ink, face: RC.paper, eyeRing: RC.mustard, eye: RC.cream, pupil: RC.ink, beak: RC.red, perch: RC.red, mark: RC.red, markStroke: RC.ink, filter: 'rRough' },
   font: RF, weight: 900, kw: RC.mustard, capFill: RC.cream, capStroke: RC.ink, capSW: 13, capSize: 74,
   capBack: (w) => `<rect x="${-w / 2 - 34}" y="-74" width="${w + 68}" height="104" fill="${RC.navy}" opacity="0.92" filter="url(#rRough)"/>`,
   defs: `<pattern id="rHt" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6" cy="6" r="3" fill="${RC.navy}"/></pattern>

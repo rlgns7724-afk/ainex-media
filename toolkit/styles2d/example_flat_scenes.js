@@ -1,6 +1,7 @@
 // 예시: 과학편(플랫 벡터). 장면 이름은 timeline.json의 scenes[].name과 같아야 한다.
 const TITLE1 = '알고 보면 다른 과학', TITLE2 = '달이 사라지면?', TOPIC = '달이 사라지면 생기는 일', SOURCE = '출처: NASA, 사이언티픽 아메리칸';
 const TAGS = { tide: '밀물·썰물', but: '' };
+const MASCOT = { hook: 'point', tide: 'think', but: 'shock', outro: 'idle' };
 const SCN = {
   hook: (lt, t) => F.space(t, 11) + F.moon(780, 760, 170, t, { dissolve: 1 }) + F.earth(540, 2350, 960, t, 'eh') + F.astronaut(330, 1050 + 40, 1.5, t, 'point'),
   tide: (lt, t) => F.lab(t, 3) + F.person(300, 1500, 1.5, t, lt < 1.5 ? 'point' : 'shrug', { hairStyle: 'bob', glasses: true, shirt: '#ff8a5b' })

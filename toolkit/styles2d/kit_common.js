@@ -39,6 +39,8 @@ function chrome(t) {
   const [sc] = sceneAt(t); const tag = TAGS && TAGS[sc.name];
   if (tag && ta <= 0) s += STYLE.tag(tag, pop(t, sc.start + .05));
   if (sc.name !== 'but') s += caption(t);
+  const mp = (typeof MASCOT !== 'undefined' && MASCOT[sc.name]) || 'idle';
+  if (mp !== 'off' && STYLE.mascotPal) s += mascot(t, mp);
   if (SOURCE) s += T(SOURCE, 540, 1700, 28, STYLE.srcFill || '#fff', { stroke: STYLE.srcStroke || '#000', sw: 5, weight: 400 });
   return s;
 }
@@ -53,3 +55,38 @@ function frame(t) {
 }
 // 숫자 카운트업 (예: count(lt, 0.2, 1.2, 0, 1600) → '1,600')
 function count(lt, a, b, v0, v1, dec = 0) { const v = lerp(v0, v1, E.out(pr(lt, a, b))); return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+
+// ---------- 에이넥스 마스코트 '넥스'(부엉이) ----------
+// 매 영상 오른쪽 아래에 앉아 장면마다 반응한다. scenes 파일에서 MASCOT = {장면이름: 'idle'|'shock'|'think'|'point'|'off'}
+// (정하지 않은 장면은 idle). 그림체 색은 STYLE.mascotPal.
+function mascot(t, pose = 'idle', x = 905, y = 1585, sc = 1) {
+  const C = STYLE.mascotPal, k = pose === 'shock' ? 1.15 : 1;
+  const bob = pose === 'shock' ? -Math.abs(Math.sin(t * 14)) * 6 : Math.sin(t * 2.2) * 4;
+  const blink = pose !== 'shock' && (t % 3.3) < 0.12;
+  const look = pose === 'think' ? [-4, -6] : pose === 'point' ? [-6, -2] : [Math.sin(t * 0.7) * 2, 0];
+  let s = `<g transform="translate(${x} ${y + bob}) scale(${sc})" ${C.filter ? `filter="url(#${C.filter})"` : ''}>`;
+  s += `<ellipse cx="0" cy="92" rx="86" ry="12" fill="#000" opacity="0.25"/>`;
+  s += `<rect x="-96" y="70" width="192" height="22" rx="8" fill="${C.perch}"/>`;
+  // 몸
+  s += `<path d="M-62 70 C-80 20 -76 -50 -40 -78 L-30 -104 L-12 -82 Q0 -86 12 -82 L30 -104 L40 -78 C76 -50 80 20 62 70 Z" fill="${C.body}"/>`;
+  s += `<path d="M0 -84 Q12 -86 40 -78 C76 -50 80 20 62 70 L20 70 Q46 0 0 -84Z" fill="${C.body2}"/>`;
+  s += `<ellipse cx="0" cy="26" rx="40" ry="42" fill="${C.belly}"/>`;
+  [[-14, 6], [10, 12], [-6, 30], [14, 38], [-16, 48]].forEach(([a, b]) => s += `<path d="M${a - 7} ${b} q7 7 14 0" fill="none" stroke="${C.body2}" stroke-width="3" stroke-linecap="round" opacity="0.6"/>`);
+  // 날개
+  const wl = pose === 'shock' ? `M-58 -10 Q-104 -50 -96 -86 Q-74 -50 -50 -30Z` : `M-58 -14 Q-82 20 -66 58 Q-50 30 -46 -6Z`;
+  const wr = pose === 'point' ? `M56 -16 Q96 -40 ${120 + Math.sin(t * 5) * 3} -86 Q102 -40 52 6Z` : pose === 'shock' ? `M58 -10 Q104 -50 96 -86 Q74 -50 50 -30Z` : pose === 'think' ? `M56 -14 Q74 -30 34 -42 Q60 -6 48 4Z` : `M58 -14 Q82 20 66 58 Q50 30 46 -6Z`;
+  s += `<path d="${wl}" fill="${C.wing}"/><path d="${wr}" fill="${C.wing}"/>`;
+  // 얼굴판 + 눈
+  s += `<path d="M-50 -46 Q-26 -70 0 -48 Q26 -70 50 -46 Q50 -12 0 -10 Q-50 -12 -50 -46Z" fill="${C.face}"/>`;
+  [-24, 24].forEach(ex => {
+    s += `<circle cx="${ex}" cy="-40" r="${19 * k}" fill="${C.eyeRing}"/>`;
+    s += blink ? `<path d="M${ex - 12} -40 Q${ex} -32 ${ex + 12} -40" fill="none" stroke="${C.pupil}" stroke-width="4" stroke-linecap="round"/>`
+      : `<circle cx="${ex}" cy="-40" r="${13 * k}" fill="${C.eye}"/><circle cx="${ex + look[0]}" cy="${-40 + look[1]}" r="${pose === 'shock' ? 4 : 7}" fill="${C.pupil}"/><circle cx="${ex + look[0] - 3}" cy="${-44 + look[1]}" r="2.5" fill="#fff"/>`;
+  });
+  s += `<path d="M-7 -26 L7 -26 L0 -12Z" fill="${C.beak}"/>`;
+  s += `<path d="M-20 70 l-6 10 M-12 70 l0 11 M12 70 l0 11 M20 70 l6 10" stroke="${C.beak}" stroke-width="5" stroke-linecap="round"/>`;
+  // 반응 기호
+  if (pose === 'shock') s += `<g transform="translate(70 -120)">${T('!', 0, 0, 76, C.mark, { stroke: C.markStroke, sw: 8 })}</g>`;
+  if (pose === 'think') { const q = Math.sin(t * 3) * 4; s += `<g transform="translate(-78 ${-118 + q})">${T('?', 0, 0, 68, C.mark, { stroke: C.markStroke, sw: 8 })}</g>`; }
+  return s + `</g>`;
+}

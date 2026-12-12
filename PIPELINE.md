@@ -32,6 +32,7 @@ bash /home/claude/ainex-media/toolkit/setup.sh
 - 인사 없이 시작. 숫자는 소리 나는 대로 한글로(예: 천구백십구 년, 팔백만 리터).
 - 감정 태그는 4~5곳만: 훅 [intrigued], 전개 [building tension], 반전 직전 [serious], 마무리 [confident]. [slowly] [pause]는 쓰지 않는다.
 - 약 17~19줄, 290~320음절(≈52~60초). "그런데 말이죠,"는 단독 줄. 마지막 줄은 마지막 단어에서 뒤집으며 딱 끝난다(예: "…바로 이 갈색 페인트입니다.").
+- **댓글 유도 질문(2026-12-12 추가):** 반전 줄 바로 뒤에 짧은 질문 한 줄(15음절 안쪽)로 끝낸다. 시청자가 한 단어로 답할 수 있게 둘 중 하나를 고르게 한다(예: "여러분이라면 도망쳤을까요, 구경했을까요?", "큰 블랙홀, 작은 블랙홀, 어디로 가실래요?"). "댓글 남겨 주세요" 같은 부탁 말은 넣지 않는다. 마지막 장면 화면에도 같은 질문을 카드로 띄우고, 유튜브 설명란 첫 줄과 틱톡 캡션 끝에도 같은 질문을 넣는다.
 - **훅 점수제(2026-11-26 추가):** 첫 문장 후보를 `toolkit/tools/ytagent/hooks.json`의 21가지 공식(숫자 충격 The Statistic, 통념 뒤집기 Contrarian Flip, 불가능해 보이는 주장 The Impossible Claim, 질문 The Question 등)에서 서로 다른 공식으로 5개 쓴 뒤 `python3 toolkit/tools/ytagent/hookscore_ko.py hooks.txt`로 점수를 매긴다. 1위를 쓰되 약점 항목이 40 이하면 그 부분(보통 숫자 넣기)을 고쳐 다시 매긴다. 보고 때 고른 훅의 공식 이름과 점수를 한 줄로 적는다.
 
 - **길이 미리 재기(2026-12-04 추가):** TTS 생성 전에 대본(태그 포함 그대로)을 `script.txt`로 저장하고 `python3 toolkit/tools/ko_time.py script.txt --min 50 --max 62`(과학 what-if는 `--min 60 --max 85`)를 돌린다. 종료 코드 1(범위 밖)이면 생성하지 말고 대본을 고쳐 다시 잰다. 첫 줄 3초 초과 경고가 나오면 훅을 줄인다. TTS 후 `--calib 실제초`로 실제 속도를 보고 5.4에서 크게 벗어나면 LOG.md에 적는다.
@@ -61,6 +62,7 @@ python3 /home/claude/onset.py tokens.json 단어1 단어2@시작초 ...   # 각 
   - flat `F.`: space, lab, glow, blob, earth, moon(dissolve), astronaut(point|wave|float), person(stand|point|shrug|think|shock, 머리 short|bob|bun, glasses), bigNum, card, arrow, bars
   - retro `P.`: paper, sunburst, sun, skyline, ground, figure(run|stand|point|lift|fall, 모자 cap|top|bowler), newspaper, stamp, bigNum, factory, ship, waves, fire
 - **그림 규칙:** 한 장면에 주인공 사물 1개를 크게 + 배경 2~3겹(먼 배경·중간·앞) + 움직임 2가지 이상(떠다님·회전·입자·숫자 팝 등). 사람은 얼굴을 자세히 그리지 않는다(flat은 점 눈, retro는 실루엣). 실존 인물·캐릭터를 닮게 그리지 않는다. 숫자·연도는 bigNum으로 크게.
+- **마스코트 '넥스'(부엉이, 2026-12-12 추가):** 매 영상 오른쪽 아래(905,1585)에 kit가 자동으로 앉힌다. scenes 파일에 `const MASCOT = {장면: 'idle'|'shock'|'think'|'point'|'off'}`로 장면마다 반응을 정한다(훅은 shock 또는 point, 의문 제기는 think, "그런데 말이죠"는 shock, 반전 설명은 point, 마무리 질문은 think). 주인공 사물을 오른쪽 아래(x 780~1040, y 1440~1690)에 두지 않는다. 이 부분을 꼭 써야 하는 장면만 'off'.
 - "그런데 말이죠" 장면 이름은 `but`으로 한다(자막을 끄고 큰 글자로 보여 줌). flat은 파란 화면, retro는 빨간 햇살 화면.
 - 자막 띠(y≈1250) 근처 1150~1300에는 다른 글자를 두지 않고, 주인공 사물이 자막에 가리지 않게 배치한다. 출처 줄 y=1700, 주제 띠 y≈150, 장면 태그 y=300.
 - 큰 제목은 훅 장면과 마지막 장면에서만 kit가 자동으로 띄운다(cues.titleOff로 훅 제목 끄는 시각 조정 가능).

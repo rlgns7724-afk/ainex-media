@@ -1,6 +1,7 @@
 // 1. 모던 플랫 벡터 (과학 what-if 기본). 선 없음, 2~3단 명암, 빛무리, 은은한 입자.
 const FC = { navy: '#0d1330', navy2: '#1b2550', blue: '#3a7bff', sky: '#5fd0ff', teal: '#2fd3b0', yel: '#ffd27a', orange: '#ff8a5b', coral: '#f28c6b', pink: '#ff5f9e', purple: '#6a3fd1', white: '#eef2fb', grey: '#cfd6ea', ink: '#2b2f4a' };
 KIT.flat = {
+  mascotPal: { body: '#3a4fb8', body2: '#2c3d94', belly: '#cfe2ff', wing: '#2c3d94', face: '#eef2fb', eyeRing: '#ffd27a', eye: '#ffffff', pupil: '#1b2147', beak: '#ff8a5b', perch: '#5fd0ff', mark: '#ffd27a', markStroke: '#0b0f26' },
   font: 'Jua', weight: 400, kw: FC.yel, capFill: '#ffffff', capStroke: '#0b0f26', capSW: 12, capSize: 78,
   defs: `<linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a22"/><stop offset="0.55" stop-color="#121a4d"/><stop offset="1" stop-color="#1d2a6e"/></linearGradient>
     <linearGradient id="fLab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13234f"/><stop offset="1" stop-color="#0b1533"/></linearGradient>
