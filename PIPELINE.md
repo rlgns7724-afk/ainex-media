@@ -93,12 +93,15 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 ```
 - 공개 링크: `https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일명>` (파일명은 영문·숫자만).
 
-## 11. 예약 (Metricool 커넥터)
-- blogId `8250564`, 시간대 Asia/Seoul. (2026-12-06 변경: 하루 2편) 예약 칸은 매일 12:00·19:00. 지금 이후 유튜브 예약이 비어 있는 가장 빠른 칸에 넣는다.
-- 유튜브: youtubeData {title(앞 25자에 핵심, 끝에 #Shorts), type "short", privacy "public", tags 15개, category "EDUCATION", madeForKids false, isAiGeneratedContent false}. text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개).
-- **제목 검사(2026-11-26 추가):** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`를 돌려 ✗ 항목을 고친다(모바일 28자, 핵심어 앞 15자, 화면 제목과 같은 말 반복 금지, 막연한 말 금지, 숫자 하나).
-- 틱톡: 같은 시각 별도 게시물, tiktokData {title, isAigc true}, text = 캡션 2~3문장 + 해시태그 5개.
-- media = [공개 링크]. 응답의 plannerUrl을 기록.
+## 11. 예약 (Buffer 커넥터, 2026-12-12 변경)
+- Metricool 무료는 한 달 20건 한도라 12/11부터 게시가 실패해서 **Buffer(무료, 채널마다 동시 예약 10개, 월 총량 제한 없음)**로 바꿨다. Metricool에는 새로 예약하지 않는다.
+- organizationId `6b1d3df917cda70250298c40`(My organization), 시간대 Asia/Seoul. 채널 ID는 `list_channels`로 확인해서 쓴다(추측 금지).
+- 예약 칸은 매일 12:00·19:00. `list_posts`(status scheduled)로 유튜브 채널에 이미 잡힌 dueAt을 보고, 지금 이후 비어 있는 가장 빠른 칸을 고른다. **채널별 예약이 이미 10개면 예약하지 말고** 영상만 저장소에 올린 뒤 보고에 "대기열 가득, 수동 예약 필요"라고 적는다.
+- 영상 올리기: `upload_asset`(organizationId, url = raw.githubusercontent 공개 링크, name = 파일명.mp4) → status가 processing이면 `list_assets`로 ready까지 확인 → 같은 asset id를 유튜브·틱톡에 같이 쓴다.
+- 유튜브: `create_post` channelId=유튜브, schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개; 태그 15개는 설명란 마지막 줄에 쉼표 없이 #태그로), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27"(교육), privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
+- 틱톡: 같은 dueAt으로 별도 `create_post` channelId=틱톡, assets 같은 video id, text = 캡션 2~3문장 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
+- **제목 검사:** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`를 돌려 ✗ 항목을 고친다.
+- 응답의 post id와 dueAt을 보고에 적는다.
 
 ## 12. 보고
 - SendUserFile로 경량 영상 1개(status proactive) + 한국어 3~4줄: 주제, 반전 한 줄, 예약 시각, 사용 크레딧.
