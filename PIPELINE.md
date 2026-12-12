@@ -101,6 +101,7 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 - 유튜브: `create_post` channelId=유튜브, schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개; 태그 15개는 설명란 마지막 줄에 쉼표 없이 #태그로), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27"(교육), privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
 - 틱톡: 같은 dueAt으로 별도 `create_post` channelId=틱톡, assets 같은 video id, text = 캡션 2~3문장 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
 - **제목 검사:** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`를 돌려 ✗ 항목을 고친다.
+- **밀린 영상 먼저(2026-12-12):** `videos/BACKLOG.json`에 항목이 있으면 새 영상보다 먼저, 위에서부터 순서대로 빈 칸에 예약하고(같은 형식, 거기 적힌 제목·설명 사용) 예약한 항목은 파일에서 지운 뒤 커밋한다. 대기열 10개 한도를 넘기지 않는다.
 - 응답의 post id와 dueAt을 보고에 적는다.
 
 ## 12. 보고
