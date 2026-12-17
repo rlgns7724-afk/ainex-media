@@ -95,8 +95,8 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 ```
 - 공개 링크: `https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일명>` (파일명은 영문·숫자만).
 
-## 11. 예약 (Buffer 커넥터, 2026-12-12 변경)
-- Metricool 무료는 한 달 20건 한도라 12/11부터 게시가 실패해서 **Buffer(무료, 채널마다 동시 예약 10개, 월 총량 제한 없음)**로 바꿨다. Metricool에는 새로 예약하지 않는다.
+## 11. 예약 (Buffer + Metricool, 2026-12-17 변경)
+- Buffer(무료, 채널마다 동시 예약 10개, 유튜브는 24시간 2개 한도)와 Metricool(무료, 한 달 20건)을 나눠 쓴다. 틱톡은 Buffer로만 올린다.
 - organizationId `6b1d3df917cda70250298c40`(My organization), 시간대 Asia/Seoul. 채널 ID는 `list_channels`로 확인해서 쓴다(추측 금지).
 - **유튜브 우선(2026-12-17 사용자 지시).** 모든 영상은 반드시 유튜브에 올린다. 틱톡은 유튜브와 **같은 날짜·시각**에 맞춰 올리고, 유튜브보다 먼저 올리지 않는다(유튜브 자리가 없으면 틱톡도 기다린다).
 - **유튜브 자리(무료 한도):** ① Buffer 12:00 — 하루 1개만(24시간 2개 한도라 붙이면 실패), 채널 대기열 10개까지. ② Metricool 19:00 — 한 달 20건까지(유튜브만, 틱톡은 Metricool에 안 올림), `getScheduledPosts`로 그 달 Metricool 유튜브 글 수(게시됨+예약)를 세서 판단. 2026년 12월은 이미 꽉 참.
@@ -104,6 +104,10 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 - **대기 목록 `videos/BACKLOG.json`:** 쓸 수 있는 유튜브 자리가 지금부터 14일 안에 없으면 영상 정보(file, url, youtube{title,text,tags}, tiktok{title,text})를 이 파일 끝에 넣고 커밋한다. **매 실행 처음에** 이 목록을 위에서부터 빈 자리에 예약하고(위 규칙대로 유튜브+틱톡 같은 시각), 예약한 항목은 지운다.
 - **제작 쉬기:** 대기 목록을 채운 뒤에도 3편 이상 남아 있으면 이번 실행은 새 영상을 만들지 않는다(크레딧 절약). 보고는 "유튜브 대기 n편이라 이번 제작은 쉼" 한 줄만.
 - 예약 뒤 Buffer `list_posts`로 status error인 유튜브 글이 있으면 `edit_post`(customScheduled)로 빈 12:00 자리에 다시 잡고, 같은 영상의 틱톡 글도 같은 시각으로 옮긴다.
+- Buffer 영상 올리기: `upload_asset`(organizationId, url = raw 공개 링크, name = 파일명.mp4) → processing이면 `list_assets`로 ready 확인 → 같은 asset id를 유튜브·틱톡에 같이 쓴다.
+- Buffer 유튜브: `create_post` schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(첫 줄 질문, 결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27", privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
+- Buffer 틱톡: 같은 dueAt으로 `create_post`, text = 캡션 2~3문장 + 질문 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
+- **제목 검사:** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`로 ✗ 항목을 고친다.
 - 응답의 post id와 dueAt을 보고에 적는다.
 
 ## 12. 보고
