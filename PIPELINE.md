@@ -1,6 +1,6 @@
-# 에이넥스 1일 1쇼츠 자동 제작 절차
+# 에이넥스 1일 2쇼츠 자동 제작 절차
 
-하루 1번(10:13 KST, 2026-12-17 사용자 지시: Buffer 무료 유튜브 한도 때문에 1일 1편으로 줄임) 예약 작업이 이 문서를 따라 주제 선정 → 대본 → TTS → 2D 일러스트 영상 → 효과음 → 검수 → 예약까지 혼자 끝낸다.
+하루 2번(10:13 = 점심편, 20:13 = 저녁편. 2026-12-17 사용자 지시: 점심은 Buffer, 저녁은 Metricool로 나눠 무료 한도를 피함) 예약 작업이 이 문서를 따라 주제 선정 → 대본 → TTS → 2D 일러스트 영상 → 효과음 → 검수 → 예약까지 혼자 끝낸다.
 사용자에게 중간 승인을 받지 않는다(사용자 지시). 모든 메시지는 한국어로 쓴다.
 
 ## 0. 채널 규칙 (반드시 지킴)
@@ -98,7 +98,10 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 ## 11. 예약 (Buffer 커넥터, 2026-12-12 변경)
 - Metricool 무료는 한 달 20건 한도라 12/11부터 게시가 실패해서 **Buffer(무료, 채널마다 동시 예약 10개, 월 총량 제한 없음)**로 바꿨다. Metricool에는 새로 예약하지 않는다.
 - organizationId `6b1d3df917cda70250298c40`(My organization), 시간대 Asia/Seoul. 채널 ID는 `list_channels`로 확인해서 쓴다(추측 금지).
-- **예약 칸은 매일 12:00 하나(2026-12-17 변경).** Buffer 무료는 유튜브 쇼츠를 24시간에 2개까지만 올리고, 12:00·19:00처럼 붙여 두면 실패한다(실패한 시도도 한도에 걸림). `list_posts`(status scheduled)로 **채널별로 따로** 이미 잡힌 dueAt을 보고, 유튜브·틱톡 각각 지금 이후 비어 있는 가장 빠른 12:00 칸에 넣는다(두 채널 날짜가 달라도 됨). 같은 채널에 하루 2개를 잡지 않는다. 예약 뒤 `list_posts`로 status error인 유튜브 글이 있으면 그 글을 `edit_post`(customScheduled)로 비어 있는 가장 빠른 12:00 칸에 다시 잡는다. **채널별 예약이 이미 10개면 예약하지 말고** 영상만 저장소에 올린 뒤 보고에 "대기열 가득, 수동 예약 필요"라고 적는다.
+- **점심편·저녁편 나눠 올리기(2026-12-17 사용자 지시).** 10:13 실행 = **점심편(12:00)**, 20:13 실행 = **저녁편(19:00)**. 지금 KST 시각이 15시 전이면 점심편, 뒤면 저녁편.
+  - **점심편:** 유튜브·틱톡 모두 Buffer. 채널별로 따로, 지금 이후 비어 있는 가장 빠른 **12:00** 칸. Buffer 유튜브는 12:00 하나만 쓴다(무료 24시간 2개 한도, 붙여 두면 실패).
+  - **저녁편:** 틱톡은 Buffer로 비어 있는 가장 빠른 **19:00** 칸. 유튜브는 **Metricool**(blogId 8250564, Asia/Seoul, 유튜브만, 틱톡은 Metricool에 올리지 않음)로 비어 있는 가장 빠른 19:00 칸에 `createScheduledPost`(media = raw 공개 링크, providers [{network: youtube}], youtubeData {title, type "short", privacy "public", tags, category "EDUCATION", madeForKids false, isAiGeneratedContent false}, autoPublish true). **Metricool 무료는 한 달 20건**이라, 먼저 `getScheduledPosts`로 그 달(1일~말일) Metricool 유튜브 글 수(게시됨+예약)를 세서 20 이상이거나 예약 날짜의 달이 꽉 찼으면 유튜브는 건너뛰고 틱톡만 올린 뒤 보고에 "Metricool 월 한도로 저녁편 유튜브 생략"이라고 적는다. 2026년 12월은 이미 한도가 찼다.
+  - 같은 채널에 같은 날 같은 칸을 두 번 잡지 않는다. 예약 뒤 Buffer `list_posts`로 status error인 유튜브 글이 있으면 `edit_post`(customScheduled)로 비어 있는 가장 빠른 12:00 칸에 다시 잡는다.
 - 영상 올리기: `upload_asset`(organizationId, url = raw.githubusercontent 공개 링크, name = 파일명.mp4) → status가 processing이면 `list_assets`로 ready까지 확인 → 같은 asset id를 유튜브·틱톡에 같이 쓴다.
 - 유튜브: `create_post` channelId=유튜브, schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개; 태그 15개는 설명란 마지막 줄에 쉼표 없이 #태그로), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27"(교육), privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
 - 틱톡: 같은 dueAt으로 별도 `create_post` channelId=틱톡, assets 같은 video id, text = 캡션 2~3문장 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
