@@ -98,15 +98,12 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 ## 11. 예약 (Buffer 커넥터, 2026-12-12 변경)
 - Metricool 무료는 한 달 20건 한도라 12/11부터 게시가 실패해서 **Buffer(무료, 채널마다 동시 예약 10개, 월 총량 제한 없음)**로 바꿨다. Metricool에는 새로 예약하지 않는다.
 - organizationId `6b1d3df917cda70250298c40`(My organization), 시간대 Asia/Seoul. 채널 ID는 `list_channels`로 확인해서 쓴다(추측 금지).
-- **점심편·저녁편 나눠 올리기(2026-12-17 사용자 지시).** 10:13 실행 = **점심편(12:00)**, 20:13 실행 = **저녁편(19:00)**. 지금 KST 시각이 15시 전이면 점심편, 뒤면 저녁편.
-  - **점심편:** 유튜브·틱톡 모두 Buffer. 채널별로 따로, 지금 이후 비어 있는 가장 빠른 **12:00** 칸. Buffer 유튜브는 12:00 하나만 쓴다(무료 24시간 2개 한도, 붙여 두면 실패).
-  - **저녁편:** 틱톡은 Buffer로 비어 있는 가장 빠른 **19:00** 칸. 유튜브는 **Metricool**(blogId 8250564, Asia/Seoul, 유튜브만, 틱톡은 Metricool에 올리지 않음)로 비어 있는 가장 빠른 19:00 칸에 `createScheduledPost`(media = raw 공개 링크, providers [{network: youtube}], youtubeData {title, type "short", privacy "public", tags, category "EDUCATION", madeForKids false, isAiGeneratedContent false}, autoPublish true). **Metricool 무료는 한 달 20건**이라, 먼저 `getScheduledPosts`로 그 달(1일~말일) Metricool 유튜브 글 수(게시됨+예약)를 세서 20 이상이거나 예약 날짜의 달이 꽉 찼으면 유튜브는 건너뛰고 틱톡만 올린 뒤 보고에 "Metricool 월 한도로 저녁편 유튜브 생략"이라고 적는다. 2026년 12월은 이미 한도가 찼다.
-  - 같은 채널에 같은 날 같은 칸을 두 번 잡지 않는다. 예약 뒤 Buffer `list_posts`로 status error인 유튜브 글이 있으면 `edit_post`(customScheduled)로 비어 있는 가장 빠른 12:00 칸에 다시 잡는다.
-- 영상 올리기: `upload_asset`(organizationId, url = raw.githubusercontent 공개 링크, name = 파일명.mp4) → status가 processing이면 `list_assets`로 ready까지 확인 → 같은 asset id를 유튜브·틱톡에 같이 쓴다.
-- 유튜브: `create_post` channelId=유튜브, schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 4~5개; 태그 15개는 설명란 마지막 줄에 쉼표 없이 #태그로), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27"(교육), privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
-- 틱톡: 같은 dueAt으로 별도 `create_post` channelId=틱톡, assets 같은 video id, text = 캡션 2~3문장 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
-- **제목 검사:** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`를 돌려 ✗ 항목을 고친다.
-- **밀린 영상 먼저(2026-12-12):** `videos/BACKLOG.json`에 항목이 있으면 새 영상보다 먼저, 위에서부터 순서대로 빈 칸에 예약하고(같은 형식, 거기 적힌 제목·설명 사용) 예약한 항목은 파일에서 지운 뒤 커밋한다. 대기열 10개 한도를 넘기지 않는다.
+- **유튜브 우선(2026-12-17 사용자 지시).** 모든 영상은 반드시 유튜브에 올린다. 틱톡은 유튜브와 **같은 날짜·시각**에 맞춰 올리고, 유튜브보다 먼저 올리지 않는다(유튜브 자리가 없으면 틱톡도 기다린다).
+- **유튜브 자리(무료 한도):** ① Buffer 12:00 — 하루 1개만(24시간 2개 한도라 붙이면 실패), 채널 대기열 10개까지. ② Metricool 19:00 — 한 달 20건까지(유튜브만, 틱톡은 Metricool에 안 올림), `getScheduledPosts`로 그 달 Metricool 유튜브 글 수(게시됨+예약)를 세서 판단. 2026년 12월은 이미 꽉 참.
+- **자리 고르기:** 지금 이후 비어 있는 자리 중 가장 빠른 것(12:00 Buffer, 19:00 Metricool 중 쓸 수 있는 것)을 고른다. Metricool 형식: `createScheduledPost`(blogId 8250564, Asia/Seoul, media = raw 공개 링크, providers [{network: youtube}], youtubeData {title, type "short", privacy "public", tags, category "EDUCATION", madeForKids false, isAiGeneratedContent false}, autoPublish true). 틱톡은 Buffer로 같은 dueAt.
+- **대기 목록 `videos/BACKLOG.json`:** 쓸 수 있는 유튜브 자리가 지금부터 14일 안에 없으면 영상 정보(file, url, youtube{title,text,tags}, tiktok{title,text})를 이 파일 끝에 넣고 커밋한다. **매 실행 처음에** 이 목록을 위에서부터 빈 자리에 예약하고(위 규칙대로 유튜브+틱톡 같은 시각), 예약한 항목은 지운다.
+- **제작 쉬기:** 대기 목록을 채운 뒤에도 3편 이상 남아 있으면 이번 실행은 새 영상을 만들지 않는다(크레딧 절약). 보고는 "유튜브 대기 n편이라 이번 제작은 쉼" 한 줄만.
+- 예약 뒤 Buffer `list_posts`로 status error인 유튜브 글이 있으면 `edit_post`(customScheduled)로 빈 12:00 자리에 다시 잡고, 같은 영상의 틱톡 글도 같은 시각으로 옮긴다.
 - 응답의 post id와 dueAt을 보고에 적는다.
 
 ## 12. 보고
