@@ -1,0 +1,5 @@
+# 유튜브 직접 업로드 기록 (Zapier)
+| 날짜(UTC) | 파일 | YouTube id |
+|---|---|---|
+| 2026-12-18 00:22 | sultana | ZmQN0IBJxbo |
+| 2026-12-18 00:23 | 20261215_vasa-silence.mp4 | 0XXE5GCyZD8 |

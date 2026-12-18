@@ -95,21 +95,22 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 ```
 - 공개 링크: `https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일명>` (파일명은 영문·숫자만).
 
-## 11. 예약 (Buffer + Metricool, 2026-12-17 변경)
-- Buffer(무료, 채널마다 동시 예약 10개, 유튜브는 24시간 2개 한도)와 Metricool(무료, 한 달 20건)을 나눠 쓴다. 틱톡은 Buffer로만 올린다.
-- organizationId `6b1d3df917cda70250298c40`(My organization), 시간대 Asia/Seoul. 채널 ID는 `list_channels`로 확인해서 쓴다(추측 금지).
-- **유튜브 우선(2026-12-17 사용자 지시).** 모든 영상은 반드시 유튜브에 올린다. 틱톡은 유튜브와 **같은 날짜·시각**에 맞춰 올리고, 유튜브보다 먼저 올리지 않는다(유튜브 자리가 없으면 틱톡도 기다린다).
-- **유튜브 자리(무료 한도):** ① Buffer 12:00 — 하루 1개만(24시간 2개 한도라 붙이면 실패), 채널 대기열 10개까지. ② Metricool 19:00 — 한 달 20건까지(유튜브만, 틱톡은 Metricool에 안 올림), `getScheduledPosts`로 그 달 Metricool 유튜브 글 수(게시됨+예약)를 세서 판단. 2026년 12월은 이미 꽉 참.
-- **자리 고르기:** 지금 이후 비어 있는 자리 중 가장 빠른 것(12:00 Buffer, 19:00 Metricool 중 쓸 수 있는 것)을 고른다. Metricool 형식: `createScheduledPost`(blogId 8250564, Asia/Seoul, media = raw 공개 링크, providers [{network: youtube}], youtubeData {title, type "short", privacy "public", tags, category "EDUCATION", madeForKids false, isAiGeneratedContent false}, autoPublish true). 틱톡은 Buffer로 같은 dueAt.
-- **대기 목록 `videos/BACKLOG.json`:** 쓸 수 있는 유튜브 자리가 지금부터 14일 안에 없으면 영상 정보(file, url, youtube{title,text,tags}, tiktok{title,text})를 이 파일 끝에 넣고 커밋한다. **매 실행 처음에** 이 목록을 위에서부터 빈 자리에 예약하고(위 규칙대로 유튜브+틱톡 같은 시각), 예약한 항목은 지운다.
-- **제작 쉬기:** 대기 목록을 채운 뒤에도 3편 이상 남아 있으면 이번 실행은 새 영상을 만들지 않는다(크레딧 절약). 보고는 "유튜브 대기 n편이라 이번 제작은 쉼" 한 줄만.
-- 예약 뒤 Buffer `list_posts`로 status error인 유튜브 글이 있으면 `edit_post`(customScheduled)로 빈 12:00 자리에 다시 잡고, 같은 영상의 틱톡 글도 같은 시각으로 옮긴다.
-- Buffer 영상 올리기: `upload_asset`(organizationId, url = raw 공개 링크, name = 파일명.mp4) → processing이면 `list_assets`로 ready 확인 → 같은 asset id를 유튜브·틱톡에 같이 쓴다.
-- Buffer 유튜브: `create_post` schedulingType "automatic", mode "customScheduled", dueAt "YYYY-MM-DDT12:00:00+09:00", assets [{video:{id}}], text = 설명란(첫 줄 질문, 결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그), metadata.youtube {type "short", title(앞 25자에 핵심, 끝에 #Shorts), categoryId "27", privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}.
-- Buffer 틱톡: 같은 dueAt으로 `create_post`, text = 캡션 2~3문장 + 질문 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
-- **제목 검사:** 예약 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`로 ✗ 항목을 고친다.
-- 응답의 post id와 dueAt을 보고에 적는다.
+## 11. 올리기 (유튜브 = Zapier 직접 업로드, 틱톡 = Buffer 예약, 2026-12-18 변경)
+- **유튜브 우선.** 모든 영상은 유튜브에 먼저 올린다. 틱톡은 유튜브에 올라간 뒤의 시각으로만 예약한다(유튜브보다 먼저 나가면 안 됨).
+- **유튜브 업로드 (Zapier):** `execute_zapier_write_action` — selected_api `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`. params:
+  video = raw 공개 링크(`https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일>`, 커밋·푸시가 끝난 뒤), title(앞 25자에 핵심, 끝에 #Shorts), description(첫 줄 질문, 결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 — **실제 글을 그대로 넣는다. sha256: 같은 파일 참조 형식은 쓰지 않는다(실패함)**), tags(목록 10~15개), category_id "27", privacy_status "public", made_for_kids "false", notify_subscribers "true", default_language "ko", default_audio_language "ko".
+  - 바로 공개된다(publish_at 예약은 파트너 계정 전용이라 안 씀). 결과의 `id`(11자)와 privacyStatus public을 확인한다.
+  - **한 번만 부른다.** 실패 응답이 와도 같은 영상을 다시 올리기 전에 채널에 이미 올라갔는지 먼저 확인(중복 업로드 금지).
+  - Zapier 호출은 업로드에만 쓴다(조회·확인용 호출 금지 — 무료 한도 절약).
+- **유튜브 대기 목록 `videos/YT_QUEUE.json`:** 위에서부터 차례. **매 실행 처음에** 맨 위 1편을 위 방식으로 올리고, 올린 항목은 지우고 `videos/YT_DONE.md`에 날짜·파일·id를 한 줄 추가한다. 그다음 새 영상을 만들고 그것도 바로 올린다. (한 실행에 유튜브 최대 2편)
+  - 대기 목록 항목의 `tiktok_due`가 다음 실행 전에 오면 그 항목을 먼저 올린다.
+- **Zapier 한도:** 2027-01-05 전까지는 MCP 호출 무료. 그 뒤로는 무료 플랜 한 달 100작업(호출 1번 = 2작업 → 한 달 약 50번)이라 하루 2편을 못 버틴다. 2027-01-05부터는 하루 1편만 Zapier로 올리고, 나머지 1편은 Buffer 유튜브 12:00 자리(하루 1개, 대기열 10개)로 예약한다. Zapier가 한도 초과로 실패하면 그 영상은 YT_QUEUE.json 끝에 넣는다.
+- **틱톡 (Buffer):** organizationId `6b1d3df917cda70250298c40`, 시간대 Asia/Seoul, 틱톡 채널 `6b1d54ce5ead0a865da98af3`.
+  - `upload_asset`(url = raw 링크, name = 파일명) → processing이면 `list_assets`로 ready 확인 → `create_post` schedulingType "automatic", mode "customScheduled", dueAt = 유튜브 업로드 이후의 가장 빠른 빈 12:00 또는 19:00(지금 이후), text = 캡션 2~3문장 + 질문 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
+  - 틱톡 예약은 채널당 10개까지. 꽉 차면 다음 실행으로 미룬다.
+- **제목 검사:** 올리기 전에 `python3 toolkit/tools/ytagent/title_ko.py --title "<제목>" --hook "<화면 큰 제목>" --keyword "<핵심어>"`로 ✗ 항목을 고친다.
+- 유튜브 id·링크, 틱톡 post id·dueAt을 보고에 적는다.
 
 ## 12. 보고
-- SendUserFile로 경량 영상 1개(status proactive) + 한국어 3~4줄: 주제, 반전 한 줄, 예약 시각, 사용 크레딧.
+- SendUserFile로 경량 영상 1개(status proactive) + 한국어 3~4줄: 주제, 반전 한 줄, 유튜브 링크·틱톡 예약 시각, 사용 크레딧.
 - 실패하면 어디서 멈췄는지와 남은 일을 같은 방식으로 알린다.
