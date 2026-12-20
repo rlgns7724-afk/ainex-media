@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>오로라홈 AURORA HOME — 생활가전 수출 전문 제조 | 데모 시안</title>
+<meta name="description" content="공기청정기·무선청소기·가습기·에어프라이어 OEM/ODM 수출 전문 제조사. (에이넥스 웹 스튜디오 데모 시안)">
+<style>
+:root{
+  --ink:#10233a; --muted:#5d6b7e; --line:#e3e9f1; --soft:#f4f7fb; --white:#fff;
+  --brand:#0d3b66; --brand-2:#155a94; --accent:#ff6b3d; --accent-soft:#fff0e9; --mint:#e9f6f2; --teal:#0d7a6b;
+  --radius:16px; --shadow:0 14px 36px rgba(13,59,102,.10); --max:1180px;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.demo-ribbon{background:#101820;color:#dfe7f1;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo-ribbon strong{color:#ffb08f}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--brand)}
+.logo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:600;color:#22364f}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1.5px solid #c9d5e4;border-radius:999px;padding:3px;background:#fff}
+.lang button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s;font-size:15px}
+.btn:hover{transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(255,107,61,.28)}
+.btn-accent:hover{background:#ef5a2b}
+.btn-ghost{border-color:#c9d5e4;color:var(--brand);background:#fff}
+.btn-ghost:hover{border-color:var(--brand)}
+.burger{display:none;background:none;border:1.5px solid var(--line);border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--brand);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--brand)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.mobile-menu .m-cta{padding:16px 20px 20px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#eef5fb 0%,#ffffff 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:76px 0 66px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--teal);background:var(--mint);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,4.5vw,56px);line-height:1.14;letter-spacing:-.035em;margin:0 0 18px;font-weight:800;color:var(--brand)}
+.hero h1 .accent{color:var(--accent)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:540px;margin:0 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.trust span{font-size:12.5px;font-weight:700;color:#33506e;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px}
+.hero-art{position:relative}
+.hero-art .blob{position:absolute;inset:8% 4% auto auto;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe2d6,#ffd0bc 45%,#e9f6f2 100%);filter:blur(2px);z-index:0}
+.hero-art svg{position:relative;z-index:1;filter:drop-shadow(0 22px 30px rgba(13,59,102,.16))}
+.stats{background:var(--brand);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:26px 0}
+.stat b{display:block;font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em}
+.stat b em{font-style:normal;font-size:.55em;color:#ffb08f;margin-left:2px}
+.stat span{font-size:13.5px;color:#bcd3ea}
+
+section{padding:86px 0}
+.sec-head{max-width:720px;margin-bottom:42px}
+.sec-head .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:block}
+.sec-head h2{font-size:clamp(26px,3.1vw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 14px;color:var(--brand)}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.alt{background:var(--soft)}
+
+/* products */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.prod .art{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#f2f7fc,#e6f2f8)}
+.prod:nth-child(2) .art{background:linear-gradient(160deg,#fff3ee,#ffe6dc)}
+.prod:nth-child(3) .art{background:linear-gradient(160deg,#eef8f5,#dff1ec)}
+.prod:nth-child(4) .art{background:linear-gradient(160deg,#f3f1fb,#e7e3f8)}
+.prod .art svg{width:88%;height:88%}
+.prod .body{padding:20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.prod .model{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.prod h3{margin:0;font-size:17.5px;color:var(--brand)}
+.prod p{margin:0;font-size:14px;color:var(--muted)}
+.prod .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prod .chips span{font-size:12px;font-weight:700;background:#f0f5fa;color:#2c4a69;border-radius:6px;padding:3px 8px}
+
+/* spec table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table.spec{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+table.spec th,table.spec td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.spec thead th{background:var(--brand);color:#fff;font-size:13px;letter-spacing:.02em}
+table.spec tbody tr:nth-child(even){background:#fafcfe}
+table.spec tbody tr:last-child td{border-bottom:0}
+table.spec td:first-child{font-weight:800;color:var(--brand)}
+
+/* oem */
+.oem-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.oem-copy p{color:#3b4c61;font-size:16px;margin:0 0 16px}
+.oem-steps{display:grid;gap:14px}
+.oem-step{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;align-items:flex-start}
+.oem-step .num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.oem-step h3{margin:0 0 4px;font-size:16.5px;color:var(--brand)}
+.oem-step p{margin:0;font-size:14px;color:var(--muted)}
+.oem-visual{border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#0d3b66,#155a94);padding:26px;color:#fff}
+.oem-visual svg{width:100%;height:auto;margin-bottom:14px}
+.oem-visual p{margin:0;color:#c5d9ef;font-size:13.5px}
+
+/* certs */
+.cert-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cert{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 12px;text-align:center}
+.cert .mark{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--teal);font-size:13px}
+.cert b{display:block;font-size:14px;color:var(--brand)}
+.cert span{font-size:11.5px;color:var(--muted)}
+
+/* production */
+.prod-sec{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.line-list{display:grid;gap:18px;margin-top:24px}
+.line-list div{display:flex;gap:16px;align-items:baseline}
+.line-list b{font-size:26px;font-weight:800;color:var(--accent);min-width:88px;letter-spacing:-.02em}
+.line-list span{color:#3b4c61;font-size:15px}
+.factory{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.factory svg{width:100%;height:auto}
+
+/* contact */
+.contact-sec{background:linear-gradient(135deg,#0d3b66,#155a94);color:#fff}
+.contact-sec .sec-head h2{color:#fff}
+.contact-sec .sec-head p{color:#c5d9ef}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+.contact-list{display:grid;gap:14px}
+.contact-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.contact-item .dot{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(255,107,61,.25);display:flex;align-items:center;justify-content:center}
+.contact-item b{display:block;font-size:14.5px}
+.contact-item span{font-size:13.5px;color:#c5d9ef}
+form.inquiry{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:700;color:#22364f}
+.field label span{color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid #cfdae7;border-radius:10px;background:#fbfcfe}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 4px rgba(21,90,148,.14)}
+.field textarea{min-height:104px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:4px 0 18px}
+.consent input{margin-top:3px;width:17px;height:17px;flex:none}
+.form-note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:14px;font-weight:600}
+.form-msg.show{display:block;background:#e8f6ef;color:#0e7a4d;border:1px solid #b9e2cd}
+.form-msg.err{background:#fdecea;color:#a32117;border-color:#f2b8b3}
+
+footer.site{background:#0a1e33;color:#9fb4cf;font-size:14px;padding:44px 0 34px}
+footer.site .foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:26px}
+footer.site b{color:#fff;font-size:16px}
+footer.site .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px;line-height:1.7;color:#a8bcd6}
+footer.site .demo-note strong{color:#ffb08f}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;padding:56px 0 50px;gap:30px}
+  .hero-art{max-width:520px}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .oem-grid,.prod-sec,.contact-grid{grid-template-columns:1fr;gap:34px}
+  .cert-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:880px){
+  .nav-links,.nav-right .btn-accent{display:none}
+  .burger{display:inline-flex}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:18px 10px}
+}
+@media (max-width:600px){
+  .wrap{width:min(var(--max),100% - 32px)}
+  section{padding:60px 0}
+  .prod-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  form.inquiry{padding:22px}
+  .hero-actions .btn{flex:1 1 100%}
+  .line-list b{min-width:74px;font-size:22px}
+  .logo{font-size:18px}
+  .lang button{padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-ko="본문 바로가기" data-en="Skip to content">본문 바로가기</a>
+<div class="demo-ribbon" data-ko="이 페이지는 <strong>에이넥스 웹 스튜디오</strong>가 만든 업종별 <strong>데모 시안</strong>입니다 · 예시 기업 “오로라홈”의 정보는 모두 샘플 데이터입니다" data-en="This page is an industry <strong>demo mockup</strong> by <strong>Ainex Web Studio</strong> · “AURORA HOME” is a fictional sample company.">이 페이지는 <strong>에이넥스 웹 스튜디오</strong>가 만든 업종별 <strong>데모 시안</strong>입니다 · 예시 기업 “오로라홈”의 정보는 모두 샘플 데이터입니다</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="AURORA HOME">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0d3b66"/><path d="M8 24c4-10 16-10 20 0" fill="none" stroke="#ff9b7a" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="12" r="4" fill="#fff"/></svg>
+      <span data-ko="오로라홈" data-en="AURORA HOME" style="display:inline">오로라홈</span>
+      <span style="font-size:10px;letter-spacing:.14em;color:#5d6b7e;font-weight:700;display:block;line-height:1" data-ko="AURORA HOME" data-en="EST. 2008">AURORA HOME</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#products" data-ko="제품" data-en="Products">제품</a>
+      <a href="#oem" data-ko="OEM·ODM" data-en="OEM·ODM">OEM·ODM</a>
+      <a href="#certs" data-ko="인증" data-en="Certifications">인증</a>
+      <a href="#production" data-ko="생산" data-en="Production">생산</a>
+      <a href="#contact" data-ko="문의" data-en="Contact">문의</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" id="btnKo" aria-pressed="true" lang="ko">KO</button>
+        <button type="button" id="btnEn" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn-accent" href="#contact" data-ko="수출 문의" data-en="Export Inquiry">수출 문의</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" data-ko="제품" data-en="Products">제품</a>
+    <a href="#oem" data-ko="OEM·ODM" data-en="OEM·ODM">OEM·ODM</a>
+    <a href="#certs" data-ko="인증" data-en="Certifications">인증</a>
+    <a href="#production" data-ko="생산" data-en="Production">생산</a>
+    <a href="#contact" data-ko="문의" data-en="Contact">문의</a>
+    <div class="m-cta"><a class="btn btn-accent" href="#contact" style="width:100%" data-ko="수출 문의" data-en="Export Inquiry">수출 문의</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-ko="생활가전 OEM·ODM 수출 전문" data-en="Home Appliance OEM·ODM Manufacturer">생활가전 OEM·ODM 수출 전문</span>
+      <h1 data-ko="당신의 일상을 깨우는<br><span class='accent'>스마트 홈 가전</span>" data-en="Smart home appliances<br>that <span class='accent'>wake up your day</span>">당신의 일상을 깨우는<br><span class="accent">스마트 홈 가전</span></h1>
+      <p class="lead" data-ko="공기청정기·무선청소기·가습기·에어프라이어를 기획부터 인증, 양산, 선적까지. 25개국 바이어와 함께한 수출형 생활가전 제조사입니다." data-en="Air purifiers, cordless vacuums, humidifiers and air fryers — from concept to certification, mass production and shipment. A home appliance manufacturer trusted by buyers in 25 countries.">공기청정기·무선청소기·가습기·에어프라이어를 기획부터 인증, 양산, 선적까지. 25개국 바이어와 함께한 수출형 생활가전 제조사입니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#contact" data-ko="카탈로그 요청" data-en="Request Catalog">카탈로그 요청</a>
+        <a class="btn btn-ghost" href="#products" data-ko="제품 보기" data-en="View Products">제품 보기</a>
+      </div>
+      <div class="trust">
+        <span>CE</span><span>FCC</span><span>RoHS</span><span data-ko="KC 인증" data-en="KC Certified">KC 인증</span><span data-ko="ISO 9001" data-en="ISO 9001">ISO 9001</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <svg viewBox="0 0 480 420" role="img" aria-label="공기청정기와 무선청소기 일러스트">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e6f2"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a63"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient>
+        </defs>
+        <ellipse cx="240" cy="386" rx="170" ry="16" fill="#0d3b66" opacity=".08"/>
+        <!-- air purifier -->
+        <rect x="86" y="96" width="150" height="278" rx="34" fill="url(#g1)" stroke="#b9cde0" stroke-width="2"/>
+        <rect x="110" y="130" width="102" height="70" rx="16" fill="#0d3b66"/>
+        <circle cx="161" cy="165" r="18" fill="none" stroke="#7fd7c7" stroke-width="4" stroke-dasharray="6 5"/>
+        <g stroke="#c3d5e6" stroke-width="3" stroke-linecap="round"><path d="M116 232h90"/><path d="M116 250h90"/><path d="M116 268h90"/><path d="M116 286h90"/><path d="M116 304h90"/></g>
+        <circle cx="161" cy="346" r="9" fill="url(#g2)"/>
+        <!-- cordless vacuum -->
+        <g transform="translate(270 82) rotate(8 60 180)">
+          <rect x="40" y="30" width="44" height="200" rx="20" fill="url(#g1)" stroke="#b9cde0" stroke-width="2"/>
+          <rect x="48" y="20" width="28" height="26" rx="8" fill="#0d3b66"/>
+          <rect x="46" y="150" width="32" height="46" rx="8" fill="#7fd7c7"/>
+          <rect x="28" y="230" width="68" height="44" rx="14" fill="#0d3b66"/>
+          <rect x="36" y="268" width="52" height="12" rx="6" fill="url(#g2)"/>
+          <path d="M54 286l-8 44h24l-6-44" fill="#b9cde0"/>
+        </g>
+        <g fill="none" stroke="#ff8a63" stroke-width="3" stroke-linecap="round" opacity=".8">
+          <path d="M300 60c12-14 30-14 42 0"/><path d="M312 44c8-8 18-8 26 0"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>25<em data-ko="개국" data-en="+">개국</em></b><span data-ko="수출 국가" data-en="Export countries">수출 국가</span></div>
+      <div class="stat"><b>120<em data-ko="만 대" data-en="M+">만 대</em></b><span data-ko="연간 생산능력" data-en="Annual capacity">연간 생산능력</span></div>
+      <div class="stat"><b>48<em data-ko="건" data-en="+">건</em></b><span data-ko="특허·디자인 등록" data-en="Patents & designs">특허·디자인 등록</span></div>
+      <div class="stat"><b>18<em data-ko="년" data-en=" yrs">년</em></b><span data-ko="가전 제조 업력" data-en="In appliance manufacturing">가전 제조 업력</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">PRODUCT LINEUP</span>
+      <h2 data-ko="글로벌 시장에서 검증된 제품" data-en="Proven in global markets">글로벌 시장에서 검증된 제품</h2>
+      <p data-ko="각 제품은 OEM·ODM 모두 대응 가능하며, 수출 대상국의 인증에 맞춰 사양을 조정합니다. 아래 사양은 데모용 예시입니다." data-en="All models are available for OEM and ODM, with specifications tailored to each target market's certifications. Specifications below are sample data.">각 제품은 OEM·ODM 모두 대응 가능하며, 수출 대상국의 인증에 맞춰 사양을 조정합니다. 아래 사양은 데모용 예시입니다.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="prod reveal">
+        <div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="178" rx="66" ry="7" fill="#0d3b66" opacity=".08"/><rect x="52" y="24" width="96" height="150" rx="22" fill="#fff" stroke="#b9cde0" stroke-width="2"/><rect x="66" y="42" width="68" height="44" rx="10" fill="#0d3b66"/><circle cx="100" cy="64" r="12" fill="none" stroke="#7fd7c7" stroke-width="3" stroke-dasharray="4 4"/><g stroke="#c3d5e6" stroke-width="2.6" stroke-linecap="round"><path d="M68 104h64"/><path d="M68 116h64"/><path d="M68 128h64"/><path d="M68 140h64"/></g><circle cx="100" cy="160" r="6" fill="#ff6b3d"/></svg></div>
+        <div class="body">
+          <span class="model">AH-AP300</span>
+          <h3 data-ko="스마트 공기청정기" data-en="Smart Air Purifier">스마트 공기청정기</h3>
+          <p data-ko="HEPA13 필터 · 33㎡ · Wi-Fi 앱 제어" data-en="HEPA13 filter · 33㎡ · Wi-Fi app control">HEPA13 필터 · 33㎡ · Wi-Fi 앱 제어</p>
+          <div class="chips"><span data-ko="저소음 24dB" data-en="24dB quiet">저소음 24dB</span><span data-ko="필터 알림" data-en="Filter alert">필터 알림</span><span data-ko="실내 공기 표시" data-en="Air quality display">실내 공기 표시</span></div>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="180" rx="58" ry="7" fill="#0d3b66" opacity=".08"/><g transform="rotate(10 100 100)"><rect x="80" y="18" width="30" height="126" rx="15" fill="#fff" stroke="#b9cde0" stroke-width="2"/><rect x="86" y="28" width="18" height="18" rx="5" fill="#0d3b66"/><rect x="84" y="98" width="22" height="30" rx="6" fill="#7fd7c7"/><rect x="64" y="136" width="64" height="34" rx="11" fill="#0d3b66"/><rect x="72" y="158" width="48" height="9" rx="4" fill="#ff6b3d"/><path d="M88 170l-6 24h20l-5-24" fill="#b9cde0"/></g></svg></div>
+        <div class="body">
+          <span class="model">AH-VC710</span>
+          <h3 data-ko="무선 스틱청소기" data-en="Cordless Stick Vacuum">무선 스틱청소기</h3>
+          <p data-ko="흡입력 220AW · 배터리 60분 · 2.1kg" data-en="220AW suction · 60 min battery · 2.1kg">흡입력 220AW · 배터리 60분 · 2.1kg</p>
+          <div class="chips"><span data-ko="분리형 배터리" data-en="Removable battery">분리형 배터리</span><span data-ko="HEPA 배기" data-en="HEPA exhaust">HEPA 배기</span><span data-ko="LED 헤드" data-en="LED head">LED 헤드</span></div>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="180" rx="62" ry="7" fill="#0d3b66" opacity=".08"/><path d="M40 118c0-38 27-70 60-70s60 32 60 70c0 14-8 40-22 40H62c-14 0-22-26-22-40z" fill="#fff" stroke="#b9cde0" stroke-width="2"/><rect x="66" y="100" width="68" height="40" rx="12" fill="#dff1ec" stroke="#7fd7c7" stroke-width="2"/><path d="M100 92c-8 10-12 16-12 22a12 12 0 0024 0c0-6-4-12-12-22z" fill="#0d7a6b"/><g fill="#7fd7c7"><circle cx="72" cy="76" r="5"/><circle cx="94" cy="64" r="6"/><circle cx="118" cy="72" r="4"/><circle cx="132" cy="86" r="5"/></g><rect x="60" y="158" width="80" height="10" rx="5" fill="#0d3b66"/></svg></div>
+        <div class="body">
+          <span class="model">AH-HM220</span>
+          <h3 data-ko="가열식 스마트 가습기" data-en="Heated Smart Humidifier">가열식 스마트 가습기</h3>
+          <p data-ko="5.5L 대용량 · 100℃ 가열 살균 · 자동 습도" data-en="5.5L capacity · 100℃ steam sterilizing · auto humidity">5.5L 대용량 · 100℃ 가열 살균 · 자동 습도</p>
+          <div class="chips"><span data-ko="무소음" data-en="Quiet">무소음</span><span data-ko="취침 모드" data-en="Sleep mode">취침 모드</span><span data-ko="아로마 트레이" data-en="Aroma tray">아로마 트레이</span></div>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="180" rx="62" ry="7" fill="#0d3b66" opacity=".08"/><rect x="46" y="64" width="108" height="104" rx="24" fill="#fff" stroke="#b9cde0" stroke-width="2"/><rect x="62" y="48" width="76" height="34" rx="14" fill="#0d3b66"/><rect x="62" y="114" width="76" height="24" rx="10" fill="#e7e3f8"/><circle cx="100" cy="100" r="8" fill="#ff6b3d"/><rect x="62" y="150" width="76" height="8" rx="4" fill="#c9c2ec"/></svg></div>
+        <div class="body">
+          <span class="model">AH-AF500</span>
+          <h3 data-ko="대용량 에어프라이어" data-en="Large Air Fryer">대용량 에어프라이어</h3>
+          <p data-ko="5.5L · 1,700W · 디지털 터치 8프리셋" data-en="5.5L · 1,700W · digital touch, 8 presets">5.5L · 1,700W · 디지털 터치 8프리셋</p>
+          <div class="chips"><span data-ko="비스페놀프리" data-en="BPA-free">비스페놀프리</span><span data-ko="식기세척기 가능" data-en="Dishwasher safe">식기세척기 가능</span><span data-ko="논스틱 바스켓" data-en="Non-stick basket">논스틱 바스켓</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">SPECIFICATION</span>
+      <h2 data-ko="주요 모델 사양표" data-en="Key Model Specifications">주요 모델 사양표</h2>
+      <p data-ko="수출 국가별 전압·플러그·인증에 맞춰 커스터마이징합니다. (샘플 데이터)" data-en="Customized to each market's voltage, plug and certification. (Sample data)">수출 국가별 전압·플러그·인증에 맞춰 커스터마이징합니다. (샘플 데이터)</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="spec">
+        <thead>
+          <tr>
+            <th data-ko="모델명" data-en="Model">모델명</th>
+            <th data-ko="제품" data-en="Product">제품</th>
+            <th data-ko="정격전압" data-en="Rated Voltage">정격전압</th>
+            <th data-ko="소비전력" data-en="Power">소비전력</th>
+            <th data-ko="용량·사양" data-en="Capacity / Spec">용량·사양</th>
+            <th data-ko="인증" data-en="Certification">인증</th>
+            <th>MOQ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AH-AP300</td><td data-ko="공기청정기" data-en="Air Purifier">공기청정기</td><td>100–240V~</td><td>38W</td><td>33㎡ / HEPA13</td><td>CE, RoHS, KC</td><td>300</td></tr>
+          <tr><td>AH-VC710</td><td data-ko="무선청소기" data-en="Cordless Vacuum">무선청소기</td><td>25.2V DC</td><td>450W</td><td>220AW / 60분</td><td>CE, FCC, KC</td><td>200</td></tr>
+          <tr><td>AH-HM220</td><td data-ko="가습기" data-en="Humidifier">가습기</td><td>220–240V~</td><td>310W</td><td>5.5L / 100℃</td><td>CE, KC</td><td>300</td></tr>
+          <tr><td>AH-AF500</td><td data-ko="에어프라이어" data-en="Air Fryer">에어프라이어</td><td>120V / 230V</td><td>1,700W</td><td>5.5L / 8프리셋</td><td>ETL, CE, KC</td><td>500</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="oem" class="alt">
+  <div class="wrap oem-grid">
+    <div class="oem-copy reveal">
+      <div class="sec-head" style="margin-bottom:18px">
+        <span class="kicker">OEM · ODM</span>
+        <h2 data-ko="브랜드만 가져오시면<br>나머지는 저희가 합니다" data-en="Bring your brand,<br>we handle the rest">브랜드만 가져오시면<br>나머지는 저희가 합니다</h2>
+        <p data-ko="기획·디자인·금형·인증·양산·선적까지 한 번에 진행하는 턴키 OEM·ODM 서비스입니다." data-en="A turnkey OEM·ODM service covering planning, design, tooling, certification, mass production and shipment.">기획·디자인·금형·인증·양산·선적까지 한 번에 진행하는 턴키 OEM·ODM 서비스입니다.</p>
+      </div>
+      <p data-ko="사내 R&D센터 24명이 구조·전자·펌웨어를 직접 설계하고, 자체 금형 공장과 6개 조립 라인으로 납기를 관리합니다. 소량 시험 생산(300대~)부터 컨테이너 단위 양산까지 대응합니다." data-en="Our 24-person R&D center designs mechanics, electronics and firmware in-house, while our own tooling shop and six assembly lines keep lead times on track — from trial runs of 300 units to full container loads.">사내 R&D센터 24명이 구조·전자·펌웨어를 직접 설계하고, 자체 금형 공장과 6개 조립 라인으로 납기를 관리합니다. 소량 시험 생산(300대~)부터 컨테이너 단위 양산까지 대응합니다.</p>
+    </div>
+    <div class="oem-steps reveal">
+      <div class="oem-step"><div class="num">01</div><div><h3 data-ko="기획·디자인" data-en="Planning & Design">기획·디자인</h3><p data-ko="시장 조사, 제품 기획, 산업 디자인, 3D 목업까지 2~3주." data-en="Market research, product planning, industrial design and 3D mockups in 2–3 weeks.">시장 조사, 제품 기획, 산업 디자인, 3D 목업까지 2~3주.</p></div></div>
+      <div class="oem-step"><div class="num">02</div><div><h3 data-ko="금형·시작품" data-en="Tooling & Prototypes">금형·시작품</h3><p data-ko="자체 금형 공장에서 사출·압출 금형 제작 및 시작품 검증." data-en="In-house tooling shop for injection molds and prototype validation.">자체 금형 공장에서 사출·압출 금형 제작 및 시작품 검증.</p></div></div>
+      <div class="oem-step"><div class="num">03</div><div><h3 data-ko="인증" data-en="Certification">인증</h3><p data-ko="CE·FCC·RoHS·KC·ETL 등 대상국 인증을 협력 기관과 진행." data-en="CE, FCC, RoHS, KC, ETL and more, handled with accredited partners.">CE·FCC·RoHS·KC·ETL 등 대상국 인증을 협력 기관과 진행.</p></div></div>
+      <div class="oem-step"><div class="num">04</div><div><h3 data-ko="양산·선적" data-en="Mass Production & Shipping">양산·선적</h3><p data-ko="6개 조립 라인에서 양산, 100% 출하 검사 후 FOB 선적." data-en="Six assembly lines, 100% outgoing inspection and FOB shipment.">6개 조립 라인에서 양산, 100% 출하 검사 후 FOB 선적.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">CERTIFICATIONS</span>
+      <h2 data-ko="수출을 위한 인증을 갖추고 있습니다" data-en="Certified for global export">수출을 위한 인증을 갖추고 있습니다</h2>
+      <p data-ko="아래 인증은 데모용 예시이며, 실제 기업의 인증 현황은 계약 전에 확인합니다." data-en="Certifications below are sample data for this demo.">아래 인증은 데모용 예시이며, 실제 기업의 인증 현황은 계약 전에 확인합니다.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="mark">CE</div><b>CE</b><span data-ko="유럽연합" data-en="European Union">유럽연합</span></div>
+      <div class="cert reveal"><div class="mark">FCC</div><b>FCC</b><span data-ko="미국" data-en="United States">미국</span></div>
+      <div class="cert reveal"><div class="mark">RoHS</div><b>RoHS</b><span data-ko="유해물질" data-en="Hazardous substances">유해물질</span></div>
+      <div class="cert reveal"><div class="mark">KC</div><b>KC</b><span data-ko="한국" data-en="Korea">한국</span></div>
+      <div class="cert reveal"><div class="mark">ETL</div><b>ETL</b><span data-ko="북미 안전" data-en="North America safety">북미 안전</span></div>
+      <div class="cert reveal"><div class="mark">ISO</div><b>ISO 9001</b><span data-ko="품질경영" data-en="Quality management">품질경영</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="production" class="alt">
+  <div class="wrap prod-sec">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:18px">
+        <span class="kicker">PRODUCTION</span>
+        <h2 data-ko="연 120만 대를 만드는<br>생산 인프라" data-en="Infrastructure for<br>1.2M units a year">연 120만 대를 만드는<br>생산 인프라</h2>
+        <p data-ko="충북 오창 공장 12,000㎡, 6개 조립 라인, 자체 SMT 라인과 신뢰성 시험실을 운영합니다. (예시 데이터)" data-en="A 12,000㎡ plant in Ochang, Korea, with six assembly lines, in-house SMT and a reliability lab. (Sample data)">충북 오창 공장 12,000㎡, 6개 조립 라인, 자체 SMT 라인과 신뢰성 시험실을 운영합니다. (예시 데이터)</p>
+      </div>
+      <div class="line-list">
+        <div><b>12,000㎡</b><span data-ko="생산 부지 (오창 공장)" data-en="Plant floor (Ochang)">생산 부지 (오창 공장)</span></div>
+        <div><b>6 <small style="font-size:14px">Lines</small></b><span data-ko="조립 라인 · 자체 SMT 2라인" data-en="Assembly lines · 2 in-house SMT lines">조립 라인 · 자체 SMT 2라인</span></div>
+        <div><b>24 <small style="font-size:14px">명</small></b><span data-ko="R&D 센터 (구조·전자·펌웨어)" data-en="R&D center (mechanical, electronics, firmware)">R&D 센터 (구조·전자·펌웨어)</span></div>
+        <div><b>100%</b><span data-ko="출하 전 성능·안전 전수 검사" data-en="Performance & safety inspection before shipment">출하 전 성능·안전 전수 검사</span></div>
+      </div>
+    </div>
+    <div class="factory reveal">
+      <svg viewBox="0 0 520 360" role="img" aria-label="생산 라인 일러스트">
+        <rect width="520" height="360" fill="#eaf2fa"/>
+        <rect x="0" y="250" width="520" height="110" fill="#d6e4f2"/>
+        <path d="M40 250V140l90-40v150M130 250V100l100 44v106M230 250V144l100 40v66M330 250V184l90-32v98M420 250V152l70 28v70" fill="#fff" stroke="#b9cde0" stroke-width="2"/>
+        <g fill="#0d3b66" opacity=".85"><rect x="64" y="168" width="18" height="24" rx="3"/><rect x="96" y="156" width="18" height="24" rx="3"/><rect x="160" y="150" width="18" height="24" rx="3"/><rect x="192" y="162" width="18" height="24" rx="3"/><rect x="258" y="176" width="18" height="24" rx="3"/><rect x="290" y="186" width="18" height="24" rx="3"/><rect x="356" y="202" width="18" height="24" rx="3"/><rect x="446" y="182" width="18" height="24" rx="3"/></g>
+        <rect x="0" y="286" width="520" height="16" fill="#7fa8cc"/>
+        <g fill="#ff6b3d"><circle cx="70" cy="294" r="9"/><circle cx="200" cy="294" r="9"/><circle cx="330" cy="294" r="9"/><circle cx="460" cy="294" r="9"/></g>
+        <g fill="#fff" stroke="#0d3b66" stroke-width="2"><rect x="46" y="222" width="52" height="40" rx="6"/><rect x="176" y="222" width="52" height="40" rx="6"/><rect x="306" y="222" width="52" height="40" rx="6"/><rect x="436" y="222" width="52" height="40" rx="6"/></g>
+        <g transform="translate(360 70)"><circle cx="40" cy="40" r="34" fill="#0d3b66"/><path d="M40 16v24l16 10" fill="none" stroke="#7fd7c7" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-sec">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="kicker" style="color:#ffb08f">CONTACT</span>
+        <h2 data-ko="수출 상담·카탈로그를<br>보내드립니다" data-en="Let's talk export —<br>we'll send our catalog">수출 상담·카탈로그를<br>보내드립니다</h2>
+        <p data-ko="국가·수량·제품을 알려주시면 영업일 1일 이내에 맞춤 견적을 회신드립니다." data-en="Tell us your country, volume and product, and we'll reply with a tailored quote within one business day.">국가·수량·제품을 알려주시면 영업일 1일 이내에 맞춤 견적을 회신드립니다.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item"><div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="#ffb08f" stroke-width="1.8"/><path d="M3 5l7 5 7-5" fill="none" stroke="#ffb08f" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div><b data-ko="해외영업팀 이메일" data-en="Export Sales Email">해외영업팀 이메일</b><span>export@example.com <span data-ko="(데모 주소)" data-en="(demo address)">(데모 주소)</span></span></div></div>
+        <div class="contact-item"><div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h3l1.5 4-2 1.5a11 11 0 005 5L13 11.5 17 13v3a2 2 0 01-2 2C8.3 18 2 11.7 2 5a2 2 0 012-2z" fill="none" stroke="#ffb08f" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div><b data-ko="전화" data-en="Phone">전화</b><span>+82-43-000-0000 <span data-ko="(데모 번호)" data-en="(demo number)">(데모 번호)</span></span></div></div>
+        <div class="contact-item"><div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z" fill="none" stroke="#ffb08f" stroke-width="1.8"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="#ffb08f" stroke-width="1.8"/></svg></div><div><b data-ko="공장" data-en="Factory">공장</b><span data-ko="충북 청주시 오창읍 00 (데모 주소)" data-en="Ochang, Cheongju, Korea (demo address)">충북 청주시 오창읍 00 (데모 주소)</span></div></div>
+      </div>
+    </div>
+    <form class="inquiry reveal" id="inqForm" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="company" data-ko="회사명 <span>*</span>" data-en="Company <span>*</span>">회사명 <span>*</span></label><input id="company" name="company" type="text" required data-ph-ko="예: Global Trading Co." data-ph-en="e.g. Global Trading Co." placeholder="예: Global Trading Co."></div>
+        <div class="field"><label for="person" data-ko="담당자명 <span>*</span>" data-en="Contact Name <span>*</span>">담당자명 <span>*</span></label><input id="person" name="person" type="text" required data-ph-ko="예: John Kim" data-ph-en="e.g. John Kim" placeholder="예: John Kim"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="email" data-ko="이메일 <span>*</span>" data-en="Email <span>*</span>">이메일 <span>*</span></label><input id="email" name="email" type="email" required data-ph-ko="name@company.com" data-ph-en="name@company.com" placeholder="name@company.com"></div>
+        <div class="field"><label for="country" data-ko="수출 희망 국가" data-en="Target Country">수출 희망 국가</label><input id="country" name="country" type="text" data-ph-ko="예: 미국, 독일, 일본" data-ph-en="e.g. USA, Germany, Japan" placeholder="예: 미국, 독일, 일본"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="product" data-ko="관심 제품" data-en="Product of Interest">관심 제품</label>
+          <select id="product" name="product">
+            <option data-ko="공기청정기 AH-AP300" data-en="Air Purifier AH-AP300">공기청정기 AH-AP300</option>
+            <option data-ko="무선청소기 AH-VC710" data-en="Cordless Vacuum AH-VC710">무선청소기 AH-VC710</option>
+            <option data-ko="가습기 AH-HM220" data-en="Humidifier AH-HM220">가습기 AH-HM220</option>
+            <option data-ko="에어프라이어 AH-AF500" data-en="Air Fryer AH-AF500">에어프라이어 AH-AF500</option>
+            <option data-ko="OEM·ODM 맞춤 개발" data-en="OEM·ODM Custom Development">OEM·ODM 맞춤 개발</option>
+          </select>
+        </div>
+        <div class="field"><label for="qty" data-ko="예상 주문 수량" data-en="Estimated Quantity">예상 주문 수량</label><input id="qty" name="qty" type="text" data-ph-ko="예: 1 x 20ft 컨테이너" data-ph-en="e.g. 1 x 20ft container" placeholder="예: 1 x 20ft 컨테이너"></div>
+      </div>
+      <div class="field"><label for="msg" data-ko="문의 내용 <span>*</span>" data-en="Message <span>*</span>">문의 내용 <span>*</span></label><textarea id="msg" name="msg" required data-ph-ko="제품 사양, 인증 요구사항, 희망 납기 등을 적어주세요." data-ph-en="Tell us about specifications, certification needs and target delivery." placeholder="제품 사양, 인증 요구사항, 희망 납기 등을 적어주세요."></textarea></div>
+      <label class="consent"><input type="checkbox" id="agree" required><span data-ko="견적 회신 및 상담을 위한 개인정보 수집·이용에 동의합니다." data-en="I agree to the collection and use of my personal data for a quote and consultation.">견적 회신 및 상담을 위한 개인정보 수집·이용에 동의합니다.</span></label>
+      <button class="btn btn-accent" type="submit" style="width:100%" data-ko="수출 문의 보내기" data-en="Send Export Inquiry">수출 문의 보내기</button>
+      <p class="form-note" data-ko="※ 이 페이지는 데모 시안입니다. 실제 사이트에서는 담당자에게 전달됩니다." data-en="※ This page is a demo mockup. On the live site, this would be sent to our team.">※ 이 페이지는 데모 시안입니다. 실제 사이트에서는 담당자에게 전달됩니다.</p>
+      <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b data-ko="오로라홈 주식회사 (AURORA HOME)" data-en="AURORA HOME Co., Ltd.">오로라홈 주식회사 (AURORA HOME)</b><br>
+        <span data-ko="충북 청주시 오창읍 00 · 대표 000-00-00000 · T. +82-43-000-0000" data-en="Ochang, Cheongju, Korea · T. +82-43-000-0000">충북 청주시 오창읍 00 · 대표 000-00-00000 · T. +82-43-000-0000</span><br>
+        Copyright © 2026 AURORA HOME. All rights reserved. (Sample)
+      </div>
+      <div style="max-width:430px">
+        <strong style="color:#fff" data-ko="데모 시안 안내" data-en="About this demo">데모 시안 안내</strong><br>
+        <span data-ko="이 페이지는 <strong style='color:#ffb08f'>에이넥스 웹 스튜디오</strong>가 만든 <strong style='color:#ffb08f'>업종별 샘플 시안</strong>이며, 공식 사이트가 아닙니다. 회사명·실적·인증·연락처는 모두 예시 데이터입니다." data-en="This page is an <strong style='color:#ffb08f'>industry sample mockup</strong> by <strong style='color:#ffb08f'>Ainex Web Studio</strong> and is not an official website. The company name, figures, certifications and contact details are all sample data.">이 페이지는 <strong style="color:#ffb08f">에이넥스 웹 스튜디오</strong>가 만든 <strong style="color:#ffb08f">업종별 샘플 시안</strong>이며, 공식 사이트가 아닙니다. 회사명·실적·인증·연락처는 모두 예시 데이터입니다.</span>
+      </div>
+    </div>
+    <div class="demo-note" data-ko="공개 자료로 만든 데모 시안이며 공식 사이트가 아닙니다. 원하지 않으시면 언제든 삭제해 드립니다." data-en="This is a demo mockup based on public materials and is not an official website. We will remove it at your request.">공개 자료로 만든 데모 시안이며 공식 사이트가 아닙니다. 원하지 않으시면 언제든 삭제해 드립니다.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+
+  /* ---- KO / EN toggle ---- */
+  var btnKo=document.getElementById('btnKo'), btnEn=document.getElementById('btnEn');
+  var i18nNodes=[].slice.call(document.querySelectorAll('[data-ko][data-en]'));
+  var phNodes=[].slice.call(document.querySelectorAll('[data-ph-ko][data-ph-en]'));
+  var metaDesc=document.querySelector('meta[name="description"]');
+  function setLang(lang){
+    var isEn = lang==='en';
+    document.documentElement.lang = isEn ? 'en' : 'ko';
+    i18nNodes.forEach(function(el){
+      var val = el.getAttribute(isEn?'data-en':'data-ko');
+      if(val!=null) el.innerHTML = val;
+    });
+    phNodes.forEach(function(el){
+      el.setAttribute('placeholder', el.getAttribute(isEn?'data-ph-en':'data-ph-ko'));
+    });
+    document.title = isEn
+      ? 'AURORA HOME — Home Appliance OEM/ODM Manufacturer | Demo Mockup'
+      : '오로라홈 AURORA HOME — 생활가전 수출 전문 제조 | 데모 시안';
+    if(metaDesc) metaDesc.setAttribute('content', isEn
+      ? 'Air purifier, cordless vacuum, humidifier and air fryer OEM/ODM manufacturer for export. (Ainex Web Studio demo mockup)'
+      : '공기청정기·무선청소기·가습기·에어프라이어 OEM/ODM 수출 전문 제조사. (에이넥스 웹 스튜디오 데모 시안)');
+    btnKo.setAttribute('aria-pressed', isEn?'false':'true');
+    btnEn.setAttribute('aria-pressed', isEn?'true':'false');
+    try{ localStorage.setItem('aurora_lang', isEn?'en':'ko'); }catch(e){}
+  }
+  btnKo.addEventListener('click',function(){setLang('ko');});
+  btnEn.addEventListener('click',function(){setLang('en');});
+  try{ if(localStorage.getItem('aurora_lang')==='en') setLang('en'); }catch(e){}
+
+  var form=document.getElementById('inqForm'), msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var en = document.documentElement.lang==='en';
+    var ok=true;
+    ['company','person','email','msg'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el.value.trim()){el.style.borderColor='#d6453d';ok=false;} else {el.style.borderColor='';}
+    });
+    var email=document.getElementById('email');
+    if(email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){email.style.borderColor='#d6453d';ok=false;}
+    if(!document.getElementById('agree').checked) ok=false;
+    if(!ok){
+      msg.className='form-msg show err';
+      msg.textContent = en ? 'Please check the required fields (*) and consent.' : '필수 항목(*)과 개인정보 동의를 확인해 주세요.';
+      return;
+    }
+    msg.className='form-msg show';
+    msg.textContent = en
+      ? 'This is a demo mockup. On the live site your inquiry would be sent to our export team. (Nothing is actually sent here.)'
+      : '데모 시안입니다. 실제 사이트에서는 이 내용이 해외영업팀에 전달됩니다. (이 데모는 실제로 전송되지 않습니다.)';
+    form.reset();
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

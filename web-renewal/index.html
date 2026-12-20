@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이넥스 웹 스튜디오 — 48시간 무료 시안으로 홈페이지 리뉴얼 먼저 받아보세요</title>
+<meta name="description" content="제조·수출 B2B 홈페이지 리뉴얼. 계약 전에 우리 회사 이름이 들어간 새 홈페이지 시안을 48시간 안에 무료로 보여드립니다. 기본 150만 원부터, 세금계산서 발행.">
+<meta property="og:title" content="에이넥스 웹 스튜디오 — 48시간 무료 시안 홈페이지 리뉴얼">
+<meta property="og:description" content="우리 회사 홈페이지, 바꾸면 이렇게 됩니다. 48시간 무료 시안 먼저 받아보세요.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#0c1626; --navy:#0b2545; --navy-2:#143a66; --slate:#36475c; --muted:#64718a;
+  --line:#e1e7f0; --soft:#f4f7fb; --white:#fff; --accent:#f26a1b; --accent-2:#ff8b44;
+  --mint:#e9f6f1; --teal:#0e7a5f; --radius:16px; --shadow:0 16px 44px rgba(11,37,69,.10);
+  --max:1160px;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy)}
+.logo small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#2a3a50}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:800;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;font-size:15px}
+.btn:hover{transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(242,106,27,.28)}
+.btn-accent:hover{background:#e05d0f}
+.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}
+.btn-outline:hover{border-color:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:#c8d3e2}
+.btn-ghost:hover{border-color:var(--navy)}
+.burger{display:none;background:none;border:1.5px solid var(--line);border-radius:11px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.burger span{display:block;width:19px;height:2px;background:var(--navy);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:19px;height:2px;background:var(--navy)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-weight:700}
+.mobile-menu .m-cta{padding:16px 20px 20px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(150deg,#07172c 0%,#0b2545 52%,#133d6b 100%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.1))}
+.hero::after{content:"";position:absolute;right:-180px;top:-140px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,27,.32),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:84px 0 78px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#ffc49b;border:1px solid rgba(255,196,155,.42);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,4.5vw,54px);line-height:1.17;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.hero h1 .accent{color:#ff9a55}
+.hero p.lead{font-size:clamp(16px,1.65vw,19px);color:#c9d8ec;max-width:560px;margin:0 0 30px}
+.hero p.lead strong{color:#fff}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#bcd0e8}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{flex:none}
+.hero-visual{position:relative}
+.mock{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.38);color:var(--ink);transform:rotate(.6deg)}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f7f9fc}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:#d8dfe9;display:block}
+.mock .bar .url{margin-left:8px;font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .screen{padding:16px 16px 18px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba .panel{border-radius:10px;overflow:hidden;border:1px solid var(--line);position:relative}
+.ba .panel .tag{position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;z-index:2}
+.ba .before .tag{background:#e8ecf2;color:#566274}
+.ba .after .tag{background:var(--accent);color:#fff}
+.ba svg{width:100%;height:auto;display:block}
+.mock .caption{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.float-card{position:absolute;left:-22px;bottom:-24px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.25);padding:14px 18px;display:flex;gap:12px;align-items:center}
+.float-card .big{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-.03em;line-height:1}
+.float-card span{font-size:12px;color:var(--muted);line-height:1.35}
+
+/* strip */
+.strip{background:var(--soft);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 0}
+.strip div{text-align:center}
+.strip b{display:block;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+.strip span{font-size:13px;color:var(--muted)}
+
+section{padding:88px 0}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(26px,3.2vw,40px);line-height:1.22;letter-spacing:-.03em;margin:0 0 14px;color:var(--navy)}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.alt{background:var(--soft)}
+
+/* problems */
+.prob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prob{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:0 6px 18px rgba(11,37,69,.04)}
+.prob .ico{width:46px;height:46px;border-radius:12px;background:#fff1e7;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.prob h3{font-size:17px;margin:0 0 8px;color:var(--navy)}
+.prob p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* demos */
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.demo-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(11,37,69,.06);transition:transform .18s,box-shadow .18s}
+.demo-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.demo-card .thumb{aspect-ratio:16/10;background:#0b2545;overflow:hidden;position:relative}
+.demo-card .thumb svg{width:100%;height:100%}
+.demo-card .badge{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:800;background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.demo-card .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo-card h3{font-size:19px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.demo-card p{margin:0;color:var(--muted);font-size:14.5px}
+.demo-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.demo-card .tags span{font-size:12px;font-weight:700;background:#eef3fa;color:#2d4a6c;padding:3px 8px;border-radius:6px}
+.demo-card .go{margin-top:auto;padding-top:14px;font-weight:800;color:var(--accent);font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.demo-note{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border-color:var(--accent);box-shadow:0 18px 44px rgba(242,106,27,.16)}
+.plan .pop-tag{position:absolute;top:-13px;left:26px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan h3{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.plan .sub{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+.plan .price{font-size:clamp(30px,3vw,38px);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+.plan .price small{font-size:15px;font-weight:700;color:var(--muted);margin-left:2px}
+.plan .vat{font-size:12.5px;color:var(--muted);margin:4px 0 18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;font-size:14.5px;color:#31435a}
+.plan ul li{display:flex;gap:9px;align-items:flex-start}
+.plan ul svg{flex:none;margin-top:4px}
+.plan .btn{margin-top:auto;width:100%}
+.maint{margin-top:24px;background:linear-gradient(120deg,#0b2545,#143d6c);color:#fff;border-radius:18px;padding:26px 30px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.maint h3{margin:0 0 4px;font-size:19px}
+.maint p{margin:0;color:#c3d4ea;font-size:14.5px;max-width:640px}
+.maint .m-price{font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.maint .m-price small{font-size:14px;font-weight:700;color:#c3d4ea}
+.opt-note{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+
+/* compare */
+.compare{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(11,37,69,.05);background:#fff}
+table.cmp{width:100%;border-collapse:collapse;min-width:680px;font-size:14.5px}
+table.cmp th,table.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line)}
+table.cmp thead th{background:#f6f8fc;color:var(--navy);font-size:13.5px}
+table.cmp thead th.us{background:var(--navy);color:#fff}
+table.cmp tbody th{font-weight:700;color:var(--navy);width:22%}
+table.cmp td.us{background:#fff7f1;font-weight:700;color:#a84308}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;position:relative}
+.step::before{counter-increment:s;content:"STEP 0" counter(s);font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.step h3{margin:10px 0 8px;font-size:18px;color:var(--navy)}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+.step .time{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--teal);background:var(--mint);padding:3px 10px;border-radius:999px}
+
+/* faq */
+.faq{max-width:840px;margin-inline:auto;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px}
+details summary{list-style:none;cursor:pointer;padding:18px 30px 18px 0;font-weight:800;color:var(--navy);position:relative;font-size:15.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 0 18px;color:#40516a;font-size:14.5px;line-height:1.75}
+details .ans p{margin:0 0 8px}
+details .ans p:last-child{margin:0}
+
+/* apply */
+.apply{background:linear-gradient(150deg,#07172c,#0b2545 55%,#143d6c);color:#fff}
+.apply .sec-head h2{color:#fff}
+.apply .sec-head p{color:#c3d4ea}
+.apply-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.apply-info{display:grid;gap:14px}
+.apply-item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:18px}
+.apply-item .ico{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(242,106,27,.22);display:flex;align-items:center;justify-content:center}
+.apply-item b{display:block;font-size:15px}
+.apply-item span{font-size:13.5px;color:#c3d4ea}
+.apply-mail{display:inline-block;margin-top:8px;font-size:15px;font-weight:800;color:#ffb27a;word-break:break-all}
+form.apply-form{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:700;color:#22364f}
+.field label span{color:var(--accent)}
+.field label em{font-style:normal;font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid #cfd9e6;border-radius:10px;background:#fbfcfe;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy-2);outline:none;box-shadow:0 0 0 4px rgba(20,58,102,.14)}
+.field textarea{min-height:96px;resize:vertical}
+.consent-box{background:#f5f9ff;border:1.5px solid #cfe0f5;border-radius:12px;padding:14px 16px;margin:4px 0 16px}
+.consent-box label{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#2c4059;font-weight:600;cursor:pointer}
+.consent-box input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.consent-box p{margin:8px 0 0 28px;font-size:12px;color:var(--muted);line-height:1.6}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.form-actions .btn{flex:1 1 220px}
+.mailto-fallback{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;background:#fff7ef;border:1px solid #f4cdb1;font-size:13.5px;color:#7a3a0c}
+.mailto-fallback.show{display:block}
+.mailto-fallback a{font-weight:800;color:#c9520b;text-decoration:underline;word-break:break-all}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;font-size:14px;font-weight:700}
+.form-msg.show{display:block;background:#e8f6ef;color:#0e7a4d;border:1px solid #b9e2cd}
+.form-msg.err{background:#fdecea;color:#a32117;border-color:#f2b8b3}
+.privacy-mini{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+
+/* footer */
+footer.site{background:#061424;color:#9fb4cf;font-size:13.5px;padding:42px 0 34px}
+footer.site .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+footer.site b{color:#fff;font-size:15.5px}
+footer.site .fine{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:12.5px;line-height:1.75;color:#93a9c4}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;padding:60px 0 64px;gap:38px}
+  .hero-visual{max-width:600px}
+  .float-card{left:auto;right:8px}
+  .prob-grid{grid-template-columns:1fr 1fr}
+  .demo-grid{grid-template-columns:1fr}
+  .demo-card{flex-direction:row}
+  .demo-card .thumb{width:42%;flex:none;aspect-ratio:auto;min-height:200px}
+  .price-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .apply-grid{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:860px){
+  .nav-links,.nav-cta .btn-accent{display:none}
+  .burger{display:inline-flex}
+  .strip .wrap{grid-template-columns:1fr 1fr;gap:18px 10px}
+}
+@media (max-width:640px){
+  .wrap{width:min(var(--max),100% - 32px)}
+  section{padding:62px 0}
+  .prob-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  form.apply-form{padding:22px}
+  .hero-actions .btn{flex:1 1 100%}
+  .demo-card{flex-direction:column}
+  .demo-card .thumb{width:100%;aspect-ratio:16/10;min-height:0}
+  .float-card{padding:10px 14px;bottom:-18px}
+  .float-card .big{font-size:22px}
+  .ba{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="에이넥스 웹 스튜디오 홈">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0b2545"/><path d="M9 27L19 9l10 18" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 21h11" stroke="#f26a1b" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>에이넥스 웹 스튜디오<small>AINEX WEB STUDIO</small></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#demos">샘플 시안</a>
+      <a href="#pricing">요금표</a>
+      <a href="#process">진행 절차</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-accent" href="#apply">무료 시안 신청</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#demos">샘플 시안</a>
+    <a href="#pricing">요금표</a>
+    <a href="#process">진행 절차</a>
+    <a href="#faq">FAQ</a>
+    <div class="m-cta"><a class="btn btn-accent" href="#apply" style="width:100%">무료 시안 신청</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">제조 · 수출 B2B 홈페이지 리뉴얼 전문</span>
+      <h1>우리 회사 홈페이지,<br>바꾸면 <span class="accent">이렇게 됩니다.</span></h1>
+      <p class="lead"><strong>48시간 무료 시안 먼저 받아보세요.</strong> 계약 전에, 우리 회사 이름과 제품이 들어간 새 홈페이지 1페이지 시안을 먼저 만들어 보여드립니다. 마음에 들면 그때 진행하세요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#apply">무료 시안 신청하기
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-outline" href="#demos">샘플 시안 3종 보기</a>
+      </div>
+      <div class="trust">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" fill="none" stroke="#7fe0b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>시안 무료 · 계약 전 비용 0원</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" fill="none" stroke="#7fe0b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>세금계산서 발행</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" fill="none" stroke="#7fe0b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>오픈까지 2~3주</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock">
+        <div class="bar"><i></i><i></i><i></i><span class="url">before &amp; after — 48시간 무료 시안</span></div>
+        <div class="screen">
+          <div class="ba">
+            <div class="panel before">
+              <span class="tag">BEFORE</span>
+              <svg viewBox="0 0 240 190" role="img" aria-label="오래된 홈페이지 예시">
+                <rect width="240" height="190" fill="#eef0f3"/>
+                <rect x="0" y="0" width="240" height="34" fill="#4a5a70"/><rect x="10" y="10" width="60" height="12" fill="#c5ccd6"/><rect x="150" y="12" width="24" height="8" fill="#9aa6b6"/><rect x="180" y="12" width="24" height="8" fill="#9aa6b6"/>
+                <rect x="10" y="44" width="220" height="66" fill="#b9c1cc"/><rect x="20" y="92" width="120" height="10" fill="#6d7b8f"/>
+                <rect x="10" y="118" width="104" height="58" fill="#d6dbe2"/><rect x="126" y="118" width="104" height="58" fill="#d6dbe2"/>
+                <text x="12" y="184" font-size="8" fill="#7c8899" font-family="monospace">© 2014  ·  PC 1024px</text>
+              </svg>
+            </div>
+            <div class="panel after">
+              <span class="tag">AFTER</span>
+              <svg viewBox="0 0 240 190" role="img" aria-label="리뉴얼 홈페이지 예시">
+                <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2545"/><stop offset="1" stop-color="#174a80"/></linearGradient></defs>
+                <rect width="240" height="190" fill="#fff"/>
+                <rect x="0" y="0" width="240" height="104" fill="url(#ag)"/>
+                <rect x="12" y="12" width="44" height="10" rx="2" fill="#fff"/>
+                <rect x="160" y="12" width="20" height="7" rx="2" fill="#7fa7d4"/><rect x="186" y="12" width="20" height="7" rx="2" fill="#7fa7d4"/>
+                <rect x="14" y="42" width="130" height="14" rx="3" fill="#fff"/><rect x="14" y="62" width="96" height="14" rx="3" fill="#ff9a55"/>
+                <rect x="14" y="84" width="64" height="12" rx="6" fill="#f26a1b"/><rect x="84" y="84" width="52" height="12" rx="6" fill="#ffffff" opacity=".2"/>
+                <rect x="160" y="44" width="66" height="48" rx="6" fill="#ffffff" opacity=".14" stroke="#7fa7d4"/>
+                <g fill="#eef3f9"><rect x="12" y="116" width="66" height="62" rx="6"/><rect x="87" y="116" width="66" height="62" rx="6"/><rect x="162" y="116" width="66" height="62" rx="6"/></g>
+                <g fill="#f26a1b"><rect x="20" y="124" width="22" height="6" rx="2"/><rect x="95" y="124" width="22" height="6" rx="2"/><rect x="170" y="124" width="22" height="6" rx="2"/></g>
+                <g fill="#c2d0e2"><rect x="20" y="138" width="50" height="5" rx="2"/><rect x="20" y="148" width="40" height="5" rx="2"/><rect x="95" y="138" width="50" height="5" rx="2"/><rect x="95" y="148" width="40" height="5" rx="2"/><rect x="170" y="138" width="50" height="5" rx="2"/><rect x="170" y="148" width="40" height="5" rx="2"/></g>
+              </svg>
+            </div>
+          </div>
+          <div class="caption"><span>같은 회사, 같은 제품 — 첫 화면만 바꿨습니다</span><span>데모 예시</span></div>
+        </div>
+      </div>
+      <div class="float-card">
+        <div class="big">48h</div>
+        <span>신청 후<br>무료 시안 도착</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>150만 원~</b><span>VAT 별도 · 기본 리뉴얼</span></div>
+    <div><b>48시간</b><span>무료 시안 회신</span></div>
+    <div><b>2~3주</b><span>계약 후 오픈까지</span></div>
+    <div><b>0원</b><span>계약 전 비용 없음</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Why Renewal</span>
+      <h2>이런 홈페이지라면, 지금이 바꿀 때입니다</h2>
+      <p>고객이 처음 회사를 검색했을 때 보는 첫인상. 오래된 홈페이지는 문의를 놓치게 만듭니다.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#f26a1b" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="#0b2545" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>© 2022년 이전 저작권</h3>
+        <p>마지막 업데이트가 몇 년 전이면, 고객은 회사가 운영 중인지부터 의심합니다.</p>
+      </div>
+      <div class="prob reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" fill="none" stroke="#f26a1b" stroke-width="2.2"/><path d="M10 18h4" stroke="#0b2545" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>모바일에서 글자가 깨짐</h3>
+        <p>PC용으로만 만든 사이트는 휴대폰에서 가로로 넘치고, 첫 화면에서 이탈합니다.</p>
+      </div>
+      <div class="prob reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#f26a1b" stroke-width="2.2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#0b2545" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <h3>문의 동선이 안 보임</h3>
+        <p>전화번호·이메일이 아래에 묻혀 있으면 바이어가 견적을 문의할 방법이 없습니다.</p>
+      </div>
+      <div class="prob reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#f26a1b" stroke-width="2.2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0b2545" stroke-width="2.2"/></svg></div>
+        <h3>수출용 영문 페이지 없음</h3>
+        <p>해외 바이어는 영문 사양·인증서 페이지가 없으면 견적 단계까지 오지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demos" class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Sample Mockups</span>
+      <h2>업종별 샘플 시안 3종</h2>
+      <p>실제로 클릭해 볼 수 있는 1페이지 시안입니다. 데스크톱과 모바일에서 모두 열어 보세요.</p>
+    </div>
+    <div class="demo-grid">
+      <a class="demo-card reveal" href="demos/manufacturing.html">
+        <div class="thumb">
+          <span class="badge">① 제조 B2B</span>
+          <svg viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0b2545"/><g opacity=".25" stroke="#fff"><path d="M0 60h480M0 120h480M0 180h480M0 240h480M60 0v300M120 0v300M180 0v300M240 0v300M300 0v300M360 0v300M420 0v300"/></g><path d="M120 150L250 100l130 44 22 78-58 46-140 6-84-58z" fill="#9fb6cf" stroke="#dbe7f4" stroke-width="3"/><rect x="196" y="160" width="70" height="52" fill="#0b2545" stroke="#5f7d9c" stroke-width="3"/><circle cx="160" cy="140" r="9" fill="#f26a1b"/><circle cx="330" cy="152" r="9" fill="#f26a1b"/><circle cx="310" cy="226" r="9" fill="#f26a1b"/><circle cx="164" cy="212" r="9" fill="#f26a1b"/><rect x="36" y="34" width="150" height="16" rx="3" fill="#fff"/><rect x="36" y="60" width="100" height="12" rx="3" fill="#ff9a55"/><rect x="36" y="88" width="64" height="20" rx="10" fill="#f26a1b"/></svg>
+        </div>
+        <div class="body">
+          <h3>정밀부품·판금 제조 B2B형</h3>
+          <p>도면 접수 → 48시간 견적. 설비 사양표, 제품 라인업, 품질·인증, 견적 문의 폼까지.</p>
+          <div class="tags"><span>설비 스펙표</span><span>견적 폼</span><span>ISO·인증</span></div>
+          <span class="go">데모 시안 열어보기 →</span>
+        </div>
+      </a>
+      <a class="demo-card reveal" href="demos/export-electronics.html">
+        <div class="thumb">
+          <span class="badge">② 생활가전 수출</span>
+          <svg viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#eaf2fa"/><circle cx="350" cy="150" r="110" fill="#ffd9c7"/><rect x="96" y="70" width="100" height="184" rx="24" fill="#fff" stroke="#b9cde0" stroke-width="3"/><rect x="114" y="92" width="64" height="46" rx="10" fill="#0d3b66"/><g stroke="#c3d5e6" stroke-width="4" stroke-linecap="round"><path d="M114 164h64"/><path d="M114 180h64"/><path d="M114 196h64"/><path d="M114 212h64"/></g><circle cx="146" cy="236" r="6" fill="#ff6b3d"/><g transform="translate(250 66) rotate(10 40 120)"><rect x="20" y="10" width="34" height="140" rx="16" fill="#fff" stroke="#b9cde0" stroke-width="3"/><rect x="26" y="16" width="22" height="20" rx="6" fill="#0d3b66"/><rect x="24" y="96" width="26" height="30" rx="6" fill="#7fd7c7"/><rect x="8" y="150" width="56" height="30" rx="10" fill="#0d3b66"/><rect x="14" y="170" width="44" height="8" rx="4" fill="#ff6b3d"/></g><rect x="36" y="34" width="130" height="15" rx="3" fill="#0d3b66"/><rect x="36" y="58" width="96" height="12" rx="3" fill="#ff6b3d"/><circle cx="408" cy="52" r="24" fill="#0d3b66"/><text x="408" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">EN</text></svg>
+        </div>
+        <div class="body">
+          <h3>생활가전·전자 수출형</h3>
+          <p>국문/영문 전환 버튼이 실제로 작동하는 수출용 1페이지. 제품 사양표와 OEM·ODM, 인증 섹션 포함.</p>
+          <div class="tags"><span>KO/EN 전환</span><span>제품 사양표</span><span>OEM·ODM</span></div>
+          <span class="go">데모 시안 열어보기 →</span>
+        </div>
+      </a>
+      <a class="demo-card reveal" href="demos/b2b-agency.html">
+        <div class="thumb">
+          <span class="badge">③ 전시·디자인 기획사</span>
+          <svg viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#f4f1ea"/><rect x="36" y="40" width="170" height="220" fill="#ff4d24"/><circle cx="330" cy="118" r="82" fill="#141414"/><rect x="250" y="180" width="196" height="80" fill="#5e6b4f"/><path d="M300 118l18 18 34-40" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#141414" stroke-width="4"><path d="M60 70h120"/><path d="M60 88h80"/></g><rect x="250" y="210" width="110" height="14" fill="#f4f1ea"/><rect x="250" y="232" width="70" height="10" fill="#f4f1ea" opacity=".7"/></svg>
+        </div>
+        <div class="body">
+          <h3>B2B 전시·디자인·기획사형</h3>
+          <p>큰 타이포그래피와 프로젝트 필터. 전시·브랜딩·공간·제품 카테고리를 눌러 걸러 볼 수 있습니다.</p>
+          <div class="tags"><span>프로젝트 필터</span><span>서비스·프로세스</span><span>문의 폼</span></div>
+          <span class="go">데모 시안 열어보기 →</span>
+        </div>
+      </a>
+    </div>
+    <p class="demo-note">※ 샘플 시안의 회사명·실적·인증·연락처는 모두 예시 데이터입니다. 실제 신청하시면 <strong>귀사 이름과 제품이 들어간</strong> 시안을 48시간 안에 만들어 드립니다.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Pricing</span>
+      <h2>투명한 요금표</h2>
+      <p>모든 금액은 VAT 별도입니다. 계약 전 무료 시안 확인 후 결정하시면 됩니다.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan reveal">
+        <h3>기본 리뉴얼</h3>
+        <p class="sub">회사 소개 중심의 반응형 홈페이지</p>
+        <div class="price">150<small>만 원</small></div>
+        <p class="vat">VAT 별도 · 2~3주</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>5~7페이지 반응형</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>문의·견적 폼</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>기본 SEO (네이버·구글)</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>도메인 연결 · 수정 1회</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>오픈 후 30일 무상 보수</li>
+        </ul>
+        <a class="btn btn-ghost" href="#apply" data-plan="기본 리뉴얼 (150만 원)">기본으로 신청하기</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="pop-tag">가장 많이 선택</span>
+        <h3>표준 리뉴얼 · CMS</h3>
+        <p class="sub">직접 수정하는 관리자 페이지 포함</p>
+        <div class="price">220<small>만 원</small></div>
+        <p class="vat">VAT 별도 · 3~4주</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff1e7"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#c9520b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>기본 리뉴얼의 모든 항목</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff1e7"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#c9520b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>관리자(CMS): 제품·공지·이미지 직접 수정</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff1e7"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#c9520b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>제품·사양 구조 기획</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff1e7"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#c9520b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>공지·팝업 기능</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#fff1e7"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#c9520b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>옛 주소(301) 이전</li>
+        </ul>
+        <a class="btn btn-accent" href="#apply" data-plan="표준 리뉴얼 · CMS (220만 원)">표준으로 신청하기</a>
+      </div>
+      <div class="plan reveal">
+        <h3>수출형 (국문+영문)</h3>
+        <p class="sub">해외 바이어를 위한 한·영 홈페이지</p>
+        <div class="price">350<small>만 원</small></div>
+        <p class="vat">VAT 별도 · 3~4주</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>국문 + 영문 8~12페이지</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>언어 전환 버튼 · 영문 카피</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>사양표·인증서 게시</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>해외 바이어용 견적 폼</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8f6ef"/><path d="M5 9.3l2.5 2.5 5-5.5" fill="none" stroke="#0e7a4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>관리자(CMS) 포함</li>
+        </ul>
+        <a class="btn btn-ghost" href="#apply" data-plan="수출형 국문+영문 (350만 원)">수출형으로 신청하기</a>
+      </div>
+    </div>
+    <div class="maint reveal">
+      <div>
+        <h3>월 유지보수 (선택)</h3>
+        <p>수정 월 1회, 백업·보안 업데이트·모니터링, 오류 대응. 약정 없이 필요할 때만 이용하세요. 호스팅 대행은 월 2만 원 별도(고객 직접 호스팅 가능).</p>
+      </div>
+      <div class="m-price">월 10만<small> 원</small></div>
+    </div>
+    <p class="opt-note">옵션: AI 검색 구조화 +40만 · 카탈로그 PDF +80만 · 추가 페이지 +10만/쪽 · 추가 언어 +150만 · 상세페이지 1p +30만 (모두 VAT 별도)</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Compare</span>
+      <h2>왜 에이넥스 웹 스튜디오일까요?</h2>
+      <p>계약 전에 결과물을 먼저 볼 수 있는 곳은 많지 않습니다.</p>
+    </div>
+    <div class="compare reveal">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">일반 에이전시</th><th scope="col">프리랜서</th><th scope="col" class="us">에이넥스 웹 스튜디오</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">비용</th><td>500~1,500만 원</td><td>100~300만 원</td><td class="us">150~350만 원</td></tr>
+          <tr><th scope="row">계약 전 시안</th><td>없음</td><td>협의 필요</td><td class="us">무료 · 48시간</td></tr>
+          <tr><th scope="row">제작 기간</th><td>6~12주</td><td>협의</td><td class="us">2~3주</td></tr>
+          <tr><th scope="row">국문+영문 수출형</th><td>별도 견적</td><td>업체별 편차</td><td class="us">350만 원 포함</td></tr>
+          <tr><th scope="row">관리자·유지보수</th><td>별도 계약</td><td>없는 경우 많음</td><td class="us">CMS 옵션 · 월 10만 원</td></tr>
+          <tr><th scope="row">세금계산서</th><td>가능</td><td>불가한 경우 있음</td><td class="us">사업자 발행 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Process</span>
+      <h2>신청부터 오픈까지, 딱 4단계</h2>
+      <p>복잡한 미팅 없이 이메일로 진행합니다. 바쁘신 사장님·담당자를 위해 만들었습니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>무료 시안 신청</h3>
+        <p>회사명, 홈페이지 주소, 회신 이메일만 보내주세요. 아래 신청 버튼을 누르면 이메일이 자동으로 채워집니다.</p>
+        <span class="time">약 1분</span>
+      </div>
+      <div class="step reveal">
+        <h3>48시간 시안 확인</h3>
+        <p>공개된 회사 자료를 바탕으로 첫 화면 리뉴얼 시안과 진단 3줄을 만들어 보내드립니다.</p>
+        <span class="time">48시간 이내</span>
+      </div>
+      <div class="step reveal">
+        <h3>계약 후 제작</h3>
+        <p>마음에 드시면 패키지와 범위를 정하고 계약합니다. 착수금 40~50%, 오픈 시 잔금.</p>
+        <span class="time">2~3주</span>
+      </div>
+      <div class="step reveal">
+        <h3>검수·오픈·유지보수</h3>
+        <p>모바일·폼·속도·SEO를 검수한 뒤 오픈합니다. 원하시면 월 유지보수(10만 원)도 맡아드립니다.</p>
+        <span class="time">오픈 후 30일 무상 보수</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details open class="reveal">
+        <summary>무료 시안은 정말 무료인가요?</summary>
+        <div class="ans"><p>네. 신청하신 회사의 공개 홈페이지·제품 정보만 읽어서 첫 화면 리뉴얼 시안과 간단한 진단 3줄을 만들어 보내드립니다. 비용도, 가입도 필요 없습니다. 마음에 들지 않으시면 계약하지 않으셔도 됩니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>어떤 자료를 준비해야 하나요?</summary>
+        <div class="ans"><p>필수는 회사명, 현재 홈페이지 주소, 회신 받으실 이메일뿐입니다. 도면·제품 사양서·회사 소개서가 있으면 시안에 더 정확히 반영되지만, 없어도 홈페이지에 공개된 내용만으로 시작합니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>시안은 얼마나 걸리고, 어디까지 만들어 주나요?</summary>
+        <div class="ans"><p>신청 후 영업일 기준 48시간 이내에 1페이지 시안(첫 화면 + 제품·사양 + 문의 동선)을 보내드립니다. 실제 계약 후에는 패키지에 따라 5~12페이지의 전체 홈페이지를 제작합니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>수출용 영문 홈페이지도 되나요?</summary>
+        <div class="ans"><p>됩니다. 수출형(국문+영문) 패키지는 언어 전환 버튼, 영문 카피, 사양표·인증서 게시, 해외 바이어용 견적 폼을 포함하며 350만 원(VAT 별도)입니다. 추가 언어가 필요하면 별도 견적을 드립니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>세금계산서 발행이 되나요? 결제는 어떻게 하나요?</summary>
+        <div class="ans"><p>사업자(에이넥스 스튜디오) 명의로 세금계산서를 발행합니다. 계약 시 착수금 40~50%, 오픈 시 잔금으로 나누어 계좌이체로 결제하시면 됩니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>기존 도메인과 검색 순위는 유지되나요?</summary>
+        <div class="ans"><p>기존 도메인을 그대로 연결하며, 표준·수출형 패키지에는 옛 주소(301 리다이렉트) 이전이 포함되어 있습니다. 기존에 색인된 페이지가 새 주소로 자연스럽게 이어지도록 설정합니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>월 유지보수는 꼭 해야 하나요?</summary>
+        <div class="ans"><p>아니요, 선택입니다. 약정 없이 필요할 때만 월 10만 원(VAT 별도)으로 수정 월 1회, 백업·보안 업데이트·모니터링, 오류 대응을 맡아드립니다. 직접 관리하셔도 됩니다.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>신청하면 개인정보는 어떻게 처리되나요?</summary>
+        <div class="ans"><p>보내주신 회사명·성명·연락처·이메일은 무료 시안 제작과 견적 안내 목적으로만 사용하며, 다른 곳에 제공하지 않습니다. 원하실 때 언제든 삭제를 요청하실 수 있습니다. 무료 시안 및 견적 안내(광고성 정보 포함) 수신에 동의하신 경우에만 답장을 드립니다.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="apply">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" style="color:#ffb27a">Free Mockup</span>
+      <h2>48시간 무료 시안 신청</h2>
+      <p>아래 내용을 채우고 버튼을 누르면 <strong style="color:#fff">메일 앱이 열리고</strong> 신청 내용이 자동으로 입력됩니다. 그대로 보내주세요.</p>
+    </div>
+    <div class="apply-grid">
+      <div class="reveal">
+        <div class="apply-info">
+          <div class="apply-item">
+            <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="#ffb27a" stroke-width="1.8"/><path d="M3 5l7 5 7-5" fill="none" stroke="#ffb27a" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div><b>신청 이메일</b><span>아래 버튼을 누르면 이 주소로 메일이 열립니다.<br><a class="apply-mail" href="mailto:rlgns7724@gmail.com">rlgns7724@gmail.com</a></span></div>
+          </div>
+          <div class="apply-item">
+            <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#ffb27a" stroke-width="1.8"/><path d="M10 5.5V10l3 2" fill="none" stroke="#ffb27a" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div><b>회신 시간</b><span>영업일 기준 48시간 이내에 시안 또는 안내 메일을 보내드립니다.</span></div>
+          </div>
+          <div class="apply-item">
+            <div class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6 2.5V10c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8V4.5z" fill="none" stroke="#ffb27a" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10.2l2 2 4-4.2" fill="none" stroke="#ffb27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><b>이렇게만 보내주세요</b><span>① 회사명 ② 홈페이지 주소 ③ 회신 받으실 이메일. 나머지는 비워 두셔도 됩니다.</span></div>
+          </div>
+        </div>
+        <p class="privacy-mini" style="color:#9fb4cf">※ 이 페이지는 정적 안내 페이지이며, 입력하신 내용은 서버에 저장되지 않습니다. 버튼을 누르면 사용하시는 메일 앱에서 발송됩니다.</p>
+      </div>
+
+      <form class="apply-form reveal" id="applyForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="company">회사명 <span>*</span></label>
+            <input id="company" name="company" type="text" required placeholder="예: ㈜다올정밀" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="site">홈페이지 주소 <span>*</span></label>
+            <input id="site" name="site" type="text" required placeholder="예: www.company.co.kr" autocomplete="url">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">담당자 성명 <em>(선택)</em></label>
+            <input id="name" name="name" type="text" placeholder="예: 홍길동" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">회신 이메일 <span>*</span></label>
+            <input id="email" name="email" type="email" required placeholder="name@company.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="plan">관심 패키지</label>
+            <select id="plan" name="plan">
+              <option value="아직 미정 (무료 시안 먼저)">아직 미정 (무료 시안 먼저)</option>
+              <option value="기본 리뉴얼 (150만 원)">기본 리뉴얼 (150만 원)</option>
+              <option value="표준 리뉴얼 · CMS (220만 원)">표준 리뉴얼 · CMS (220만 원)</option>
+              <option value="수출형 국문+영문 (350만 원)">수출형 국문+영문 (350만 원)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tel">연락처 <em>(선택)</em></label>
+            <input id="tel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="msg">요청 사항 <em>(선택)</em></label>
+          <textarea id="msg" name="msg" placeholder="예: 영문 페이지 추가, 현재 홈페이지에서 꼭 살리고 싶은 메뉴 등"></textarea>
+        </div>
+        <div class="consent-box">
+          <label for="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>[필수] 무료 시안 및 견적 안내(광고성 정보 포함) 수신에 동의합니다.</span>
+          </label>
+          <p>동의하신 분께만 회신드리며, 언제든 수신 철회를 요청하실 수 있습니다. 개인정보(회사명·성명·연락처·이메일)는 무료 시안 제작 및 상담 목적으로만 이용합니다.</p>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-accent" type="submit" id="sendBtn">메일 앱으로 신청 내용 보내기</button>
+        </div>
+        <div class="mailto-fallback" id="mailtoFallback">
+          메일 앱이 열리지 않으면 <a id="mailtoLink" href="mailto:rlgns7724@gmail.com">이 링크</a>를 눌러 주세요. 위 내용이 제목과 본문에 미리 입력되어 있습니다.
+        </div>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>에이넥스 웹 스튜디오 · Ainex Web Studio</b><br>
+        에이넥스 스튜디오 (개인사업자) · 대표 이기훈 · 서울특별시 노원구<br>
+        문의: <a href="mailto:rlgns7724@gmail.com" style="color:#ffb27a;font-weight:700">rlgns7724@gmail.com</a>
+      </div>
+      <div style="max-width:460px">
+        <strong style="color:#fff">안내</strong><br>
+        샘플 시안은 업종별 예시로 제작한 데모이며 공식 홈페이지가 아닙니다. 회사명·실적·인증·연락처는 모두 예시 데이터입니다.
+      </div>
+    </div>
+    <div class="fine">
+      © 2026 Ainex Web Studio. All rights reserved.<br>
+      본 페이지의 무료 시안 신청은 이메일(rlgns7724@gmail.com)로 접수됩니다. 신청 시 입력하신 개인정보는 무료 시안 제작 및 견적 안내 목적 외에는 사용하지 않으며, 요청 시 즉시 삭제합니다. 무료 시안 및 견적 안내(광고성 정보 포함) 수신에 동의하신 경우에만 메일을 드립니다.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
+
+  var MAIL='rlgns7724@gmail.com';
+  var form=document.getElementById('applyForm');
+  var msg=document.getElementById('formMsg');
+  var fallback=document.getElementById('mailtoFallback');
+  var mailtoLink=document.getElementById('mailtoLink');
+  var CONSENT='□ 무료 시안 및 견적 안내(광고성 정보 포함) 수신에 동의합니다.';
+
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  function buildMailto(){
+    var company=val('company')||'(회사명 미입력)';
+    var site=val('site')||'(주소 미입력)';
+    var name=val('name')||'-';
+    var email=val('email')||'(이메일 미입력)';
+    var tel=val('tel')||'-';
+    var plan=val('plan')||'아직 미정 (무료 시안 먼저)';
+    var note=val('msg')||'-';
+    var subject='[무료 시안 신청] '+company+' 홈페이지 리뉴얼';
+    var lines=[
+      '안녕하세요, 에이넥스 웹 스튜디오 무료 시안을 신청합니다.',
+      '',
+      '· 회사명: '+company,
+      '· 홈페이지 주소: '+site,
+      '· 담당자: '+name,
+      '· 회신 이메일: '+email,
+      '· 연락처: '+tel,
+      '· 관심 패키지: '+plan,
+      '· 요청 사항: '+note,
+      '',
+      CONSENT,
+      '',
+      '(본 메일은 무료 시안 신청을 위해 위 내용으로 자동 작성되었습니다.)'
+    ];
+    return 'mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  }
+
+  function refreshLink(){
+    var url=buildMailto();
+    window.__lastMailto=url;
+    mailtoLink.setAttribute('href', url);
+    return url;
+  }
+  window.__buildMailto=buildMailto;
+
+  form.addEventListener('input', refreshLink);
+  form.addEventListener('change', function(e){
+    if(e.target && e.target.id==='consent'){return;}
+    refreshLink();
+  });
+
+  // pricing buttons prefill plan
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var sel=document.getElementById('plan');
+      var v=a.getAttribute('data-plan');
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===v){sel.selectedIndex=i;break;} }
+      refreshLink();
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok=true;
+    ['company','site','email'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el.value.trim()){el.style.borderColor='#d6453d';ok=false;} else {el.style.borderColor='';}
+    });
+    var email=document.getElementById('email');
+    if(email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){email.style.borderColor='#d6453d';ok=false;}
+    var consent=document.getElementById('consent');
+    if(!consent.checked) ok=false;
+    if(!ok){
+      msg.className='form-msg show err';
+      msg.textContent='필수 항목(*: 회사명·홈페이지 주소·회신 이메일)과 수신 동의 체크를 확인해 주세요.';
+      return;
+    }
+    var url=refreshLink();
+    msg.className='form-msg show';
+    msg.textContent='메일 앱을 열고 있습니다. 메일 앱이 열리지 않으면 아래 링크를 눌러 주세요.';
+    fallback.classList.add('show');
+    window.location.href=url;
+  });
+
+  // init fallback link
+  refreshLink();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
