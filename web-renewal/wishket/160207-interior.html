@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>도담인테리어 DODAM — 공간의 온도를 바꾸는 시공 | 맞춤 시안</title>
+<meta name="description" content="인테리어 회사 홍보 웹사이트 맞춤 시안 — 시공 사례 Before/After, 공간별 필터, AI 상담 챗봇 위젯, 무료 견적 문의. (에이넥스 웹 스튜디오 · 위시켓 160207)">
+<style>
+:root{
+  --ink:#1f1b17; --muted:#7c7469; --line:#e5dfd5; --bg:#f7f5f0; --paper:#fff;
+  --dark:#221e1a; --dark-2:#2e2823; --cream:#efe9df; --wood:#8d6b49; --bronze:#a87d52;
+  --radius:18px; --shadow:0 18px 44px rgba(34,30,26,.12); --max:1200px;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+
+.demo-ribbon{background:#221e1a;color:#d8d0c4;font-size:12.5px;line-height:1.55;text-align:center;padding:7px 14px}
+.demo-ribbon strong{color:#e0b385}
+
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:16px}
+.logo{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.logo b{font-family:var(--serif);font-size:23px;letter-spacing:.06em;color:var(--ink);font-weight:600}
+.logo span{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#3d372f}
+.nav-links a{padding:6px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{border-bottom-color:var(--wood);color:var(--wood)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.tel{font-size:13.5px;font-weight:700;color:#4a433a;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s;font-size:14.5px;text-align:center;line-height:1.4}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#3a322b}
+.btn-wood{background:var(--wood);color:#fff;box-shadow:0 8px 20px rgba(141,107,73,.28)}
+.btn-wood:hover{background:#7a5b3c}
+.btn-outline{border-color:rgba(255,255,255,.65);color:#fff;background:rgba(255,255,255,.06)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.btn-ghost{border-color:#cfc6b9;color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:9px 17px;font-size:13.5px}
+.burger{display:none;background:none;border:1.5px solid var(--line);border-radius:12px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.mobile-menu .m-cta{padding:16px 20px 20px;display:grid;gap:8px}
+
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;color:#fff;background:#2a2520}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%}
+.hero-bg svg{width:100%;height:100%}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,16,.88) 0%,rgba(22,19,16,.66) 38%,rgba(22,19,16,.22) 66%,rgba(22,19,16,.04) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:92px 0 80px}
+.hero-inner{max-width:630px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#e2c39c;margin-bottom:22px}
+.hero .eyebrow::before{content:"";width:34px;height:1px;background:#e2c39c}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,58px);line-height:1.22;letter-spacing:-.02em;margin:0 0 20px}
+.hero h1 em{font-style:normal;color:#e2c39c}
+.hero p.lead{font-size:clamp(15.5px,1.5vw,18px);color:#ddd4c7;max-width:520px;margin:0 0 30px;line-height:1.75}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;max-width:560px}
+.hero-stats b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;color:#fff;line-height:1.2}
+.hero-stats span{font-size:12.5px;color:#bdb2a3}
+.hero-badge{position:absolute;right:max(24px,calc((100% - var(--max))/2 + 10px));bottom:44px;z-index:3;background:rgba(255,255,255,.94);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 16px 36px rgba(0,0,0,.25);font-size:12.5px;line-height:1.5;max-width:240px}
+.hero-badge b{display:block;font-size:13.5px;color:var(--wood)}
+.hero-badge small{display:block;color:var(--muted);font-size:11.5px}
+
+section{padding:88px 0}
+.sec-head{max-width:760px;margin-bottom:42px}
+.sec-head .kicker{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--wood);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-head .kicker::before{content:"";width:28px;height:1px;background:var(--wood)}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.28;letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.paper{background:#fff}
+.cream{background:var(--cream)}
+
+/* works */
+.feature{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:40px}
+.feature-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.feature-top .ft-kicker{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--wood);margin-bottom:5px;display:block}
+.feature-top h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.3vw,27px);margin:0;line-height:1.3}
+.feature-top .ft-meta{font-size:13px;color:var(--muted)}
+.ba-stage{position:relative;border-radius:14px;overflow:hidden;background:#dfd8cc;user-select:none}
+.ba-stage svg{width:100%;height:auto}
+.ba-after{position:relative}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0);-webkit-clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba-before svg{width:100%;height:100%;object-fit:cover}
+.ba-tag{position:absolute;top:14px;font-size:11px;font-weight:700;letter-spacing:.14em;padding:5px 11px;border-radius:999px;z-index:4;line-height:1.4}
+.ba-tag.b{left:14px;background:rgba(34,30,26,.82);color:#fff}
+.ba-tag.a{right:14px;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;z-index:5;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.ba-handle::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.ba-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.ba-toggle{display:inline-flex;border:1.5px solid #d3cabd;border-radius:999px;padding:3px;background:#fff}
+.ba-toggle button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);cursor:pointer;line-height:1.4}
+.ba-toggle button[aria-pressed="true"]{background:var(--dark);color:#fff}
+.ba-slider-wrap{flex:1;min-width:160px;display:flex;align-items:center;gap:10px}
+.ba-slider-wrap input[type=range]{flex:1;accent-color:var(--wood);cursor:ew-resize;min-width:0;height:24px}
+.ba-pct{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;min-width:108px;text-align:right}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{border:1.5px solid #d6cdc0;background:#fff;color:#4d453b;font-weight:700;font-size:13.5px;padding:8px 17px;border-radius:999px;cursor:pointer;line-height:1.4}
+.filters button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
+.work:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.work.hidden{display:none}
+.work .art{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9e3d8;--w-wall:#ece5da;--w-floor:#bb9a76;--w-sofa:#d9d0c2;--w-mid:#b08961;--w-dark:#4c4034;--w-accent:#7f766a;--w-glow:#fff4dd;--w-frame:#3b342c;--w-sky:#d9e6ed}
+.work.showing-before .art{--w-wall:#c3b596;--w-floor:#8d7d63;--w-sofa:#6d5a47;--w-mid:#8f7d63;--w-dark:#3f3429;--w-accent:#918673;--w-glow:#f2e3b6;--w-frame:#665440;--w-sky:#b9c2c2;filter:saturate(.78) brightness(.94)}
+.work .art svg{width:100%;height:100%}
+.work .art::after{content:"AFTER";position:absolute;top:12px;right:12px;background:rgba(255,255,255,.94);color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.work.showing-before .art::after{content:"BEFORE";background:rgba(34,30,26,.84);color:#fff}
+.work .cat{position:absolute;top:12px;left:12px;background:rgba(34,30,26,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.work .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.work h3{font-family:var(--serif);font-weight:600;font-size:18px;margin:0;line-height:1.4}
+.work .meta{font-size:12.5px;color:var(--muted);font-weight:600}
+.work .desc{font-size:13.5px;color:#5e564c;margin:2px 0 6px;flex:1}
+.work .ba-toggle{align-self:flex-start;margin-top:4px}
+.work .ba-toggle button{padding:6px 12px;font-size:11.5px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative}
+.step .num{font-family:var(--serif);font-size:34px;color:#cdbfa9;line-height:1;display:block;margin-bottom:14px}
+.step h3{font-size:17px;margin:0 0 7px;font-weight:700}
+.step p{margin:0;font-size:13.8px;color:var(--muted)}
+.step .tag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--wood);background:#f4ede3;border-radius:999px;padding:3px 10px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.about-copy p{color:#514a41;font-size:16px;margin:0 0 16px}
+.cred{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cred span{font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:#463f36}
+.about-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.about-nums div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.about-nums b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2}
+.about-nums span{font-size:12px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.about-art{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.about-art svg{width:100%;height:auto}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.map-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative;background:#e9e6dc}
+.map-card svg{width:100%;height:auto}
+.map-pin{position:absolute;left:48%;top:44%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.map-pin b{background:var(--dark);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.loc-info{display:grid;gap:12px}
+.loc-row{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.loc-row .dot{flex:none;width:38px;height:38px;border-radius:11px;background:#f4ede3;display:flex;align-items:center;justify-content:center}
+.loc-row b{display:block;font-size:14px;margin-bottom:2px}
+.loc-row span{font-size:13.5px;color:var(--muted);display:block;line-height:1.55}
+
+/* quote */
+.quote{background:var(--dark);color:#fff}
+.quote .sec-head h2{color:#fff}
+.quote .sec-head p{color:#bfb5a8}
+.quote .sec-head .kicker{color:#e0b385}
+.quote .sec-head .kicker::before{background:#e0b385}
+.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.quote-copy h3{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);font-weight:600;line-height:1.35;margin:0 0 14px}
+.quote-copy p{color:#bfb5a8;font-size:15px;margin:0 0 24px}
+.quote-copy .tel-big{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);color:#e2c39c;margin-bottom:22px;letter-spacing:.02em}
+.q-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.q-points li{display:flex;gap:10px;font-size:14px;color:#d8d0c4;align-items:flex-start}
+.q-points li::before{content:"✓";color:#e2c39c;font-weight:800;flex:none}
+form.quote-form{background:#fff;color:var(--ink);border-radius:20px;padding:28px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12.5px;font-weight:700;color:#453e35}
+.field label span{color:#b4552d}
+.field input,.field select,.field textarea{border:1.5px solid #d7cfc2;border-radius:10px;padding:11px 13px;font-size:14.5px;color:var(--ink);background:#fff;width:100%;min-width:0}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--wood);outline:none;box-shadow:0 0 0 3px rgba(141,107,73,.15)}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#5c5347;margin:2px 0 16px;line-height:1.5}
+.consent input{margin-top:3px;width:16px;height:16px;flex:none}
+.form-note{font-size:12px;color:#8a8175;margin:12px 0 0;line-height:1.55}
+.form-msg{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13.5px;font-weight:700;line-height:1.5}
+.form-msg.show{display:block}
+.form-msg.ok{background:#e8f3ec;color:#1d6b43}
+.form-msg.err{background:#fdecea;color:#b3261e}
+
+/* footer */
+footer.site{background:#1b1815;color:#b8af9f;padding:46px 0 30px;font-size:13.5px}
+.foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-bottom:26px}
+footer.site b{color:#fff}
+footer.site strong{color:#fff}
+footer.site .demo-note{border-top:1px solid #332e28;padding-top:20px;font-size:12.5px;line-height:1.7;color:#9c9385}
+footer.site .demo-note strong{color:#e0b385}
+
+/* ===== AI chat widget ===== */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:9px;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:13px 20px 13px 15px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 14px 34px rgba(34,30,26,.4);line-height:1.3}
+.chat-fab:hover{background:#3a322b}
+.chat-fab .ico{position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.chat-fab .live{position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:#5fd08a;border:2px solid var(--dark)}
+.chat-panel{position:fixed;right:20px;bottom:84px;z-index:95;width:min(370px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));padding:0;background:#fff;border-radius:20px;box-shadow:0 28px 70px rgba(20,17,14,.42);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--dark);color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.chat-head b{display:block;font-size:14.5px}
+.chat-head small{display:block;font-size:11px;color:#b9ad9d;margin-top:1px}
+.chat-head .chat-close{background:rgba(255,255,255,.12);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;flex:none}
+.chat-log{padding:16px 16px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;flex:1;min-height:150px}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:keep-all}
+.msg.bot{background:#f3efe8;color:#2e2924;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--dark);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-quick{display:flex;gap:7px;flex-wrap:wrap;padding:8px 16px 10px;border-top:1px solid var(--line);flex:none}
+.chat-quick button{border:1.5px solid #d3cabd;background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:#3d372f;line-height:1.4}
+.chat-quick button:hover{border-color:var(--wood);color:var(--wood)}
+.chat-input-row{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line);flex:none;align-items:center}
+.chat-input-row input{flex:1;min-width:0;border:1.5px solid #d7cfc2;border-radius:999px;padding:10px 15px;font-size:13.5px}
+.chat-input-row input:focus{outline:none;border-color:var(--wood)}
+.chat-input-row button{background:var(--wood);color:#fff;border:0;border-radius:999px;padding:10px 17px;font-weight:700;font-size:13.5px;cursor:pointer;flex:none}
+.chat-input-row button:hover{background:#7a5b3c}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1040px){
+  .nav-links{display:none}
+  .nav-right .tel{display:none}
+  .burger{display:flex}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero-badge{display:none}
+}
+@media (max-width:860px){
+  .hero{min-height:560px}
+  .hero-scrim{background:linear-gradient(180deg,rgba(22,19,16,.86) 0%,rgba(22,19,16,.6) 55%,rgba(22,19,16,.78) 100%)}
+  .hero .wrap{padding:74px 0 64px}
+  .about-grid,.loc-grid,.quote-grid{grid-template-columns:1fr;gap:28px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:62px 0}
+  .works-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .feature{padding:14px}
+  .ba-controls{gap:10px}
+  .ba-pct{text-align:left;min-width:0}
+  .about-nums{grid-template-columns:1fr 1fr}
+  form.quote-form{padding:22px 18px}
+  .nav{min-height:64px}
+  .logo b{font-size:20px}
+  .nav-right .btn-wood{display:none}
+  .chat-fab{right:12px;bottom:12px;padding:11px 16px 11px 13px;font-size:13.5px}
+  .chat-panel{right:12px;bottom:72px;width:calc(100vw - 24px)}
+  .hero-stats{gap:16px 22px}
+  .demo-ribbon{font-size:11.5px}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="demo-ribbon">
+  <strong>에이넥스 웹 스튜디오</strong> · 위시켓 160207 인테리어 홍보 웹사이트 <strong>맞춤 시안</strong> · 브랜드명·시공 실적·연락처는 샘플 데이터입니다
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="도담인테리어 홈"><b>DODAM</b><span>도담 인테리어</span></a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#works">시공 사례</a>
+      <a href="#process">프로세스</a>
+      <a href="#about">회사 소개</a>
+      <a href="#location">오시는 길</a>
+      <a href="#quote">견적 문의</a>
+    </nav>
+    <div class="nav-right">
+      <span class="tel">T. 02-000-0000</span>
+      <a class="btn btn-wood btn-sm" href="#quote">무료 견적 문의</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#works">시공 사례</a>
+    <a href="#process">프로세스</a>
+    <a href="#about">회사 소개</a>
+    <a href="#location">오시는 길</a>
+    <a href="#quote">견적 문의</a>
+    <div class="m-cta">
+      <a class="btn btn-wood" href="#quote">무료 견적 문의</a>
+      <a class="btn btn-ghost" href="tel:02-000-0000">전화 상담 02-000-0000</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle" style="padding:0">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="hWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e9e1d4"/><stop offset="100%" stop-color="#cfc4b3"/></linearGradient>
+          <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b79c7b"/><stop offset="100%" stop-color="#8e775c"/></linearGradient>
+          <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6efe2"/><stop offset="55%" stop-color="#e5dccb"/><stop offset="100%" stop-color="#c8d4d6"/></linearGradient>
+          <radialGradient id="hGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff1d2" stop-opacity=".95"/><stop offset="100%" stop-color="#fff1d2" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2d5" stop-opacity=".75"/><stop offset="100%" stop-color="#fff2d5" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="1440" height="560" fill="url(#hWall)"/>
+        <rect y="560" width="1440" height="200" fill="url(#hFloor)"/>
+        <g opacity=".35" stroke="#7d6850" stroke-width="2">
+          <path d="M0 620 H1440 M0 690 H1440"/>
+          <path d="M220 560 L160 760 M520 560 L470 760 M820 560 L790 760 M1120 560 L1120 760 M1380 560 L1440 700"/>
+        </g>
+        <rect y="552" width="1440" height="10" fill="#d9cfbf"/>
+        <!-- arched window -->
+        <g>
+          <rect x="800" y="70" width="390" height="490" rx="0" fill="#f8f4ec"/>
+          <path d="M800 140 A195 140 0 0 1 1190 140 V560 H800 Z" fill="url(#hSky)" stroke="#3c342b" stroke-width="14"/>
+          <path d="M995 14 V560 M800 320 H1190" stroke="#3c342b" stroke-width="10"/>
+          <circle cx="1090" cy="150" r="90" fill="url(#hGlow)"/>
+          <!-- curtains -->
+          <path d="M744 44 H806 V590 H744 Q758 320 744 44Z" fill="#f3ede3"/>
+          <path d="M770 60 Q762 300 776 580 M790 60 Q784 300 796 580" stroke="#d9d0c2" stroke-width="3" fill="none"/>
+          <path d="M1184 44 H1248 Q1236 320 1248 590 H1184 Z" fill="#efe8dc" opacity=".9"/>
+          <!-- sun patch on floor -->
+          <path d="M840 560 H1180 L1260 760 H760 Z" fill="url(#hSun)"/>
+        </g>
+        <!-- wall art -->
+        <g>
+          <rect x="500" y="130" width="150" height="110" rx="4" fill="#f6f1e8" stroke="#3c342b" stroke-width="8"/>
+          <circle cx="560" cy="180" r="24" fill="#c7a67f"/>
+          <path d="M520 220 Q570 170 620 220" fill="#8d6b49" opacity=".7"/>
+        </g>
+        <!-- pendant -->
+        <path d="M470 0 V120" stroke="#3c342b" stroke-width="4"/>
+        <path d="M436 150 A36 36 0 0 1 504 150 Z" fill="#3c342b"/>
+        <ellipse cx="470" cy="168" rx="52" ry="16" fill="url(#hGlow)"/>
+        <!-- rug -->
+        <ellipse cx="600" cy="676" rx="430" ry="64" fill="#d8cbb8" opacity=".75"/>
+        <ellipse cx="600" cy="676" rx="360" ry="48" fill="none" stroke="#c0b199" stroke-width="3" opacity=".7"/>
+        <!-- sofa -->
+        <g>
+          <rect x="300" y="450" width="520" height="150" rx="28" fill="#ded5c6"/>
+          <rect x="320" y="360" width="480" height="110" rx="30" fill="#e8e0d3"/>
+          <rect x="350" y="378" width="140" height="86" rx="20" fill="#e3dacb"/>
+          <rect x="500" y="378" width="140" height="86" rx="20" fill="#e3dacb"/>
+          <rect x="650" y="378" width="130" height="86" rx="20" fill="#e3dacb"/>
+          <rect x="360" y="452" width="190" height="58" rx="18" fill="#eae2d5"/>
+          <rect x="566" y="452" width="190" height="58" rx="18" fill="#eae2d5"/>
+          <rect x="342" y="390" width="72" height="72" rx="16" fill="#b08961"/>
+          <rect x="670" y="390" width="72" height="72" rx="16" fill="#71685d"/>
+          <rect x="322" y="590" width="14" height="34" rx="4" fill="#4a3f34"/>
+          <rect x="784" y="590" width="14" height="34" rx="4" fill="#4a3f34"/>
+        </g>
+        <!-- coffee table -->
+        <g>
+          <ellipse cx="560" cy="628" rx="130" ry="24" fill="#5b4a3a"/>
+          <rect x="546" y="636" width="28" height="46" fill="#4a3c2e"/>
+          <ellipse cx="546" cy="682" rx="72" ry="10" fill="#4a3c2e"/>
+          <rect x="596" y="588" width="26" height="34" rx="6" fill="#e9e1d4"/>
+          <path d="M609 588 q-16-26 2-44 q10 14 3 26" fill="#7e8a6c"/>
+        </g>
+        <!-- plant -->
+        <g>
+          <path d="M128 560 h80 l-12 92 h-56 z" fill="#c7b9a5"/>
+          <path d="M168 560 q-44-70 -18-140 q30 40 18 140z" fill="#6f7f60"/>
+          <path d="M170 560 q44-64 22-128 q-36 42 -22 128z" fill="#7f8f6f"/>
+          <path d="M168 560 q-8-90 12-150 q16 66 -12 150z" fill="#5e6e52"/>
+        </g>
+        <!-- side lamp -->
+        <g>
+          <path d="M1260 640 V300 Q1260 220 1176 222" fill="none" stroke="#3c342b" stroke-width="6"/>
+          <path d="M1150 222 h54 l16 46 h-86 z" fill="#e2c9a4"/>
+          <ellipse cx="1176" cy="280" rx="66" ry="30" fill="url(#hGlow)"/>
+          <ellipse cx="1260" cy="644" rx="44" ry="10" fill="#3c342b"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">INTERIOR DESIGN &amp; CONSTRUCTION · SINCE 2012</span>
+        <h1 id="heroTitle">머무는 시간이<br><em>바뀌는 공간</em></h1>
+        <p class="lead">주거·상업·오피스. 도담인테리어는 설계부터 시공, 사후관리까지 한 팀이 책임집니다. 상담 후 24시간 안에 투명한 무료 견적서를 보내드립니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-wood" href="#quote">무료 견적 문의</a>
+          <a class="btn btn-outline" href="#works">시공 사례 보기</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>420+</b><span>누적 시공 현장</span></div>
+          <div><b>14년</b><span>업계 경력</span></div>
+          <div><b>2년</b><span>하자 보증</span></div>
+          <div><b>4.9<span style="font-size:.6em">/5</span></b><span>고객 만족도 (샘플)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge"><b>2026 서울 우수 시공 스튜디오</b><small>실내건축공사업 등록 · 배상책임보험 가입 (샘플)</small></div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="paper">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">SELECTED WORKS</span>
+        <h2>공간별 시공 사례</h2>
+        <p>주거·상업·오피스 현장을 공간별로 골라 보세요. 슬라이더와 카드의 BEFORE/AFTER 버튼으로 시공 전후를 바로 비교할 수 있습니다.</p>
+      </div>
+
+      <!-- featured BA -->
+      <div class="feature reveal">
+        <div class="feature-top">
+          <div>
+            <span class="ft-kicker">FEATURED CASE · BEFORE / AFTER</span>
+            <h3>한남동 주택 리노베이션 — 거실</h3>
+          </div>
+          <span class="ft-meta">주거 · 34평 · 6주 · 서울 한남동 (샘플)</span>
+        </div>
+        <div class="ba-stage" id="baCompare" style="--pos:50%">
+          <div class="ba-after" aria-label="시공 후">
+            <svg viewBox="0 0 800 450" role="img" aria-label="시공 후 거실 일러스트">
+              <defs>
+                <linearGradient id="faw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eee8dd"/><stop offset="100%" stop-color="#d8cfc0"/></linearGradient>
+                <linearGradient id="faf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bf9d78"/><stop offset="100%" stop-color="#a17f5c"/></linearGradient>
+                <linearGradient id="fas" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3ecf0"/><stop offset="100%" stop-color="#b9cbd2"/></linearGradient>
+                <radialGradient id="fag" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff3d8" stop-opacity=".95"/><stop offset="100%" stop-color="#fff3d8" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="800" height="320" fill="url(#faw)"/>
+              <rect y="320" width="800" height="130" fill="url(#faf)"/>
+              <g opacity=".3" stroke="#6e5a45" stroke-width="2"><path d="M0 360 H800 M0 404 H800"/><path d="M160 320 L120 450 M420 320 L400 450 M660 320 L670 450"/></g>
+              <rect x="520" y="44" width="220" height="252" fill="url(#fas)" stroke="#332d26" stroke-width="9"/>
+              <path d="M630 44 V296 M520 170 H740" stroke="#332d26" stroke-width="6"/>
+              <circle cx="700" cy="110" r="58" fill="url(#fag)"/>
+              <path d="M528 296 L740 296 L790 450 L480 450 Z" fill="#fff2d6" opacity=".42"/>
+              <rect x="486" y="44" width="34" height="252" fill="#f4efe6"/>
+              <path d="M500 48 Q492 170 502 296" stroke="#ddd4c6" stroke-width="3" fill="none"/>
+              <!-- mirror arch -->
+              <path d="M70 300 V140 A52 52 0 0 1 174 140 V300 Z" fill="#d8c4a8" stroke="#8d6b49" stroke-width="7"/>
+              <path d="M92 300 V150 A30 30 0 0 1 152 150 V300 Z" fill="#efe7da"/>
+              <!-- art -->
+              <rect x="372" y="58" width="64" height="86" fill="#f7f2e9" stroke="#3a332b" stroke-width="6"/>
+              <circle cx="404" cy="96" r="15" fill="#c29d73"/>
+              <!-- sofa -->
+              <rect x="196" y="252" width="352" height="108" rx="22" fill="#ded5c6"/>
+              <rect x="212" y="196" width="320" height="84" rx="24" fill="#e8e0d3"/>
+              <rect x="232" y="328" width="136" height="40" rx="14" fill="#ebe3d7"/>
+              <rect x="380" y="328" width="136" height="40" rx="14" fill="#ebe3d7"/>
+              <rect x="228" y="208" width="52" height="54" rx="12" fill="#b08961"/>
+              <rect x="452" y="208" width="52" height="54" rx="12" fill="#6e665c"/>
+              <rect x="210" y="358" width="12" height="24" rx="4" fill="#493e33"/>
+              <rect x="520" y="358" width="12" height="24" rx="4" fill="#493e33"/>
+              <!-- coffee table -->
+              <ellipse cx="380" cy="388" rx="96" ry="17" fill="#5b4a3a"/>
+              <rect x="370" y="392" width="20" height="34" fill="#4a3c2e"/>
+              <ellipse cx="380" cy="426" rx="52" ry="7" fill="#4a3c2e"/>
+              <rect x="404" y="360" width="18" height="24" rx="4" fill="#e9e1d4"/>
+              <path d="M413 360 q-12-18 1-30 q8 10 2 18" fill="#7e8a6c"/>
+              <!-- pendant -->
+              <path d="M382 0 V104" stroke="#3a332b" stroke-width="3"/>
+              <path d="M360 126 A22 22 0 0 1 404 126 Z" fill="#3a332b"/>
+              <ellipse cx="382" cy="140" rx="34" ry="11" fill="url(#fag)"/>
+              <!-- plant -->
+              <path d="M664 296 h40 l-6 44 h-28 z" fill="#c4b6a2"/>
+              <path d="M684 296 q-24-36 -10-72 q18 20 10 72z" fill="#6f7f60"/>
+              <path d="M686 296 q24-32 12-64 q-20 22 -12 64z" fill="#7f8f6f"/>
+              <ellipse cx="400" cy="426" rx="290" ry="24" fill="#d8cbb8" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="ba-before" id="baBeforeLayer" aria-label="시공 전">
+            <svg viewBox="0 0 800 450" role="img" aria-label="시공 전 거실 일러스트" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="fbStripe" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#c6b795"/><rect width="7" height="26" fill="#b8a883"/></pattern>
+              </defs>
+              <rect width="800" height="320" fill="url(#fbStripe)"/>
+              <rect y="320" width="800" height="130" fill="#8d7c61"/>
+              <g opacity=".35" stroke="#5c4f3c" stroke-width="2"><path d="M0 320 H800 M0 370 H800 M0 420 H800"/><path d="M100 320 V450 M260 320 V450 M420 320 V450 M580 320 V450 M740 320 V450"/></g>
+              <rect width="800" height="26" fill="#d7d0bf"/>
+              <!-- fluorescent light -->
+              <rect x="330" y="30" width="140" height="12" rx="4" fill="#f7f3e4" stroke="#9c937e" stroke-width="2"/>
+              <!-- old blinds window -->
+              <rect x="540" y="70" width="170" height="170" fill="#aeb9b8" stroke="#66553f" stroke-width="8"/>
+              <g stroke="#d6d2c4" stroke-width="5"><path d="M540 96 H710 M540 122 H710 M540 148 H710 M540 174 H710 M540 200 H710"/></g>
+              <!-- calendar -->
+              <rect x="380" y="86" width="72" height="90" fill="#f2efe4" stroke="#7c6f58" stroke-width="3"/>
+              <rect x="380" y="86" width="72" height="22" fill="#b3714f"/>
+              <g stroke="#9f9888" stroke-width="2"><path d="M390 124 H442 M390 138 H442 M390 152 H430"/></g>
+              <!-- old cupboard -->
+              <rect x="54" y="176" width="104" height="190" fill="#7a664c"/>
+              <path d="M106 176 V366 M54 270 H158" stroke="#5c4c36" stroke-width="4"/>
+              <rect x="70" y="200" width="24" height="30" fill="#907b5d"/>
+              <!-- old sofa -->
+              <rect x="190" y="262" width="350" height="110" rx="8" fill="#6f5a45"/>
+              <rect x="200" y="196" width="330" height="86" rx="8" fill="#7c654e"/>
+              <rect x="218" y="214" width="140" height="62" rx="6" fill="#725b45"/>
+              <rect x="372" y="214" width="140" height="62" rx="6" fill="#725b45"/>
+              <rect x="204" y="342" width="12" height="30" fill="#463726"/>
+              <rect x="516" y="342" width="12" height="30" fill="#463726"/>
+              <circle cx="260" cy="300" r="3" fill="#5e4a37"/><circle cx="320" cy="290" r="3" fill="#5e4a37"/><circle cx="420" cy="304" r="3" fill="#5e4a37"/>
+              <rect x="196" y="244" width="46" height="56" rx="4" fill="#8d7d63"/>
+              <!-- CRT TV on stand -->
+              <rect x="560" y="264" width="140" height="104" rx="6" fill="#66543f"/>
+              <rect x="586" y="310" width="88" height="14" fill="#4e4030"/>
+              <rect x="572" y="184" width="116" height="86" rx="10" fill="#4c4338"/>
+              <rect x="584" y="196" width="80" height="62" rx="6" fill="#98a19a"/>
+              <path d="M624 184 L600 122 M624 184 L648 120" stroke="#4c4338" stroke-width="4"/>
+              <!-- mat -->
+              <rect x="300" y="398" width="200" height="34" rx="6" fill="#a8987c"/>
+              <path d="M300 414 H500" stroke="#8d7d63" stroke-width="3"/>
+              <!-- old frame -->
+              <rect x="80" y="64" width="90" height="70" fill="#e1d7bf" stroke="#66543f" stroke-width="6"/>
+              <path d="M96 118 q30-40 58 0" fill="#9b8565"/>
+            </svg>
+          </div>
+          <span class="ba-tag b">BEFORE · 시공 전</span>
+          <span class="ba-tag a">AFTER · 시공 후</span>
+          <div class="ba-handle"></div>
+        </div>
+        <div class="ba-controls">
+          <div class="ba-toggle" role="group" aria-label="시공 전 후 선택">
+            <button type="button" id="baBeforeBtn" aria-pressed="false">BEFORE</button>
+            <button type="button" id="baAfterBtn" aria-pressed="false">AFTER</button>
+          </div>
+          <div class="ba-slider-wrap">
+            <input type="range" id="baRange" min="0" max="100" value="50" step="1" aria-label="시공 전후 비교 슬라이더">
+            <span class="ba-pct" id="baPct">시공 전 50% · 후 50%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters" id="workFilters" role="group" aria-label="공간별 필터">
+        <button type="button" data-filter="all" aria-pressed="true">전체 6</button>
+        <button type="button" data-filter="residential" aria-pressed="false">주거 2</button>
+        <button type="button" data-filter="commercial" aria-pressed="false">상업 2</button>
+        <button type="button" data-filter="office" aria-pressed="false">오피스 2</button>
+      </div>
+
+      <div class="works-grid" id="worksGrid">
+        <!-- 1 residential -->
+        <article class="work reveal" data-cat="residential">
+          <div class="art" aria-hidden="true">
+            <span class="cat">주거</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="205" fill="var(--w-wall)"/>
+              <rect y="205" width="400" height="95" fill="var(--w-floor)"/>
+              <rect x="250" y="34" width="112" height="152" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="6"/>
+              <path d="M306 34 V186 M250 110 H362" stroke="var(--w-frame)" stroke-width="4"/>
+              <circle cx="340" cy="72" r="30" fill="var(--w-glow)"/>
+              <path d="M254 186 H362 L390 280 H224 Z" fill="var(--w-glow)" opacity=".4"/>
+              <rect x="40" y="62" width="60" height="76" fill="var(--w-wall)" stroke="var(--w-frame)" stroke-width="5"/>
+              <circle cx="70" cy="92" r="13" fill="var(--w-mid)"/>
+              <rect x="100" y="160" width="180" height="62" rx="13" fill="var(--w-sofa)"/>
+              <rect x="112" y="122" width="156" height="50" rx="14" fill="var(--w-sofa)"/>
+              <rect x="124" y="130" width="38" height="36" rx="8" fill="var(--w-mid)"/>
+              <rect x="220" y="130" width="38" height="36" rx="8" fill="var(--w-accent)"/>
+              <rect x="108" y="220" width="8" height="16" fill="var(--w-dark)"/><rect x="264" y="220" width="8" height="16" fill="var(--w-dark)"/>
+              <ellipse cx="190" cy="250" rx="46" ry="9" fill="var(--w-dark)" opacity=".7"/>
+              <rect x="150" y="201" width="80" height="6" rx="3" fill="var(--w-dark)"/>
+              <path d="M190 0 V54" stroke="var(--w-dark)" stroke-width="2"/>
+              <path d="M176 66 A14 14 0 0 1 204 66 Z" fill="var(--w-dark)"/>
+              <ellipse cx="190" cy="76" rx="22" ry="7" fill="var(--w-glow)"/>
+              <path d="M330 196 h24 l-4 26 h-16 z" fill="var(--w-accent)"/>
+              <path d="M342 196 q-16-24 -6-48 q12 14 6 48z" fill="#6f7f60"/>
+              <path d="M343 196 q16-22 8-42 q-14 14 -8 42z" fill="#7f8f6f"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>성수동 32평 아파트 리모델링</h3>
+            <span class="meta">주거 · 32평 · 5주 · 서울 성수동</span>
+            <p class="desc">좁은 거실과 어두운 주방을 하나로 열어 채광과 동선을 살린 화이트·우드 톤 리모델링.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 residential (dining/kitchen) -->
+        <article class="work reveal" data-cat="residential">
+          <div class="art" aria-hidden="true">
+            <span class="cat">주거</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="200" fill="var(--w-wall)"/>
+              <rect y="200" width="400" height="100" fill="var(--w-floor)"/>
+              <rect x="36" y="44" width="128" height="86" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="5"/>
+              <path d="M100 44 V130 M36 88 H164" stroke="var(--w-frame)" stroke-width="3"/>
+              <rect x="222" y="34" width="146" height="60" rx="8" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="5"/>
+              <path d="M222 78 H368" stroke="var(--w-frame)" stroke-width="3"/>
+              <!-- island -->
+              <rect x="80" y="168" width="240" height="74" rx="8" fill="var(--w-sofa)"/>
+              <rect x="80" y="160" width="240" height="14" rx="6" fill="var(--w-dark)"/>
+              <rect x="96" y="192" width="86" height="50" rx="4" fill="var(--w-mid)" opacity=".8"/>
+              <rect x="196" y="192" width="108" height="50" rx="4" fill="var(--w-mid)" opacity=".55"/>
+              <path d="M96 218 H304" stroke="var(--w-dark)" stroke-width="3"/>
+              <!-- stools -->
+              <g fill="var(--w-accent)"><rect x="112" y="242" width="36" height="10" rx="5"/><rect x="126" y="252" width="8" height="28"/><rect x="256" y="242" width="36" height="10" rx="5"/><rect x="270" y="252" width="8" height="28"/></g>
+              <!-- pendants -->
+              <g stroke="var(--w-dark)" stroke-width="2"><path d="M150 0 V70 M200 0 V70 M250 0 V70"/></g>
+              <g fill="var(--w-dark)"><path d="M134 82 A16 16 0 0 1 166 82 Z"/><path d="M184 82 A16 16 0 0 1 216 82 Z"/><path d="M234 82 A16 16 0 0 1 266 82 Z"/></g>
+              <g fill="var(--w-glow)"><ellipse cx="150" cy="94" rx="20" ry="6"/><ellipse cx="200" cy="94" rx="20" ry="6"/><ellipse cx="250" cy="94" rx="20" ry="6"/></g>
+              <!-- plant + bowl -->
+              <rect x="330" y="150" width="30" height="40" rx="4" fill="var(--w-mid)"/>
+              <path d="M345 150 q-20-30 -8-60 q16 18 8 60z" fill="#6f7f60"/>
+              <path d="M346 150 q20-26 10-54 q-16 18 -10 54z" fill="#7f8f6f"/>
+              <ellipse cx="200" cy="278" rx="150" ry="12" fill="var(--w-dark)" opacity=".12"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>판교 타운하우스 다이닝·주방</h3>
+            <span class="meta">주거 · 48평 · 7주 · 경기 판교</span>
+            <p class="desc">가족의 식사와 대화가 중심이 되도록 아일랜드 주방과 팬트리 수납을 새로 설계했습니다.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 commercial cafe -->
+        <article class="work reveal" data-cat="commercial">
+          <div class="art" aria-hidden="true">
+            <span class="cat">상업</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="200" fill="var(--w-wall)"/>
+              <rect y="200" width="400" height="100" fill="var(--w-floor)"/>
+              <rect x="40" y="34" width="150" height="62" rx="6" fill="var(--w-dark)"/>
+              <g stroke="var(--w-glow)" stroke-width="4" stroke-linecap="round"><path d="M58 56 H172 M58 72 H132"/></g>
+              <rect x="220" y="42" width="140" height="100" rx="6" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="5"/>
+              <path d="M290 42 V142" stroke="var(--w-frame)" stroke-width="3"/>
+              <!-- counter -->
+              <rect x="54" y="176" width="292" height="74" rx="8" fill="var(--w-sofa)"/>
+              <rect x="54" y="168" width="292" height="14" rx="6" fill="var(--w-dark)"/>
+              <g fill="var(--w-mid)" opacity=".75"><rect x="78" y="196" width="72" height="54" rx="4"/><rect x="162" y="196" width="72" height="54" rx="4"/><rect x="246" y="196" width="80" height="54" rx="4"/></g>
+              <!-- espresso machine -->
+              <rect x="96" y="128" width="62" height="42" rx="6" fill="var(--w-dark)"/>
+              <circle cx="127" cy="150" r="8" fill="var(--w-glow)"/>
+              <rect x="106" y="166" width="44" height="6" fill="var(--w-dark)"/>
+              <!-- stools -->
+              <g fill="var(--w-accent)"><rect x="88" y="240" width="40" height="10" rx="5"/><rect x="104" y="250" width="8" height="28"/><rect x="272" y="240" width="40" height="10" rx="5"/><rect x="288" y="250" width="8" height="28"/></g>
+              <!-- pendant lights -->
+              <g stroke="var(--w-dark)" stroke-width="2"><path d="M140 0 V84 M250 0 V84"/></g>
+              <g fill="var(--w-mid)"><path d="M122 102 A18 18 0 0 1 158 102 Z"/><path d="M232 102 A18 18 0 0 1 268 102 Z"/></g>
+              <g fill="var(--w-glow)"><ellipse cx="140" cy="116" rx="22" ry="7"/><ellipse cx="250" cy="116" rx="22" ry="7"/></g>
+              <!-- plant -->
+              <path d="M350 200 h28 l-5 30 h-18 z" fill="var(--w-accent)"/>
+              <path d="M364 200 q-18-28 -8-56 q14 18 8 56z" fill="#6f7f60"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>연남동 카페 ‘모먼트’</h3>
+            <span class="meta">상업 · 22평 · 4주 · 서울 연남동</span>
+            <p class="desc">바리스타 동선을 줄이고 손님이 머무는 창가 좌석을 넓힌 우드·그린 톤 카페 인테리어.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 commercial retail -->
+        <article class="work reveal" data-cat="commercial">
+          <div class="art" aria-hidden="true">
+            <span class="cat">상업</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="200" fill="var(--w-wall)"/>
+              <rect y="200" width="400" height="100" fill="var(--w-floor)"/>
+              <!-- shelves -->
+              <rect x="36" y="38" width="150" height="170" rx="6" fill="var(--w-sofa)"/>
+              <g stroke="var(--w-dark)" stroke-width="4"><path d="M36 92 H186 M36 146 H186"/></g>
+              <g fill="var(--w-mid)"><rect x="52" y="56" width="24" height="32" rx="3"/><rect x="86" y="64" width="20" height="24" rx="3"/><rect x="118" y="54" width="26" height="34" rx="3"/><rect x="152" y="66" width="20" height="22" rx="3"/></g>
+              <g fill="var(--w-accent)"><rect x="54" y="110" width="28" height="32" rx="3"/><rect x="94" y="118" width="22" height="24" rx="3"/><rect x="128" y="108" width="30" height="34" rx="3"/></g>
+              <g fill="var(--w-dark)" opacity=".7"><rect x="52" y="160" width="22" height="38" rx="3"/><rect x="86" y="168" width="26" height="30" rx="3"/><rect x="124" y="158" width="20" height="40" rx="3"/></g>
+              <!-- window -->
+              <rect x="226" y="34" width="140" height="138" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="6"/>
+              <path d="M296 34 V172" stroke="var(--w-frame)" stroke-width="3"/>
+              <!-- display plinth -->
+              <rect x="236" y="176" width="120" height="64" rx="6" fill="var(--w-mid)"/>
+              <rect x="256" y="148" width="36" height="30" rx="4" fill="var(--w-dark)"/>
+              <rect x="304" y="156" width="28" height="22" rx="4" fill="var(--w-sofa)"/>
+              <!-- spotlights -->
+              <g stroke="var(--w-dark)" stroke-width="3"><path d="M120 0 V22 M200 0 V22 M280 0 V22"/></g>
+              <g fill="var(--w-dark)"><rect x="108" y="22" width="24" height="12" rx="4"/><rect x="188" y="22" width="24" height="12" rx="4"/><rect x="268" y="22" width="24" height="12" rx="4"/></g>
+              <g fill="var(--w-glow)" opacity=".7"><path d="M108 36 L84 180 H144 L132 36Z"/><path d="M268 36 L248 180 H308 L292 36Z"/></g>
+              <ellipse cx="200" cy="268" rx="160" ry="12" fill="var(--w-dark)" opacity=".12"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>강남 플래그십 스토어</h3>
+            <span class="meta">상업 · 38평 · 5주 · 서울 신사동</span>
+            <p class="desc">제품이 주인공이 되도록 조명과 진열대를 정리하고, 입구에서 계산대까지 시선을 유도했습니다.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 office lounge -->
+        <article class="work reveal" data-cat="office">
+          <div class="art" aria-hidden="true">
+            <span class="cat">오피스</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="200" fill="var(--w-wall)"/>
+              <rect y="200" width="400" height="100" fill="var(--w-floor)"/>
+              <rect x="226" y="34" width="140" height="120" fill="var(--w-sky)" stroke="var(--w-frame)" stroke-width="6"/>
+              <path d="M296 34 V154 M226 94 H366" stroke="var(--w-frame)" stroke-width="3"/>
+              <!-- desk -->
+              <rect x="52" y="164" width="230" height="12" rx="6" fill="var(--w-dark)"/>
+              <rect x="66" y="176" width="10" height="60" fill="var(--w-dark)"/><rect x="258" y="176" width="10" height="60" fill="var(--w-dark)"/>
+              <rect x="92" y="118" width="76" height="46" rx="6" fill="var(--w-dark)"/>
+              <rect x="98" y="124" width="64" height="34" rx="3" fill="var(--w-sky)"/>
+              <rect x="186" y="140" width="40" height="24" rx="4" fill="var(--w-mid)"/>
+              <!-- chair -->
+              <rect x="150" y="186" width="56" height="52" rx="12" fill="var(--w-sofa)"/>
+              <rect x="162" y="238" width="10" height="22" fill="var(--w-dark)"/><rect x="184" y="238" width="10" height="22" fill="var(--w-dark)"/>
+              <!-- lounge sofa right -->
+              <rect x="300" y="168" width="84" height="54" rx="12" fill="var(--w-mid)"/>
+              <rect x="306" y="140" width="72" height="38" rx="12" fill="var(--w-sofa)"/>
+              <!-- plants / lamp -->
+              <rect x="34" y="132" width="30" height="68" rx="4" fill="var(--w-accent)"/>
+              <path d="M50 132 q-22-36 -8-72 q16 24 8 72z" fill="#6f7f60"/>
+              <path d="M52 132 q22-32 12-62 q-18 24 -12 62z" fill="#7f8f6f"/>
+              <path d="M262 0 V72" stroke="var(--w-dark)" stroke-width="3"/>
+              <path d="M246 92 A18 16 0 0 1 278 92 Z" fill="var(--w-dark)"/>
+              <ellipse cx="262" cy="104" rx="24" ry="8" fill="var(--w-glow)"/>
+              <ellipse cx="190" cy="266" rx="150" ry="12" fill="var(--w-dark)" opacity=".12"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>역삼 스타트업 오피스 라운지</h3>
+            <span class="meta">오피스 · 65평 · 6주 · 서울 역삼동</span>
+            <p class="desc">업무 좌석과 휴게 라운지를 분리하고, 방음 부스와 라운지 조명으로 집중과 휴식을 모두 잡았습니다.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 office seminar -->
+        <article class="work reveal" data-cat="office">
+          <div class="art" aria-hidden="true">
+            <span class="cat">오피스</span>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="200" fill="var(--w-wall)"/>
+              <rect y="200" width="400" height="100" fill="var(--w-floor)"/>
+              <rect x="110" y="30" width="180" height="104" rx="6" fill="var(--w-dark)"/>
+              <rect x="118" y="38" width="164" height="88" rx="3" fill="var(--w-sky)"/>
+              <path d="M136 104 L170 70 L200 92 L236 52 L264 80" fill="none" stroke="var(--w-mid)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="244" y="140" width="84" height="60" rx="8" fill="var(--w-sofa)"/>
+              <path d="M286 140 q-20-30 -8-60 q16 18 8 60z" fill="#6f7f60"/>
+              <!-- long table -->
+              <rect x="50" y="166" width="300" height="12" rx="6" fill="var(--w-dark)"/>
+              <rect x="72" y="178" width="10" height="66" fill="var(--w-dark)"/><rect x="318" y="178" width="10" height="66" fill="var(--w-dark)"/>
+              <!-- chairs -->
+              <g fill="var(--w-mid)">
+                <rect x="70" y="140" width="42" height="26" rx="8"/><rect x="150" y="140" width="42" height="26" rx="8"/><rect x="230" y="140" width="42" height="26" rx="8"/>
+                <rect x="70" y="192" width="42" height="34" rx="8"/><rect x="150" y="192" width="42" height="34" rx="8"/><rect x="230" y="192" width="42" height="34" rx="8"/>
+              </g>
+              <g fill="var(--w-dark)"><rect x="86" y="160" width="8" height="8"/><rect x="166" y="160" width="8" height="8"/><rect x="246" y="160" width="8" height="8"/></g>
+              <!-- ceiling lights -->
+              <g stroke="var(--w-dark)" stroke-width="2"><path d="M80 0 V26 M160 0 V26 M240 0 V26 M320 0 V26"/></g>
+              <g fill="var(--w-glow)"><ellipse cx="80" cy="36" rx="26" ry="6"/><ellipse cx="160" cy="36" rx="26" ry="6"/><ellipse cx="240" cy="36" rx="26" ry="6"/><ellipse cx="320" cy="36" rx="26" ry="6"/></g>
+              <ellipse cx="200" cy="262" rx="160" ry="12" fill="var(--w-dark)" opacity=".12"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>광교 B2B 세미나 오피스</h3>
+            <span class="meta">오피스 · 50평 · 5주 · 경기 광교</span>
+            <p class="desc">방문 고객을 맞이하는 접견·세미나 공간과 사무 공간을 나눈 차분한 그레이 톤 오피스.</p>
+            <div class="ba-toggle" role="group" aria-label="전후 보기">
+              <button type="button" class="ba-btn" data-view="before" aria-pressed="false">BEFORE</button>
+              <button type="button" class="ba-btn" data-view="after" aria-pressed="true">AFTER</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="cream">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">HOW WE WORK</span>
+        <h2>시공 프로세스 4단계</h2>
+        <p>상담부터 사후관리까지 한 팀이 담당합니다. 모든 단계에서 진행 상황을 사진으로 공유합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="num">01</span><h3>상담 · 현장 측정</h3><p>공간과 생활 방식을 듣고 현장을 직접 측정해 필요한 공사를 정리합니다.</p><span class="tag">무료</span></div>
+        <div class="step reveal"><span class="num">02</span><h3>설계 · 3D 시안 · 견적</h3><p>평면·자재·조명을 포함한 시안과 항목별 투명한 견적서를 드립니다.</p><span class="tag">24시간 내 견적</span></div>
+        <div class="step reveal"><span class="num">03</span><h3>시공 · 현장 감리</h3><p>전담 실장이 매일 공정·일정·안전을 점검하고 진행 사진을 공유합니다.</p><span class="tag">전담 실장제</span></div>
+        <div class="step reveal"><span class="num">04</span><h3>완료 · 사후관리</h3><p>준공 후 2년 하자 보증, 입주 후 미세 조정까지 책임집니다.</p><span class="tag">2년 보증</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="paper">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="sec-head" style="margin-bottom:20px">
+            <span class="kicker">ABOUT DODAM</span>
+            <h2>공간을 아는 팀이<br>끝까지 시공합니다</h2>
+          </div>
+          <p>도담인테리어는 2012년부터 주거·상업·오피스 공간을 설계하고 시공해 온 실내건축 전문 스튜디오입니다. 디자이너와 시공 실장이 같은 팀으로 움직여, 도면과 현장이 어긋나지 않도록 합니다.</p>
+          <p>과장된 마감보다 오래 쓰는 자재와 정직한 견적을 우선합니다. 상담은 무료이며, 평수와 예산대만 알려 주셔도 대략적인 방향과 비용을 먼저 안내해 드립니다.</p>
+          <div class="cred">
+            <span>실내건축공사업 등록 (샘플)</span>
+            <span>2억 원 배상책임보험</span>
+            <span>2년 하자 보증</span>
+            <span>자재·조명 직접 시공팀</span>
+          </div>
+          <div class="about-nums">
+            <div><b>420+</b><span>누적 시공 현장</span></div>
+            <div><b>14년</b><span>업계 경력</span></div>
+            <div><b>4.9/5</b><span>고객 만족도 (샘플)</span></div>
+          </div>
+        </div>
+        <div class="about-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 600 480" role="img" aria-label="도담인테리어 스튜디오 일러스트">
+            <defs>
+              <linearGradient id="abWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#efe9de"/><stop offset="100%" stop-color="#ddd3c3"/></linearGradient>
+              <linearGradient id="abFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b99976"/><stop offset="100%" stop-color="#987c5d"/></linearGradient>
+            </defs>
+            <rect width="600" height="340" fill="url(#abWall)"/>
+            <rect y="340" width="600" height="140" fill="url(#abFloor)"/>
+            <rect x="330" y="50" width="220" height="290" fill="#dfe9ed" stroke="#3a332b" stroke-width="10"/>
+            <path d="M440 50 V340 M330 190 H550" stroke="#3a332b" stroke-width="7"/>
+            <circle cx="500" cy="120" r="64" fill="#fff2d6" opacity=".8"/>
+            <rect x="70" y="120" width="150" height="110" fill="#faf6ef" stroke="#3a332b" stroke-width="9"/>
+            <circle cx="120" cy="165" r="22" fill="#c19b71"/>
+            <path d="M86 218 Q145 160 204 218" fill="#8d6b49" opacity=".7"/>
+            <rect x="70" y="290" width="300" height="66" rx="18" fill="#e4dccf"/>
+            <rect x="96" y="270" width="64" height="62" rx="14" fill="#b08961"/>
+            <rect x="280" y="270" width="64" height="62" rx="14" fill="#6f665b"/>
+            <rect x="70" y="356" width="300" height="96" rx="20" fill="#d9d0c2"/>
+            <rect x="90" y="378" width="126" height="52" rx="14" fill="#e9e1d5"/>
+            <rect x="228" y="378" width="126" height="52" rx="14" fill="#e9e1d5"/>
+            <rect x="82" y="452" width="14" height="26" fill="#463b30"/>
+            <rect x="344" y="452" width="14" height="26" fill="#463b30"/>
+            <ellipse cx="210" cy="464" rx="160" ry="16" fill="#d9cdbc" opacity=".7"/>
+            <rect x="250" y="442" width="90" height="10" rx="5" fill="#4c3e30"/>
+            <rect x="288" y="452" width="14" height="26" fill="#4c3e30"/>
+            <path d="M520 340 h50 l-8 80 h-34 z" fill="#c7b9a5"/>
+            <path d="M545 340 q-32-56 -14-112 q24 32 14 112z" fill="#6f7f60"/>
+            <path d="M547 340 q32-50 18-98 q-26 30 -18 98z" fill="#7f8f6f"/>
+            <path d="M222 0 V90" stroke="#3a332b" stroke-width="4"/>
+            <path d="M194 120 A28 28 0 0 1 250 120 Z" fill="#3a332b"/>
+            <ellipse cx="222" cy="134" rx="40" ry="12" fill="#fff2d6" opacity=".9"/>
+            <ellipse cx="560" cy="430" rx="26" ry="7" fill="#3a332b"/>
+            <path d="M560 430 V330 Q560 280 500 282" fill="none" stroke="#3a332b" stroke-width="5"/>
+            <path d="M478 282 h44 l12 34 h-68 z" fill="#e2c9a4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="cream">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">VISIT US</span>
+        <h2>오시는 길</h2>
+        <p>상담은 예약제로 진행됩니다. 미리 연락 주시면 원하시는 시간에 맞춰 안내해 드립니다.</p>
+      </div>
+      <div class="loc-grid">
+        <div class="map-card reveal" aria-label="약도 (샘플)">
+          <svg viewBox="0 0 640 380" role="img" aria-hidden="true">
+            <rect width="640" height="380" fill="#e8e6dc"/>
+            <path d="M0 280 Q180 230 330 260 T640 240" fill="none" stroke="#b6d4e6" stroke-width="34"/>
+            <path d="M70 0 L170 380" stroke="#fff" stroke-width="22"/>
+            <path d="M0 140 L640 118" stroke="#fff" stroke-width="28"/>
+            <path d="M430 0 L390 380" stroke="#fff" stroke-width="18"/>
+            <path d="M0 320 L640 300" stroke="#fff" stroke-width="12"/>
+            <rect x="190" y="170" width="80" height="60" rx="6" fill="#d2ddc7"/>
+            <rect x="450" y="160" width="100" height="70" rx="6" fill="#d2ddc7"/>
+            <rect x="450" y="10" width="70" height="60" rx="6" fill="#d2ddc7"/>
+            <rect x="80" y="180" width="70" height="56" rx="6" fill="#d2ddc7"/>
+            <rect x="250" y="20" width="60" height="54" rx="6" fill="#d2ddc7"/>
+          </svg>
+          <div class="map-pin">
+            <b>도담인테리어 (샘플 위치)</b>
+            <svg width="36" height="46" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 0C7.6 0 0 7.6 0 17c0 12 17 27 17 27s17-15 17-27C34 7.6 26.4 0 17 0z" fill="#221e1a"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="loc-info reveal">
+          <div class="loc-row">
+            <div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z" fill="none" stroke="#8d6b49" stroke-width="1.8"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="#8d6b49" stroke-width="1.8"/></svg></div>
+            <div><b>주소</b><span>서울 강남구 도산대로 000, 3층 (샘플 주소)</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#8d6b49" stroke-width="1.8"/><path d="M10 6v4l3 2" fill="none" stroke="#8d6b49" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div><b>상담 시간</b><span>평일 09:30–18:30 · 토요일 10:00–15:00 (일요일 휴무)</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="7" width="14" height="9" rx="2" fill="none" stroke="#8d6b49" stroke-width="1.8"/><path d="M6 7V5a4 4 0 018 0v2" fill="none" stroke="#8d6b49" stroke-width="1.8"/></svg></div>
+            <div><b>주차</b><span>건물 지하 주차장 2시간 무료 (방문 전 차량 번호를 알려 주세요)</span></div>
+          </div>
+          <div class="loc-row">
+            <div class="dot"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5c0 6 5 11 11 11l2-3-4-2-2 2c-2-1-4-3-5-5l2-2-2-4z" fill="none" stroke="#8d6b49" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div><b>전화 · 이메일</b><span>02-000-0000 · hello@dodam.example</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section id="quote" class="quote">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">FREE QUOTE</span>
+        <h2>무료 견적 문의</h2>
+        <p>아래 내용을 남겨 주시면 담당 실장이 24시간 안에 연락드립니다. 상담·현장 측정·견적은 모두 무료입니다.</p>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-copy reveal">
+          <h3>평수와 예산대만<br>알려 주셔도 충분합니다</h3>
+          <p>전화 또는 온라인 문의 중 편한 방법으로 연락 주세요. 급한 문의는 전화가 가장 빠릅니다.</p>
+          <div class="tel-big">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4c0 8 7 15 15 15l2-4-5-2-2 2c-3-1-5-3-6-6l2-2-2-5z" fill="none" stroke="#e2c39c" stroke-width="2" stroke-linejoin="round"/></svg>
+            02-000-0000
+          </div>
+          <ul class="q-points">
+            <li>상담·현장 실측·견적 무료</li>
+            <li>항목별로 투명한 견적서 (숨은 비용 없음)</li>
+            <li>24시간 이내 회신 · 평일 09:30–18:30</li>
+            <li>주거 · 상업 · 오피스 모두 상담 가능</li>
+          </ul>
+        </div>
+        <form class="quote-form reveal" id="quoteForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="qName">성함 <span>*</span></label>
+              <input id="qName" name="name" type="text" required placeholder="홍길동">
+            </div>
+            <div class="field">
+              <label for="qTel">연락처 <span>*</span></label>
+              <input id="qTel" name="tel" type="tel" required placeholder="010-0000-0000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="qType">공간 유형</label>
+              <select id="qType" name="type">
+                <option>주거 (아파트·주택)</option>
+                <option>상업 (카페·매장·식당)</option>
+                <option>오피스 (사무실·상담실)</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qSize">평수 / 규모</label>
+              <input id="qSize" name="size" type="text" placeholder="예: 32평">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qBudget">예산대</label>
+            <select id="qBudget" name="budget">
+              <option>1,000만 원 미만</option>
+              <option>1,000만 ~ 2,000만 원</option>
+              <option>2,000만 ~ 4,000만 원</option>
+              <option>4,000만 원 이상·미정</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qMsg">문의 내용 <span>*</span></label>
+            <textarea id="qMsg" name="message" required placeholder="시공을 원하는 공간, 원하는 스타일, 일정 등을 자유롭게 적어 주세요."></textarea>
+          </div>
+          <label class="consent"><input type="checkbox" id="qAgree" required><span>견적 회신 및 상담을 위한 개인정보 수집·이용에 동의합니다.</span></label>
+          <button class="btn btn-dark" type="submit" style="width:100%">무료 견적 문의 보내기</button>
+          <p class="form-note">※ 이 페이지는 데모 시안입니다. 실제 사이트에서는 담당자에게 전달됩니다.</p>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>도담인테리어 DODAM INTERIOR</b><br>
+        서울 강남구 도산대로 000 · 대표 000-00-00000 · T. 02-000-0000<br>
+        Copyright © 2026 DODAM INTERIOR. All rights reserved. (샘플)
+      </div>
+      <div style="max-width:440px">
+        <strong>맞춤 시안 안내</strong><br>
+        이 페이지는 <strong style="color:#e0b385">에이넥스 웹 스튜디오</strong>가 위시켓 160207 공고를 위해 만든 <strong style="color:#e0b385">맞춤 시안</strong>이며, 공식 사이트가 아닙니다. 브랜드명·실적·연락처·위치는 모두 예시 데이터입니다.
+      </div>
+    </div>
+    <div class="demo-note">공개 자료로 만든 데모 시안이며 공식 사이트가 아닙니다. 원하지 않으시면 언제든 삭제해 드립니다.</div>
+  </div>
+</footer>
+
+<!-- AI 상담 챗봇 위젯 (목업) -->
+<button class="chat-fab" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">
+  <span class="ico">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4v-4H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.3" fill="#fff"/><circle cx="12" cy="11.5" r="1.3" fill="#fff"/><circle cx="15.5" cy="11.5" r="1.3" fill="#fff"/></svg>
+    <span class="live" aria-hidden="true"></span>
+  </span>
+  <span id="chatFabLabel">AI 상담</span>
+</button>
+<section class="chat-panel" id="chatPanel" aria-label="AI 상담 챗봇 (데모 목업)">
+  <div class="chat-head">
+    <div>
+      <b>도담 AI 상담</b>
+      <small>실시간 응답 · 데모 목업 챗봇</small>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="채팅 닫기">✕</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+    <div class="msg bot">안녕하세요! 도담인테리어 AI 상담입니다. 궁금한 점을 선택하거나 아래에 입력해 주세요.</div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button type="button" data-q="quote">견적 문의</button>
+    <button type="button" data-q="consult">시공 상담</button>
+    <button type="button" data-q="location">오시는 길</button>
+  </div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="궁금한 점을 입력하세요" aria-label="채팅 입력">
+    <button type="button" id="chatSend">전송</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* burger */
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open?'true':'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  /* reveal */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* featured Before/After compare */
+  var stage=document.getElementById('baCompare');
+  var range=document.getElementById('baRange');
+  var beforeLayer=document.getElementById('baBeforeLayer');
+  var beforeBtn=document.getElementById('baBeforeBtn');
+  var afterBtn=document.getElementById('baAfterBtn');
+  var pct=document.getElementById('baPct');
+  function setPos(v){
+    v=Math.max(0,Math.min(100,Number(v)));
+    range.value=v;
+    stage.style.setProperty('--pos', v+'%');
+    beforeLayer.style.clipPath='inset(0 '+ (100-v) +'% 0 0)';
+    beforeLayer.style.webkitClipPath='inset(0 '+ (100-v) +'% 0 0)';
+    pct.textContent='시공 전 '+v+'% · 후 '+(100-v)+'%';
+    beforeBtn.setAttribute('aria-pressed', v===100?'true':'false');
+    afterBtn.setAttribute('aria-pressed', v===0?'true':'false');
+  }
+  range.addEventListener('input',function(){ setPos(range.value); });
+  beforeBtn.addEventListener('click',function(){ setPos(100); });
+  afterBtn.addEventListener('click',function(){ setPos(0); });
+  setPos(50);
+
+  /* works filter */
+  var filterWrap=document.getElementById('workFilters');
+  var works=[].slice.call(document.querySelectorAll('.work'));
+  filterWrap.addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-filter]');
+    if(!btn) return;
+    var f=btn.getAttribute('data-filter');
+    filterWrap.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
+    works.forEach(function(card){
+      var show = (f==='all' || card.getAttribute('data-cat')===f);
+      card.classList.toggle('hidden', !show);
+      if(show) card.classList.add('in');
+    });
+  });
+
+  /* per-card BEFORE/AFTER toggle */
+  document.querySelectorAll('.work .ba-toggle').forEach(function(group){
+    var card=group.closest('.work');
+    group.addEventListener('click',function(e){
+      var btn=e.target.closest('button[data-view]');
+      if(!btn) return;
+      var view=btn.getAttribute('data-view');
+      card.classList.toggle('showing-before', view==='before');
+      group.querySelectorAll('button').forEach(function(b){
+        b.setAttribute('aria-pressed', b===btn?'true':'false');
+      });
+    });
+  });
+
+  /* quote form */
+  var form=document.getElementById('quoteForm'), msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    ['qName','qTel','qMsg'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el.value.trim()){ el.style.borderColor='#d6453d'; ok=false; } else { el.style.borderColor=''; }
+    });
+    if(!document.getElementById('qAgree').checked) ok=false;
+    if(!ok){
+      msg.className='form-msg show err';
+      msg.textContent='필수 항목(*)과 개인정보 동의 여부를 확인해 주세요.';
+      return;
+    }
+    msg.className='form-msg show ok';
+    msg.textContent='데모 시안입니다. 실제 사이트에서는 이 견적 문의가 담당 실장에게 전달됩니다. (이 데모는 실제로 전송되지 않습니다.)';
+    form.reset();
+  });
+
+  /* AI chat widget mockup */
+  var chatToggle=document.getElementById('chatToggle');
+  var chatPanel=document.getElementById('chatPanel');
+  var chatClose=document.getElementById('chatClose');
+  var chatLog=document.getElementById('chatLog');
+  var chatInput=document.getElementById('chatInput');
+  var chatSend=document.getElementById('chatSend');
+  var chatQuick=document.getElementById('chatQuick');
+
+  var REPLIES={
+    quote:'무료 견적은 현장 측정 후 24시간 안에 보내드립니다. 아래 [무료 견적 문의] 폼에 성함·연락처를 남겨 주시거나 02-000-0000으로 전화 주세요!',
+    consult:'시공 상담은 평일 09:30–18:30에 전화(02-000-0000) 또는 채팅으로 가능합니다. 원하시는 공간(주거/상업/오피스)과 평수를 알려 주시면 상담 실장을 바로 연결해 드릴게요.',
+    location:'서울 강남구 도산대로 000, 3층입니다. 지하철 역에서 도보 5분, 건물 지하 주차장을 2시간 무료로 이용하실 수 있어요. (샘플 주소)',
+    fallback:'문의 감사합니다! 데모 목업 챗봇입니다. 실제 사이트에서는 상담 실장이 연결되며, [견적 문의 · 시공 상담 · 오시는 길]을 선택하시면 바로 안내해 드려요.'
+  };
+  var KEYWORDS=[
+    {re:/견적|가격|비용|예산|얼마|quote|price/i, key:'quote'},
+    {re:/상담|시공|리모델링|일정|기간|consult/i, key:'consult'},
+    {re:/오시|위치|주소|길|주차|지도|location/i, key:'location'}
+  ];
+
+  function addMsg(text, who){
+    var div=document.createElement('div');
+    div.className='msg '+who;
+    div.textContent=text;
+    chatLog.appendChild(div);
+    chatLog.scrollTop=chatLog.scrollHeight;
+    return div;
+  }
+  function replyFor(text){
+    for(var i=0;i<KEYWORDS.length;i++){ if(KEYWORDS[i].re.test(text)) return REPLIES[KEYWORDS[i].key]; }
+    return REPLIES.fallback;
+  }
+  function ask(text){
+    text=(text||'').trim();
+    if(!text) return;
+    addMsg(text,'user');
+    setTimeout(function(){ addMsg(replyFor(text),'bot'); }, 180);
+  }
+  function openChat(open){
+    chatPanel.classList.toggle('open', open);
+    chatToggle.setAttribute('aria-expanded', open?'true':'false');
+    document.getElementById('chatFabLabel').textContent = open ? '상담 닫기' : 'AI 상담';
+    if(open){ chatInput.focus(); }
+  }
+  chatToggle.addEventListener('click',function(){ openChat(!chatPanel.classList.contains('open')); });
+  chatClose.addEventListener('click',function(){ openChat(false); });
+  chatQuick.addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-q]');
+    if(!btn) return;
+    ask(btn.textContent.trim());
+  });
+  chatSend.addEventListener('click',function(){ ask(chatInput.value); chatInput.value=''; });
+  chatInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); ask(chatInput.value); chatInput.value=''; }
+  });
+})();
+</script>
+</body>
+</html>
