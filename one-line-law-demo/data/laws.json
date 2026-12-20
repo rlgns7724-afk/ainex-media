@@ -1,0 +1,73 @@
+[
+  { "id": "water_tax", "name": {"ko": "물값", "en": "Water Tax"},
+    "rule": {"ko": "물을 마실 때마다 국고 +1, 행복 -0.3", "en": "Every drink: Treasury +1, Happiness -0.3"},
+    "category": "treasury", "icon": "coin",
+    "hooks": ["onDrink"], "params": {"treasury": 1, "happiness": -0.3} },
+
+  { "id": "free_meals", "name": {"ko": "무상 급식", "en": "Free Meals"},
+    "rule": {"ko": "계절 시작: 주민 1명당 식량 -1, 행복 +1. 식량이 모자라면 미수령 주민은 개인 불만 +8, 불만 +2",
+             "en": "Season start: Food -1, Happiness +1 per villager. If food runs short, each unfed villager: Anger +8, Discontent +2"},
+    "category": "food", "icon": "bread",
+    "hooks": ["onSeasonStart"], "params": {"food_per": -1, "happiness_per": 1, "unfed_anger": 8, "unfed_discontent": 2} },
+
+  { "id": "tithe", "name": {"ko": "십일조", "en": "Tithe"},
+    "rule": {"ko": "수확의 10%가 국고로. 계절 끝: 행복 -1",
+             "en": "10% of every harvest goes to the Treasury. Season end: Happiness -1"},
+    "category": "treasury", "icon": "scroll",
+    "hooks": ["onHarvest", "onSeasonEnd"], "params": {"rate": 0.10, "season_happiness": -1} },
+
+  { "id": "festival_day", "name": {"ko": "축제일", "en": "Festival Day"},
+    "rule": {"ko": "계절 끝: 식량 -2 → 행복 +3, 불만 -5. 식량이 2 미만이면 축제 취소(행복 -2, 불만 +2)",
+             "en": "Season end: Food -2 → Happiness +3, Discontent -5. If Food < 2: festival cancelled (Happiness -2, Discontent +2)"},
+    "category": "happiness", "icon": "ribbon",
+    "hooks": ["onSeasonEnd"], "params": {"cost_food": 2, "happiness": 3, "discontent": -5, "cancel_happiness": -2, "cancel_discontent": 2} },
+
+  { "id": "conscription", "name": {"ko": "징집령", "en": "Conscription"},
+    "rule": {"ko": "계절 시작: 주민 2명이 군인(수확 불가). 식량 -1, 불만 +2. 반란 1회 진압(불만 100 → 60, 군인 1명 소실)",
+             "en": "Season start: 2 villagers become Soldiers (no harvesting). Food -1, Discontent +2. Once per run, the army crushes a rebellion (Discontent 100 → 60, lose 1 soldier)"},
+    "category": "order", "icon": "helmet",
+    "hooks": ["onSeasonStart", "onRebellion"],
+    "params": {"soldiers": 2, "food": -1, "discontent": 2, "suppress_discontent": 60, "suppress_loss_soldiers": 1} },
+
+  { "id": "curfew", "name": {"ko": "야간 통행금지", "en": "Curfew"},
+    "rule": {"ko": "밤 도둑질 차단. 계절 끝: 식량 -1, 불만 +1",
+             "en": "No theft at night. Season end: Food -1, Discontent +1"},
+    "category": "order", "icon": "lantern",
+    "hooks": ["onHungry", "onSeasonEnd"], "params": {"block_theft": true, "food": -1, "discontent": 1} },
+
+  { "id": "law_of_thieves", "name": {"ko": "도둑의 법", "en": "Law of Thieves"},
+    "rule": {"ko": "굶는 주민은 이웃에게서 훔침: 불만 +5, 행복 -1, 피해자 개인 불만 +20 (통행금지 시 차단)",
+             "en": "A starving villager steals instead: Discontent +5, Happiness -1, victim Anger +20 (blocked by Curfew)"},
+    "category": "order", "icon": "mask",
+    "hooks": ["onHungry", "onSteal"], "params": {"discontent": 5, "happiness": -1, "victim_anger": 20, "victim_carried_loss": 1} },
+
+  { "id": "love_thy_neighbor", "name": {"ko": "이웃사랑", "en": "Love Thy Neighbor"},
+    "rule": {"ko": "계절 끝: 인접한 집 1쌍당 행복 +0.5 (최대 +3)",
+             "en": "Season end: Happiness +0.5 per adjacent (8-way) pair of occupied houses, max +3"},
+    "category": "happiness", "icon": "heart",
+    "hooks": ["onSeasonEnd"], "params": {"per_pair": 0.5, "max": 3} },
+
+  { "id": "logging_ban", "name": {"ko": "벌목 금지", "en": "Logging Ban"},
+    "rule": {"ko": "숲을 베지 않음. 계절 끝: 남은 숲 2칸당 식량 +1 (최대 +5). 대신 벌목 수입 국고 +2 없음",
+             "en": "Forests are never cut. Season end: +1 Food per 2 remaining forests (max +5), but no +2 Treasury logging income"},
+    "category": "food", "icon": "tree",
+    "hooks": ["onSeasonEnd"], "params": {"food_per_2_forests": 1, "max_food": 5, "keeps_forest": true} },
+
+  { "id": "migration_act", "name": {"ko": "이주 장려", "en": "Migration Act"},
+    "rule": {"ko": "계절 끝: 국고 -2 → 빈 집이 있으면 인구 +1",
+             "en": "Season end: Treasury -2 → Population +1 if a house has room"},
+    "category": "population", "icon": "wagon",
+    "hooks": ["onSeasonEnd"], "params": {"treasury": -2, "pop": 1} },
+
+  { "id": "impiety", "name": {"ko": "불경죄", "en": "Impiety"},
+    "rule": {"ko": "계절 끝: 개인 불만 최고 주민 1명 추방 → 불만 -10, 인구 -1",
+             "en": "Season end: banish the highest-Anger villager → Discontent -10, Population -1"},
+    "category": "order", "icon": "gate",
+    "hooks": ["onSeasonEnd"], "params": {"discontent": -10, "pop": -1} },
+
+  { "id": "flood_prophecy", "name": {"ko": "대홍수 예언", "en": "Flood Prophecy"},
+    "rule": {"ko": "계절 끝: 강 인접 밭 1칸 침수 → 기름진 밭(수확 +1)이 되고 식량 -3",
+             "en": "Season end: a river-adjacent field floods and becomes Fertilized (+1 Food per harvest), Food -3"},
+    "category": "food", "icon": "wave",
+    "hooks": ["onSeasonEnd"], "params": {"food": -3, "fertile": true} }
+]
