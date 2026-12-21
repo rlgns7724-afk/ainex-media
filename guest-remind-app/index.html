@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1b3d">
+<title>게스트리마인드 — 비회원 재입고 알림 (정적 데모)</title>
+<style>
+  :root {
+    --bg:#e9edf5; --surface:#fff; --ink:#111827; --muted:#5b6474; --line:#e3e8f0;
+    --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eff6ff; --blue-line:#c7d7f7;
+    --green:#10b981; --green-soft:#ecfdf5; --red:#ef4444; --red-soft:#fee2e2;
+    --amber:#b45309; --amber-soft:#fef3c7; --kakao:#fee500; --navy:#0f1b3d;
+    --radius:16px; --shadow:0 12px 34px rgba(20,40,90,.10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:radial-gradient(circle at 30% 0%, #dfe8fb 0%, var(--bg) 60%);
+    color:var(--ink); line-height:1.5; font-size:14px; -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  button { font-family:inherit; cursor:pointer; }
+  [hidden] { display:none !important; }
+
+  .shell { max-width:460px; margin:0 auto; min-height:100vh; background:var(--bg); position:relative; box-shadow:0 0 60px rgba(20,30,70,.14); display:flex; flex-direction:column; }
+
+  /* 상단 앱바 */
+  .topbar { background:linear-gradient(135deg, #0f1b3d 0%, #1d4ed8 100%); color:#fff; padding:14px 16px 12px; }
+  .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .brand { display:flex; align-items:center; gap:9px; min-width:0; }
+  .brand-mark { width:30px; height:30px; border-radius:9px; background:#fff; color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; flex:0 0 auto; }
+  .brand-text { display:flex; flex-direction:column; line-height:1.2; }
+  .brand-text strong { font-size:15px; letter-spacing:-.01em; }
+  .brand-text small { font-size:11px; color:#c7d6ff; }
+  .reset-btn { border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.10); color:#fff; border-radius:999px; padding:6px 11px; font-size:11.5px; font-weight:700; }
+  .topbar-note { margin-top:9px; font-size:11.5px; color:#c7d6ff; line-height:1.5; }
+
+  /* 단계 탭 */
+  .steps { display:flex; gap:6px; padding:10px 12px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .step { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; border:0; background:#f6f8fc; border-radius:12px; padding:8px 4px; font-size:11.5px; font-weight:800; color:var(--muted); line-height:1.25; transition:background .15s, color .15s; }
+  .step .num { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:#dbe2ee; color:#475569; font-size:11px; font-weight:800; }
+  .step.is-active { background:var(--blue-soft); color:var(--blue-dark); box-shadow:inset 0 0 0 1.5px var(--blue-line); }
+  .step.is-active .num { background:var(--blue); color:#fff; }
+  .step .dot-done { color:#047857; }
+
+  main { flex:1; padding-bottom:28px; }
+
+  /* ===== 공통 카드 ===== */
+  .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); }
+  .card + .card { margin-top:12px; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  .btn { display:block; width:100%; border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; padding:12px 14px; font-size:14.5px; font-weight:800; text-align:center; transition:background .15s; }
+  .btn:hover { background:#f8fafc; }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .btn.primary:hover { background:var(--blue-dark); }
+  .btn.primary:disabled { background:#c9d2e0; border-color:#c9d2e0; color:#f8fafc; cursor:not-allowed; }
+  .btn.sm { width:auto; display:inline-block; padding:8px 12px; font-size:12.5px; border-radius:10px; }
+
+  /* ===== 1) 손님 화면 (가짜 매장) ===== */
+  .store-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); }
+  .store-name { font-size:17px; font-weight:800; letter-spacing:-.02em; }
+  .store-icons { color:#64748b; font-size:16px; letter-spacing:6px; }
+  .hero { position:relative; margin:0; background:linear-gradient(145deg,#f6e7c8 0%,#e2b77a 52%,#b97b3c 100%); aspect-ratio:1/0.62; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero-emoji { font-size:78px; transform:rotate(-6deg); filter:drop-shadow(0 10px 16px rgba(80,40,0,.25)); }
+  .ribbon { position:absolute; top:12px; left:12px; background:#111827; color:#fff; font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; }
+  .prod { background:#fff; padding:14px 16px 16px; border-bottom:1px solid var(--line); }
+  .prod h1 { font-size:19px; margin:0 0 2px; letter-spacing:-.02em; }
+  .prod .sub { color:var(--muted); font-size:12.5px; margin-bottom:8px; }
+  .price-row { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; }
+  .price { font-size:22px; font-weight:800; }
+  .price-orig { font-size:12.5px; color:#9aa5b1; text-decoration:line-through; }
+  .badges { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:#f1f5f9; color:#475569; }
+  .badge.soldout { background:var(--red-soft); color:#b91c1c; }
+  .buy-disabled { width:100%; border:0; border-radius:11px; padding:12px; font-size:14px; font-weight:800; background:#e5e9f0; color:#8892a0; margin-bottom:8px; }
+  .member-note { background:#f8fafc; border:1px solid var(--line); border-radius:11px; padding:10px 12px; font-size:12px; color:var(--muted); }
+
+  .widget-zone { padding:14px 16px 18px; }
+  .gr-card { background:#fff; border:1px solid var(--blue-line); border-radius:16px; padding:16px; box-shadow:0 8px 24px rgba(20,40,90,.10); }
+  .gr-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .gr-pill { background:var(--green-soft); color:#047857; border:1px solid #a7f3d0; border-radius:999px; padding:2px 10px; font-size:11.5px; font-weight:800; }
+  .gr-store { font-size:11.5px; color:var(--muted); font-weight:700; }
+  .gr-card-title { font-size:15.5px; font-weight:800; margin-bottom:3px; letter-spacing:-.01em; }
+  .gr-card-sub { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  .gr-open { width:100%; border:0; border-radius:12px; background:var(--blue); color:#fff; font-weight:800; font-size:15px; padding:13px; }
+  .gr-open:hover { background:var(--blue-dark); }
+  .gr-card-foot { font-size:11px; color:#7a8794; text-align:center; margin-top:8px; }
+  .subscribed-banner { margin-top:12px; background:var(--green-soft); border:1px solid #a7f3d0; border-radius:12px; padding:11px 12px; font-size:12.5px; color:#065f46; display:flex; flex-direction:column; gap:6px; }
+  .subscribed-banner b { font-weight:800; }
+  .link-btn { border:0; background:transparent; padding:0; color:var(--blue-dark); font-weight:800; font-size:12.5px; text-align:left; text-decoration:underline; }
+
+  /* ===== 모달(바텀시트) ===== */
+  .overlay { position:fixed; inset:0; z-index:100; background:rgba(15,27,61,.55); display:flex; align-items:flex-end; justify-content:center; }
+  .sheet { width:100%; max-width:460px; max-height:92vh; overflow-y:auto; background:#fff; border-radius:20px 20px 0 0; padding:22px 18px 22px; box-shadow:0 -12px 40px rgba(10,20,50,.25); position:relative; animation:up .2s ease-out; }
+  @keyframes up { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  @media (min-width:520px) {
+    .overlay { align-items:center; padding:16px; }
+    .sheet { border-radius:20px; max-height:88vh; }
+  }
+  .sheet-x { position:absolute; top:10px; right:12px; width:34px; height:34px; border:0; border-radius:50%; background:#f1f5f9; color:#475569; font-size:20px; line-height:1; }
+  .sheet-badge { display:inline-block; font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
+  .sheet h2 { font-size:19px; margin:0 0 8px; letter-spacing:-.02em; padding-right:26px; }
+  .product-line { display:flex; align-items:baseline; justify-content:space-between; gap:10px; background:#f6f8fc; border-radius:10px; padding:9px 12px; margin-bottom:10px; }
+  .product-line .name { font-size:13.5px; font-weight:700; }
+  .product-line .price { font-size:13px; font-weight:800; color:var(--navy); }
+  .sheet-desc { font-size:12.5px; color:var(--muted); margin:0 0 12px; }
+  .field-label { display:block; font-size:12px; font-weight:800; color:#374151; margin-bottom:5px; }
+  .input { width:100%; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 13px; font-size:17px; font-family:inherit; outline:none; margin-bottom:12px; }
+  .input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.14); }
+  .consent-box { border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:12px; }
+  .consent-label { display:flex; align-items:flex-start; gap:8px; padding:11px 12px; font-size:13.5px; font-weight:800; cursor:pointer; background:#f8fafc; user-select:none; }
+  .consent-label input { width:20px; height:20px; margin:0; flex:0 0 auto; accent-color:var(--blue); cursor:pointer; }
+  .notice { max-height:140px; overflow-y:auto; padding:10px 12px; border-top:1px solid var(--line); }
+  .notice pre { margin:0; white-space:pre-wrap; word-break:keep-all; font-family:inherit; font-size:11.5px; line-height:1.6; color:#475569; }
+  .error-box { background:var(--red-soft); color:#b91c1c; border-radius:10px; padding:9px 12px; font-size:12.5px; font-weight:700; margin-bottom:10px; }
+  .sheet-foot { font-size:11px; color:#7a8794; text-align:center; margin-top:9px; line-height:1.5; }
+  .done { text-align:center; padding:8px 0 2px; }
+  .done-icon { width:58px; height:58px; border-radius:50%; background:var(--green-soft); color:#059669; display:flex; align-items:center; justify-content:center; font-size:29px; font-weight:900; margin:0 auto 12px; }
+  .done h2 { padding:0; }
+  .done-msg { font-size:13.5px; color:#374151; margin:0 0 10px; }
+  .done-sub { font-size:12px; color:var(--muted); background:#f6f8fc; border-radius:10px; padding:10px 12px; margin:0 0 14px; text-align:left; line-height:1.6; }
+  .done .btn + .btn { margin-top:8px; }
+
+  /* ===== 2) 판매자 콘솔 ===== */
+  .section { padding:14px 14px 0; }
+  .section-title { font-size:16px; font-weight:800; letter-spacing:-.02em; margin:0 0 2px; }
+  .section-desc { font-size:12px; color:var(--muted); margin:0 0 12px; }
+  .stat-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:7px; margin-bottom:12px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:13px; padding:10px 8px; text-align:center; }
+  .stat .label { font-size:10.5px; font-weight:700; color:var(--muted); }
+  .stat .val { font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.25; }
+  .stat.waiting .val { color:var(--blue); }
+  .stat.notified .val { color:#047857; }
+  .stat.canceled .val { color:var(--amber); }
+  .stat.expired .val { color:#6b7280; }
+  .table { width:100%; border-collapse:collapse; font-size:12px; }
+  .table th { text-align:left; font-size:10.5px; color:var(--muted); padding:6px 4px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .table td { padding:8px 4px; border-bottom:1px solid #f0f3f7; vertical-align:middle; }
+  .table tr:last-child td { border-bottom:0; }
+  .status { display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:800; white-space:nowrap; }
+  .status.waiting { background:var(--blue-soft); color:var(--blue-dark); }
+  .status.notified { background:var(--green-soft); color:#047857; }
+  .status.canceled { background:var(--amber-soft); color:var(--amber); }
+  .status.expired { background:#eef1f5; color:#4b5563; }
+  .empty { text-align:center; color:var(--muted); font-size:12.5px; padding:16px 6px; }
+  .confirm-box { margin-top:12px; background:var(--blue-soft); border:1.5px solid var(--blue-line); border-radius:13px; padding:13px; }
+  .confirm-box h3 { margin:0 0 4px; font-size:14px; color:var(--blue-dark); }
+  .confirm-box p { margin:0 0 8px; font-size:12px; color:var(--muted); }
+  .msg-preview { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 11px; font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
+  .confirm-actions { display:flex; gap:8px; margin-top:10px; }
+  .confirm-actions .btn { flex:1; padding:10px; font-size:13px; }
+  .result-banner { margin-top:12px; background:var(--amber-soft); border:1px solid #fcd34d; border-radius:12px; padding:12px; font-size:12.5px; color:#78350f; }
+  .result-banner b { display:block; font-size:13.5px; margin-bottom:2px; }
+  .result-banner .btn { margin-top:9px; }
+
+  /* ===== 3) 알림톡·취소 ===== */
+  .kakao-wrap { padding:14px; }
+  .phone { background:#1f2430; border-radius:30px; padding:9px; box-shadow:0 16px 38px rgba(15,20,35,.25); max-width:320px; margin:0 auto; }
+  .phone-screen { background:#b8d3ee; border-radius:22px; overflow:hidden; min-height:360px; }
+  .k-top { display:flex; justify-content:space-between; padding:12px 14px 6px; font-size:12.5px; font-weight:800; color:#1f2430; }
+  .k-body { padding:6px 12px 18px; }
+  .k-sender { font-size:11.5px; font-weight:700; color:#374151; margin-bottom:5px; }
+  .k-bubble { background:#fff; border-left:4px solid var(--kakao); border-radius:4px 15px 15px 15px; padding:13px; font-size:12.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; box-shadow:0 2px 6px rgba(20,30,50,.08); }
+  .k-bubble .k-link { display:inline-block; margin-top:8px; background:var(--kakao); color:#3b1d00; font-weight:800; font-size:12px; border:0; border-radius:8px; padding:7px 10px; }
+  .k-bubble .k-url { color:#2563eb; text-decoration:underline; word-break:break-all; }
+  .k-caption { text-align:center; font-size:10.5px; color:#3b4a63; margin-top:12px; opacity:.85; }
+  .sms-card { margin-top:12px; }
+  .sms-bubble { background:#f1f5f9; border:1px solid var(--line); border-radius:12px; padding:11px 12px; font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
+  .cancel-card { margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 16px; text-align:center; box-shadow:var(--shadow); }
+  .cancel-icon { width:56px; height:56px; border-radius:50%; background:var(--green-soft); color:#118a4b; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; margin:0 auto 10px; }
+  .cancel-icon.warn { background:var(--amber-soft); color:var(--amber); }
+  .cancel-card h3 { margin:0 0 6px; font-size:17px; letter-spacing:-.02em; }
+  .cancel-card p { margin:0 0 12px; font-size:12.5px; color:var(--muted); line-height:1.6; }
+  .cancel-meta { font-size:11px; color:#7a8794; border-top:1px solid #eef1f4; padding-top:9px; margin-bottom:12px; line-height:1.6; }
+
+  .foot-note { padding:16px 16px 24px; font-size:11px; color:#7a8794; line-height:1.6; text-align:center; }
+  .foot-note a { color:var(--blue-dark); font-weight:700; text-decoration:none; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#111827; color:#fff; font-size:12.5px; font-weight:700; padding:10px 15px; border-radius:999px; z-index:200; max-width:calc(100vw - 32px); text-align:center; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <div class="brand-text"><strong>게스트리마인드</strong><small>비회원 재입고 알림 · 정적 데모</small></div>
+      </div>
+      <button type="button" class="reset-btn" id="reset-btn">데모 초기화</button>
+    </div>
+    <div class="topbar-note">서버 없이 브라우저 안에서만 동작합니다. ① 손님처럼 신청 → ② 판매자 콘솔에서 재입고 처리 → ③ 알림톡 속 수신거부 링크까지 눌러 보세요.</div>
+  </header>
+
+  <nav class="steps" aria-label="데모 단계">
+    <button type="button" class="step is-active" data-tab="store"><span class="num">1</span><span>손님 화면</span></button>
+    <button type="button" class="step" data-tab="admin"><span class="num">2</span><span>판매자 콘솔</span></button>
+    <button type="button" class="step" data-tab="kakao"><span class="num">3</span><span>알림톡·취소</span></button>
+  </nav>
+
+  <main>
+    <!-- ============ 1) 손님 화면 ============ -->
+    <section id="view-store" data-view="store">
+      <div class="store-head">
+        <div class="store-name">예시몰</div>
+        <div class="store-icons" aria-hidden="true">⌕ ♡ ⛬</div>
+      </div>
+      <div class="hero">
+        <span class="ribbon">품절</span>
+        <span class="hero-emoji" aria-hidden="true">🥩</span>
+      </div>
+      <div class="prod">
+        <h1>한우 육포 100g</h1>
+        <div class="sub">국내산 한우 우둔살 · 무항생제 · 개별 포장</div>
+        <div class="price-row"><span class="price">18,900원</span><span class="price-orig">22,000원</span></div>
+        <div class="badges"><span class="badge soldout">일시 품절</span><span class="badge">무료배송</span><span class="badge">당일 출고</span></div>
+        <button type="button" class="buy-disabled" disabled>품절된 상품입니다</button>
+        <div class="member-note"><b>카페24 기본 재입고 알림</b>은 회원만 이용할 수 있어 비회원 손님에게는 버튼이 보이지 않습니다. 아래 위젯은 <b>로그인 없이 휴대폰 번호만</b>으로 신청을 받습니다.</div>
+      </div>
+      <div class="widget-zone">
+        <div class="gr-card">
+          <div class="gr-card-top"><span class="gr-pill">비회원 OK</span><span class="gr-store">예시몰</span></div>
+          <div class="gr-card-title">품절된 상품, 다시 들어오면 알려드릴게요</div>
+          <div class="gr-card-sub">로그인 없이 휴대폰 번호만 입력하세요</div>
+          <button type="button" class="gr-open" id="open-widget-btn" data-testid="demo-open">재입고 알림 받기</button>
+          <div class="gr-card-foot">받는 정보는 휴대폰 번호 하나뿐 · 재입고 알림 후 파기</div>
+        </div>
+        <div id="subscribed-banner" class="subscribed-banner" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ 2) 판매자 콘솔 ============ -->
+    <section id="view-admin" data-view="admin" hidden>
+      <div class="section">
+        <h2 class="section-title">판매자 콘솔</h2>
+        <p class="section-desc">신청 현황을 확인하고, 재입고된 상품의 대기 신청에 알림을 보냅니다. (정적 데모에서는 실제 문자가 나가지 않습니다.)</p>
+        <div class="stat-grid" id="admin-stats"></div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:14px;">상품별 현황</h3>
+          <table class="table">
+            <thead><tr><th>상품</th><th>대기</th><th>알림완료</th><th>취소</th><th>파기</th></tr></thead>
+            <tbody><tr><td><b>한우 육포 100g</b><div class="small muted">상품 ID: demo-1001</div></td><td id="p-waiting">0</td><td id="p-notified">0</td><td id="p-canceled">0</td><td id="p-expired">0</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px; font-size:14px;">신청 목록 <span class="small muted" style="font-weight:500;">· 번호 마스킹</span></h3>
+          <div id="admin-subs"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 4px; font-size:14px;">재입고 처리</h3>
+          <p class="small muted" id="restock-desc" style="margin:0 0 10px;"></p>
+          <button type="button" class="btn primary" id="restock-btn" data-testid="demo-restock">재입고 처리 — 발송 확인</button>
+          <div class="confirm-box" id="confirm-box" hidden>
+            <h3 id="confirm-title">이 내용으로 발송할까요?</h3>
+            <p id="confirm-sub"></p>
+            <div class="msg-preview" id="confirm-preview"></div>
+            <div class="confirm-actions">
+              <button type="button" class="btn primary" id="confirm-send-btn" data-testid="demo-confirm-send">발송하기</button>
+              <button type="button" class="btn" id="confirm-cancel-btn">취소</button>
+            </div>
+          </div>
+          <div class="result-banner" id="restock-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3) 알림톡·취소 ============ -->
+    <section id="view-kakao" data-view="kakao" hidden>
+      <div class="kakao-wrap">
+        <div id="kakao-empty" class="card" hidden>
+          <h3 style="margin:0 0 6px; font-size:15px;">아직 발송된 알림이 없습니다</h3>
+          <p class="small muted" style="margin:0 0 12px;">먼저 ① 손님 화면에서 재입고 알림을 신청하고, ② 판매자 콘솔에서 "재입고 처리"를 해 주세요.</p>
+          <button type="button" class="btn primary" id="goto-admin-btn">② 판매자 콘솔로 가기</button>
+        </div>
+
+        <div id="kakao-content" hidden>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="k-top"><span>‹</span><span>카카오톡 · 알림톡</span><span>⋯</span></div>
+              <div class="k-body">
+                <div class="k-sender">예시몰 · 게스트리마인드</div>
+                <div class="k-bubble" id="kakao-bubble"></div>
+                <div class="k-caption">알림톡 예시 화면 (정적 데모 목업)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card sms-card">
+            <h3 style="margin:0 0 8px; font-size:13.5px;">문자(LMS)로도 같은 내용이 갑니다</h3>
+            <div class="sms-bubble" id="sms-bubble"></div>
+          </div>
+
+          <div class="cancel-card" id="cancel-card" hidden></div>
+
+          <div class="card" style="margin-top:12px;">
+            <h3 style="margin:0 0 6px; font-size:13.5px;">이 알림 메시지에 들어 있는 것</h3>
+            <ul class="small muted" style="margin:0; padding-left:18px; line-height:1.7;">
+              <li>재입고된 상품명과 주문 주소</li>
+              <li>1회 클릭으로 신청을 취소하고 <b>휴대폰 번호를 즉시 삭제</b>하는 수신거부 링크</li>
+              <li>광고·마케팅 문구 없음 — 재입고 알림 1회만 발송</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot-note">
+    게스트리마인드 — 비회원 재입고 알림 (정적 데모 · 서버 없음 · 실제 문자 발송 없음)<br>
+    <a href="https://rlgns7724-afk.github.io/ainex-media/guest-remind/">서비스 소개 보기</a>
+  </p>
+</div>
+
+<!-- ============ 위젯 모달 ============ -->
+<div class="overlay" id="modal-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-testid="demo-modal">
+    <button type="button" class="sheet-x" id="modal-close-btn" aria-label="닫기">×</button>
+
+    <div id="modal-form-view">
+      <div class="sheet-badge">게스트리마인드</div>
+      <h2 id="sheet-title">재입고 알림 받기</h2>
+      <div class="product-line"><span class="name">한우 육포 100g</span><span class="price">18,900원</span></div>
+      <p class="sheet-desc">재입고되면 문자 또는 카카오 알림톡으로 <b>1회</b> 알려드려요.</p>
+
+      <label class="field-label" for="demo-phone">휴대폰 번호</label>
+      <input class="input" id="demo-phone" data-testid="demo-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="010-1234-5678" maxlength="20">
+
+      <div class="consent-box">
+        <label class="consent-label"><input type="checkbox" id="demo-agree" data-testid="demo-agree"><span><b>[필수]</b> 개인정보 수집·이용에 동의합니다</span></label>
+        <div class="notice" tabindex="0"><pre id="demo-notice"></pre></div>
+      </div>
+
+      <div class="error-box" id="modal-error" role="alert" hidden></div>
+      <button type="button" class="btn primary" id="demo-submit" data-testid="demo-submit" disabled>재입고 알림 신청하기</button>
+      <div class="sheet-foot">동의하지 않으면 신청할 수 없습니다. 번호는 재입고 알림 목적으로만 사용됩니다.</div>
+    </div>
+
+    <div class="done" id="modal-done-view" data-testid="demo-done" hidden>
+      <div class="done-icon" aria-hidden="true">✓</div>
+      <h2 id="done-title">재입고 알림 신청이 완료되었습니다</h2>
+      <p class="done-msg" id="done-msg">재고가 들어오면 문자 또는 카카오 알림톡으로 한 번 알려드려요.</p>
+      <p class="done-sub">알림 메시지에 포함된 <b>수신거부 링크</b>를 누르면 언제든 신청이 취소되고, 휴대폰 번호는 즉시 삭제됩니다.</p>
+      <button type="button" class="btn primary" id="done-goto-admin-btn">② 판매자 콘솔에서 재입고 처리하러 가기 →</button>
+      <button type="button" class="btn" id="done-close-btn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONSENT_NOTICE = [
+    '게스트리마인드(판매자 예시몰)는 비회원 재입고 알림을 위해 아래와 같이 개인정보를 수집·이용합니다.',
+    '',
+    '· 수집 항목: 휴대폰 번호',
+    '· 수집·이용 목적: 품절 상품 재입고 알림 1회 발송 (광고·마케팅에 사용하지 않음)',
+    '· 보관 기간: 목적 달성 후 즉시 파기. 알림 발송 전에는 수집일부터 최대 90일, 알림 발송 후에는 발송일부터 14일 이내 파기',
+    '· 제3자 제공·처리위탁: 문자·알림톡 발송을 위해 외부 발송사 SOLAPI(솔라피)에 휴대폰 번호와 발송 내용이 전달되며, 발송 목적으로만 이용된 뒤 발송사 정책에 따라 파기됩니다',
+    '· 취소·삭제 방법: 알림 메시지에 포함된 수신거부 링크(1회 클릭) 또는 판매자 문의(카카오채널 @예시몰). 취소 시 휴대폰 번호는 즉시 삭제됩니다',
+    '· 동의 거부 권리: 동의를 거부할 수 있으며, 이 경우 재입고 알림을 받을 수 없습니다(쇼핑몰 이용에는 제한 없음)'
+  ].join('\n');
+
+  var PRODUCT = { id: 'demo-1001', name: '한우 육포 100g', price: '18,900원', url: 'https://example.cafe24.com/product/demo-1001/' };
+  var CONSENT_VERSION = '2026-12-21-r1';
+  var MAX_WAIT_DAYS = 90;
+  var RETENTION_DAYS = 14;
+
+  var state = {
+    view: 'store',
+    subs: [],          // {id, phone, status, createdAt, agreedAt, consentVersion, cancelToken, notifiedAt, canceledAt, message}
+    outbox: [],        // {to, text, at, cancelToken}
+    modalOpen: false,
+    modalMode: 'form', // form | done
+    confirmOpen: false,
+    restockResult: null, // {sent, at}
+    cancelResult: null,  // {already, productName, at}
+    seq: 0
+  };
+
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function fmtTime(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    return pad(dt.getHours()) + ':' + pad(dt.getMinutes()) + ':' + pad(dt.getSeconds());
+  }
+  function fmtDateTime(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes());
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+  }
+
+  function normalizePhone(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    s = s.replace(/[\s\-().]/g, '');
+    if (s.indexOf('+82') === 0) s = '0' + s.slice(3);
+    else if (/^82\d{9,10}$/.test(s)) s = '0' + s.slice(2);
+    if (!/^\d+$/.test(s)) return '';
+    return /^(010\d{8}|01[16789]\d{7,8})$/.test(s) ? s : '';
+  }
+  function maskPhone(p) {
+    if (!p) return '삭제됨';
+    var d = String(p).replace(/\D/g, '');
+    if (d.length < 7) return '***';
+    return d.slice(0, 3) + '-****-' + d.slice(-4);
+  }
+
+  function tail(token) { return token.slice(-6); }
+  function cancelUrlFor(token) { return 'https://guest-remind.app/cancel/' + token; }
+
+  function buildMessage(sub, forPreview) {
+    var link = forPreview ? '[수신거부 링크]' : cancelUrlFor(sub.cancelToken);
+    return '[예시몰] 기다리시던 \'' + PRODUCT.name + '\'이(가) 다시 입고되었습니다!\n지금 주문하세요: ' + PRODUCT.url + '\n수신거부(즉시 삭제): ' + link;
+  }
+
+  // ---------- 탭 ----------
+  function setView(name) {
+    state.view = name;
+    $$('.step').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on);
+    });
+    $$('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- 렌더 ----------
+  function counts() {
+    var c = { waiting: 0, notified: 0, canceled: 0, expired: 0 };
+    state.subs.forEach(function (s) { if (Object.prototype.hasOwnProperty.call(c, s.status)) c[s.status] += 1; });
+    return c;
+  }
+
+  function renderStore() {
+    var active = state.subs.filter(function (s) { return s.status === 'waiting' || s.status === 'notified'; });
+    var banner = $('#subscribed-banner');
+    if (active.length === 0) {
+      banner.hidden = true;
+      banner.replaceChildren();
+      return;
+    }
+    var latest = active[active.length - 1];
+    var label = latest.status === 'waiting'
+      ? '신청 완료 · 휴대폰 ' + esc(maskPhone(latest.phone)) + ' · 재입고 알림 대기 중'
+      : '알림 발송 완료 · 휴대폰 ' + esc(maskPhone(latest.phone)) + ' · 문자/알림톡을 확인하세요';
+    banner.hidden = false;
+    banner.innerHTML = '<div><b>' + (latest.status === 'waiting' ? '① 신청이 접수되었어요' : '알림이 발송되었어요') + '</b><br>' + label + '</div>' +
+      '<button type="button" class="link-btn" data-goto="admin">' +
+      (latest.status === 'waiting' ? '② 판매자 콘솔에서 재입고 처리하기 →' : '③ 발송된 알림 보기 →') +
+      '</button>';
+    banner.querySelector('[data-goto]').addEventListener('click', function () {
+      setView(latest.status === 'waiting' ? 'admin' : 'kakao');
+    });
+  }
+
+  function renderAdmin() {
+    var c = counts();
+    var cards = [['waiting', '대기 중', c.waiting], ['notified', '알림 완료', c.notified], ['canceled', '취소', c.canceled], ['expired', '파기', c.expired]];
+    $('#admin-stats').innerHTML = cards.map(function (k) {
+      return '<div class="stat ' + k[0] + '"><div class="label">' + k[1] + '</div><div class="val">' + k[2] + '</div></div>';
+    }).join('');
+    $('#p-waiting').textContent = c.waiting;
+    $('#p-notified').textContent = c.notified;
+    $('#p-canceled').textContent = c.canceled;
+    $('#p-expired').textContent = c.expired;
+
+    var subsEl = $('#admin-subs');
+    if (state.subs.length === 0) {
+      subsEl.innerHTML = '<div class="empty">아직 신청이 없습니다.<br>① 손님 화면에서 재입고 알림을 신청해 보세요.<br><br><button type="button" class="btn sm primary" id="goto-store-btn">① 손님 화면으로 가기</button></div>';
+      subsEl.querySelector('#goto-store-btn').addEventListener('click', function () { setView('store'); });
+    } else {
+      var STATUS = { waiting: '대기 중', notified: '알림 완료', canceled: '취소됨', expired: '파기됨' };
+      var rows = state.subs.slice().reverse().map(function (s) {
+        var handled = s.notifiedAt ? '알림 ' + fmtTime(s.notifiedAt) : s.canceledAt ? '취소 ' + fmtTime(s.canceledAt) : '—';
+        return '<tr>' +
+          '<td>' + fmtTime(s.createdAt) + '<div class="small muted">동의 ' + esc(s.consentVersion) + '</div></td>' +
+          '<td><b>한우 육포 100g</b><div class="small muted">' + handled + '</div></td>' +
+          '<td>' + (s.phone ? esc(maskPhone(s.phone)) : '<span class="muted">삭제됨</span>') + '</td>' +
+          '<td><span class="status ' + s.status + '">' + STATUS[s.status] + '</span></td>' +
+          '</tr>';
+      }).join('');
+      subsEl.innerHTML = '<table class="table"><thead><tr><th>신청</th><th>상품·처리</th><th>번호</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    // 재입고 처리
+    var desc = $('#restock-desc');
+    var btn = $('#restock-btn');
+    var confirmBox = $('#confirm-box');
+    var resultBox = $('#restock-result');
+    if (c.waiting === 0) {
+      desc.textContent = '지금은 대기 중인 신청이 없습니다. 손님 화면에서 신청을 먼저 만들어 보세요.';
+      btn.disabled = true;
+    } else {
+      desc.innerHTML = '대기 중인 신청 <b>' + c.waiting + '명</b>에게 재입고 알림을 보냅니다. 발송 전에 대상과 문구를 한 번 더 확인합니다.';
+      btn.disabled = false;
+    }
+    confirmBox.hidden = !state.confirmOpen;
+    if (state.confirmOpen) {
+      var waitingSubs = state.subs.filter(function (s) { return s.status === 'waiting'; });
+      $('#confirm-title').textContent = '대기 중인 ' + waitingSubs.length + '명에게 발송할까요?';
+      $('#confirm-sub').textContent = '발송하면 해당 신청은 "알림 완료"로 바뀌고, 알림 메시지에 1회 클릭 수신거부 링크가 포함됩니다.';
+      $('#confirm-preview').textContent = waitingSubs.map(function (s) {
+        return '받는 번호: ' + maskPhone(s.phone) + '\n' + buildMessage(s, true);
+      }).join('\n\n────────\n\n');
+      $('#confirm-send-btn').textContent = '발송하기 (' + waitingSubs.length + '명)';
+    }
+    if (state.restockResult) {
+      resultBox.hidden = false;
+      resultBox.innerHTML = '<b>mock 발송 ' + state.restockResult.sent + '건 완료 — 실제 문자는 나가지 않음</b>' +
+        '정적 데모라 실제로는 아무 메시지도 전송되지 않았습니다. 같은 화면에서 알림톡 모양과 수신거부 링크를 확인하세요.' +
+        '<button type="button" class="btn primary sm" id="result-goto-kakao-btn">③ 알림톡·취소 화면 보기 →</button>';
+      resultBox.querySelector('#result-goto-kakao-btn').addEventListener('click', function () { setView('kakao'); });
+    } else {
+      resultBox.hidden = true;
+      resultBox.replaceChildren();
+    }
+  }
+
+  function renderKakao() {
+    var content = $('#kakao-content');
+    var empty = $('#kakao-empty');
+    if (state.outbox.length === 0) {
+      content.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    content.hidden = false;
+    empty.hidden = true;
+
+    var latest = state.outbox[state.outbox.length - 1];
+    var sub = state.subs.filter(function (s) { return s.cancelToken === latest.cancelToken; })[0];
+    var stillHasPhone = sub && sub.phone && sub.status !== 'canceled';
+
+    var bubble = $('#kakao-bubble');
+    bubble.innerHTML =
+      '[예시몰] 기다리시던 \'' + esc(PRODUCT.name) + '\'이(가) 다시 입고되었습니다!\n' +
+      '지금 주문하세요: <span class="k-url">' + esc(PRODUCT.url) + '</span>\n' +
+      '수신거부(즉시 삭제): ' +
+      (stillHasPhone
+        ? '<button type="button" class="k-link" data-testid="demo-cancel-link" id="cancel-link-btn">수신거부·취소하기</button>'
+        : '<span class="muted">취소 완료</span>');
+    if (stillHasPhone) {
+      $('#cancel-link-btn').addEventListener('click', function () { cancelByToken(latest.cancelToken); });
+    }
+
+    $('#sms-bubble').textContent = buildMessage(sub || { cancelToken: latest.cancelToken }, false);
+
+    var cancelCard = $('#cancel-card');
+    if (state.cancelResult) {
+      cancelCard.hidden = false;
+      var r = state.cancelResult;
+      cancelCard.innerHTML =
+        '<div class="cancel-icon' + (r.already ? ' warn' : '') + '" aria-hidden="true">' + (r.already ? '!' : '✓') + '</div>' +
+        '<h3>' + (r.already ? '이미 취소된 신청입니다' : '수신 거부·취소 완료') + '</h3>' +
+        '<p>' + (r.already
+          ? '이전에 취소된 신청입니다. 등록된 휴대폰 번호는 이미 삭제되어 남아 있지 않습니다.'
+          : '재입고 알림 신청이 취소되었습니다. 등록하신 휴대폰 번호는 <b>즉시 삭제</b>되었습니다. 다시 받으시려면 상품 페이지에서 새로 신청해 주세요.') + '</p>' +
+        '<div class="cancel-meta">상품: ' + esc(PRODUCT.name) + '<br>처리 시각: ' + fmtDateTime(r.at) + ' · 게스트리마인드 · 예시몰</div>' +
+        '<button type="button" class="btn sm" id="cancel-goto-admin-btn">② 판매자 콘솔에서 삭제 확인하기</button>';
+      cancelCard.querySelector('#cancel-goto-admin-btn').addEventListener('click', function () { setView('admin'); });
+    } else {
+      cancelCard.hidden = true;
+      cancelCard.replaceChildren();
+    }
+  }
+
+  function render() {
+    renderStore();
+    renderAdmin();
+    renderKakao();
+  }
+
+  // ---------- 손님: 위젯 모달 ----------
+  function openModal() {
+    state.modalOpen = true;
+    state.modalMode = 'form';
+    $('#modal-overlay').hidden = false;
+    $('#modal-form-view').hidden = false;
+    $('#modal-done-view').hidden = true;
+    $('#demo-phone').value = '';
+    $('#demo-agree').checked = false;
+    hideModalError();
+    updateSubmitState();
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('#demo-phone').focus({ preventScroll: true }); } catch (e) {} }, 40);
+  }
+  function closeModal() {
+    state.modalOpen = false;
+    $('#modal-overlay').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function hideModalError() { var e = $('#modal-error'); e.hidden = true; e.textContent = ''; }
+  function showModalError(msg) { var e = $('#modal-error'); e.textContent = msg; e.hidden = false; }
+  function updateSubmitState() {
+    var ok = !!normalizePhone($('#demo-phone').value) && $('#demo-agree').checked;
+    $('#demo-submit').disabled = !ok;
+  }
+
+  function submitSubscription() {
+    // 버그 방지: 버튼이 비활성이어도 상태를 다시 확인한다.
+    if (!$('#demo-agree').checked) { showModalError('개인정보 수집·이용에 동의해야 신청할 수 있습니다.'); return; }
+    var phone = normalizePhone($('#demo-phone').value);
+    if (!phone) { showModalError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)'); return; }
+    hideModalError();
+
+    var existing = state.subs.filter(function (s) { return s.phone === phone && (s.status === 'waiting' || s.status === 'notified'); })[0];
+    if (existing) {
+      state.modalMode = 'done';
+      $('#modal-form-view').hidden = true;
+      $('#modal-done-view').hidden = false;
+      $('#done-title').textContent = '이미 신청된 번호예요';
+      $('#done-msg').textContent = '재고가 들어오면 알림을 보내드릴게요.';
+      return;
+    }
+
+    var now = new Date();
+    state.seq += 1;
+    var sub = {
+      id: 'demo_' + state.seq,
+      phone: phone,
+      status: 'waiting',
+      createdAt: now,
+      agreedAt: now,
+      consentVersion: CONSENT_VERSION,
+      cancelToken: 'demo' + String(state.seq).padStart(4, '0') + 'a1b2c3d4e5f6' + String(100 + state.seq),
+      notifiedAt: null,
+      canceledAt: null
+    };
+    state.subs.push(sub);
+    state.restockResult = null;
+    state.confirmOpen = false;
+
+    state.modalMode = 'done';
+    $('#modal-form-view').hidden = true;
+    $('#modal-done-view').hidden = false;
+    $('#done-title').textContent = '재입고 알림 신청이 완료되었습니다';
+    $('#done-msg').textContent = '재고가 들어오면 문자 또는 카카오 알림톡으로 한 번 알려드려요.';
+    render();
+  }
+
+  // ---------- 판매자: 재입고 처리 ----------
+  function openRestockConfirm() {
+    var waiting = state.subs.filter(function (s) { return s.status === 'waiting'; });
+    if (waiting.length === 0) return;
+    state.restockResult = null;
+    state.confirmOpen = true;
+    renderAdmin();
+  }
+  function confirmRestockSend() {
+    var waiting = state.subs.filter(function (s) { return s.status === 'waiting'; });
+    if (waiting.length === 0) { state.confirmOpen = false; renderAdmin(); return; }
+    var now = new Date();
+    waiting.forEach(function (s) {
+      s.status = 'notified';
+      s.notifiedAt = now;
+      state.outbox.push({ to: s.phone, text: buildMessage(s, false), at: now, cancelToken: s.cancelToken });
+    });
+    state.confirmOpen = false;
+    state.restockResult = { sent: waiting.length, at: now };
+    state.cancelResult = null;
+    render();
+    toast('mock 발송 ' + waiting.length + '건 완료');
+  }
+
+  // ---------- 알림: 수신거부 ----------
+  function cancelByToken(token) {
+    var sub = state.subs.filter(function (s) { return s.cancelToken === token; })[0];
+    if (!sub) return;
+    var now = new Date();
+    if (sub.status === 'canceled') {
+      state.cancelResult = { already: true, at: sub.canceledAt || now };
+    } else {
+      sub.phone = null; // 즉시 파기
+      sub.status = 'canceled';
+      sub.canceledAt = now;
+      state.cancelResult = { already: false, at: now };
+    }
+    render();
+    var card = $('#cancel-card');
+    if (card && !card.hidden) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast(state.cancelResult.already ? '이미 취소된 신청입니다' : '취소 완료 · 번호 즉시 삭제');
+  }
+
+  // ---------- 초기화 ----------
+  function resetDemo() {
+    state.subs = [];
+    state.outbox = [];
+    state.confirmOpen = false;
+    state.restockResult = null;
+    state.cancelResult = null;
+    state.modalOpen = false;
+    closeModal();
+    render();
+    setView('store');
+    toast('데모를 처음 상태로 되돌렸습니다');
+  }
+
+  // ---------- 이벤트 ----------
+  $('#demo-notice').textContent = CONSENT_NOTICE;
+
+  $('#open-widget-btn').addEventListener('click', openModal);
+  $('#modal-close-btn').addEventListener('click', closeModal);
+  $('#modal-overlay').addEventListener('click', function (e) { if (e.target === $('#modal-overlay')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.modalOpen) closeModal(); });
+  $('#demo-phone').addEventListener('input', updateSubmitState);
+  $('#demo-agree').addEventListener('change', updateSubmitState);
+  $('#demo-submit').addEventListener('click', submitSubscription);
+  $('#done-close-btn').addEventListener('click', closeModal);
+  $('#done-goto-admin-btn').addEventListener('click', function () { closeModal(); setView('admin'); });
+
+  $$('.step').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-tab')); });
+  });
+
+  $('#restock-btn').addEventListener('click', openRestockConfirm);
+  $('#confirm-cancel-btn').addEventListener('click', function () { state.confirmOpen = false; renderAdmin(); });
+  $('#confirm-send-btn').addEventListener('click', confirmRestockSend);
+  $('#goto-admin-btn').addEventListener('click', function () { setView('admin'); });
+  $('#reset-btn').addEventListener('click', resetDemo);
+
+  render();
+})();
+</script>
+</body>
+</html>
