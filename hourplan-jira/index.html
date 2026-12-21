@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HourPlan for Jira — Hour-level capacity planning that never touches your issues</title>
+<meta name="description" content="HourPlan for Jira is a read-only Forge app for Jira Cloud: plan team capacity in 4-hour blocks across weeks, fast at 15–100+ people, without ever editing or deleting a Jira issue.">
+<meta property="og:title" content="HourPlan for Jira — Hour-level capacity planning that never touches your issues">
+<meta property="og:description" content="Plan in 0.5-day (4-hour) blocks. Stays fast at 15–100+ people. 100% read-only on Jira issues.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 22h28M18 32h28M18 42h18'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#1e293b; --muted:#5b667a; --line:#e6e8ef; --line-2:#eef0f5;
+    --bg:#f7f8fc; --card:#ffffff; --brand:#4f46e5; --brand-2:#0d9488; --brand-soft:#eef2ff;
+    --amber:#d97706; --amber-soft:#fef3c7; --red:#dc2626; --red-soft:#fee2e2; --green:#15803d; --green-soft:#dcfce7;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.06);
+    --radius: 16px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, "Liberation Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  img,svg{max-width:100%}
+  a{color:inherit}
+  button{font:inherit}
+  .wrap{max-width:1136px; margin:0 auto; padding:0 20px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:12px; top:12px; z-index:99; background:#fff; padding:8px 12px; border-radius:8px}
+
+  /* ---------------- Header ---------------- */
+  header.site{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:22px; height:62px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:750; letter-spacing:-.02em; font-size:17px; white-space:nowrap}
+  .logo .mark{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#4f46e5,#0d9488); display:grid; place-items:center; color:#fff; flex:none}
+  .logo small{font-weight:600; color:var(--muted); font-size:12px; margin-left:2px; letter-spacing:0}
+  .nav .links{display:flex; gap:22px; margin-left:auto}
+  .nav .links a{text-decoration:none; color:var(--ink-2); font-size:14.5px; font-weight:550; padding:6px 2px}
+  .nav .links a:hover{color:var(--brand)}
+  .nav .cta{margin-left:6px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:650; font-size:14.5px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .06s ease, background .15s ease, box-shadow .15s ease; white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand); color:#fff; box-shadow:0 6px 18px rgba(79,70,229,.28)}
+  .btn-primary:hover{background:#4338ca}
+  .btn-ghost{background:#fff; border-color:var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:#c7cbe0; background:#fbfbff}
+  .btn-sm{padding:8px 13px; font-size:13.5px; border-radius:9px}
+
+  /* ---------------- Hero ---------------- */
+  .hero{position:relative; padding:64px 0 44px; overflow:hidden}
+  .hero:before{content:""; position:absolute; inset:0; background:
+      radial-gradient(800px 380px at 10% -10%, rgba(79,70,229,.16), transparent 60%),
+      radial-gradient(700px 380px at 95% 0%, rgba(13,148,136,.13), transparent 60%); pointer-events:none}
+  .hero:after{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(15,23,42,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.045) 1px, transparent 1px); background-size:44px 44px; mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%); -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 78%); pointer-events:none}
+  .hero .wrap{position:relative; z-index:1}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:12.5px; font-weight:650; color:var(--brand); letter-spacing:.01em; box-shadow:var(--shadow)}
+  .eyebrow i{width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+  h1{font-size:clamp(2rem, 4.6vw, 3.35rem); line-height:1.08; letter-spacing:-.035em; margin:20px 0 18px; font-weight:800; max-width:900px}
+  h1 .hl{background:linear-gradient(120deg,#4f46e5 10%,#0d9488 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lede{font-size:clamp(1.02rem, 1.5vw, 1.17rem); color:var(--muted); max-width:720px; margin:0 0 26px}
+  .lede strong{color:var(--ink-2); font-weight:650}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px}
+  .micro{font-size:12.5px; color:var(--muted)}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:34px}
+  .stat{background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow)}
+  .stat b{display:block; font-size:20px; letter-spacing:-.02em; font-weight:750}
+  .stat span{font-size:12.5px; color:var(--muted)}
+  section{padding:56px 0}
+  section.tight{padding-top:18px}
+  .kicker{font-size:12.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--brand)}
+  h2{font-size:clamp(1.5rem, 2.7vw, 2.15rem); letter-spacing:-.03em; line-height:1.15; margin:10px 0 14px; font-weight:780}
+  h3{font-size:1.08rem; margin:0 0 6px; letter-spacing:-.01em}
+  .sec-lede{color:var(--muted); max-width:720px; margin:0 0 26px; font-size:15.5px}
+  .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:650; padding:5px 10px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--ink-2)}
+  .pill.green{background:var(--green-soft); border-color:#bbf7d0; color:var(--green)}
+  .pill.amber{background:var(--amber-soft); border-color:#fde68a; color:#92400e}
+  .pill.violet{background:var(--brand-soft); border-color:#c7d2fe; color:#3730a3}
+
+  /* ---------------- Demo ---------------- */
+  .demo-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .demo-toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 16px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fcfcff,#f7f8fc)}
+  .seg{display:inline-flex; background:#eceef6; border-radius:10px; padding:3px; gap:2px}
+  .seg button{border:0; background:transparent; padding:6px 11px; border-radius:8px; font-size:13px; font-weight:650; color:var(--muted); cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  .seg-label{font-size:12px; font-weight:650; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  .spacer{flex:1 1 auto}
+  .fps{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:650; color:#065f46; background:var(--green-soft); border:1px solid #bbf7d0; padding:5px 9px; border-radius:999px; white-space:nowrap}
+  .fps i{width:7px; height:7px; border-radius:50%; background:#16a34a; animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .demo-main{display:grid; grid-template-columns:236px minmax(0,1fr); min-height:480px}
+  .unassigned{border-right:1px solid var(--line); background:#fbfbfe; padding:12px; display:flex; flex-direction:column; gap:8px; min-width:0; max-height:480px; overflow-y:auto; scrollbar-width:thin}
+  .unassigned h4{margin:0; font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); display:flex; justify-content:space-between; align-items:center}
+  .unassigned h4 span{font-family:var(--mono); letter-spacing:0; font-size:11px; color:var(--ink-2); background:#eef0f7; border-radius:6px; padding:2px 6px}
+  .task{display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 9px; cursor:grab; user-select:none; -webkit-user-select:none; transition:border-color .12s, box-shadow .12s, opacity .12s; min-width:0}
+  .task:hover{border-color:#c7cbe0}
+  .task:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .task.picked{border-color:var(--brand); box-shadow:0 0 0 3px rgba(79,70,229,.16)}
+  .task.done{opacity:.48}
+  .task .dot{width:9px; height:9px; border-radius:3px; flex:none}
+  .task .meta{min-width:0; flex:1; display:flex; flex-direction:column; gap:1px; line-height:1.25}
+  .task .tk{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.01em; color:var(--muted)}
+  .task .tt{font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+  .task .hrs{margin-left:auto; font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--brand); background:var(--brand-soft); border-radius:6px; padding:2px 5px; flex:none}
+  .demo-hint{font-size:11.5px; color:var(--muted); line-height:1.45; margin:0; padding:0 0 6px; border-bottom:1px dashed var(--line)}
+  #taskList{display:grid; gap:7px; align-content:start}
+  .grid-shell{--lh:206px; --slot-w:58px; --row-h:42px; --head-h:52px; position:relative; display:flex; height:480px; min-width:0; background:#fff}
+  .gleft{flex:0 0 var(--lh); width:var(--lh); overflow:hidden; position:relative; border-right:1px solid var(--line); background:#fff}
+  .gleft-inner{position:relative}
+  .ghead{background:#fbfbfe; border-bottom:1px solid var(--line); position:relative}
+  .corner{position:absolute; top:0; left:0; right:0; height:var(--head-h); z-index:5; display:flex; align-items:flex-end; padding:0 10px 7px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:#fbfbfe; border-bottom:1px solid var(--line)}
+  .corner span{margin-left:auto; font-weight:600; letter-spacing:0; text-transform:none; font-size:10px}
+  .lrows{position:absolute; top:var(--head-h); left:0; width:100%}
+  .lrow{position:absolute; left:0; width:100%; height:var(--row-h); display:flex; align-items:center; gap:8px; padding:0 10px; border-bottom:1px solid var(--line-2); background:#fff}
+  .av{width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:9.5px; font-weight:750; color:#fff; letter-spacing:.01em}
+  .rn{min-width:0; flex:1}
+  .nm{display:block; font-size:12.5px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25}
+  .role{display:block; font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3; font-variant-numeric:tabular-nums}
+  .role.over{color:var(--red); font-weight:700}
+  .role.warn{color:var(--amber); font-weight:700}
+  .gright{position:relative; flex:1 1 auto; overflow:auto; min-width:0; overscroll-behavior:contain; scrollbar-width:thin}
+  .gright-inner{position:relative}
+  .rhead{position:sticky; top:0; z-index:6; background:#fbfbfe; border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(15,23,42,.02)}
+  .hweek{position:absolute; top:0; height:22px; padding:5px 8px 0; font-size:10.5px; font-weight:700; color:var(--ink-2); border-left:2px solid #d8dcec; border-bottom:1px solid var(--line-2); white-space:nowrap; overflow:hidden; background:#f4f5fb}
+  .hday{position:absolute; top:22px; height:calc(var(--head-h) - 22px); display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:650; color:var(--muted); border-left:1px solid var(--line); white-space:nowrap}
+  .hday.we{border-left:2px solid #d8dcec}
+  .cells{position:absolute; left:0}
+  .grow{position:absolute; left:0; height:var(--row-h); border-bottom:1px solid var(--line-2)}
+  .cell{position:absolute; top:0; height:var(--row-h); border-left:1px solid var(--line-2); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:9.5px; font-weight:700; color:#334155; cursor:pointer; overflow:hidden; white-space:nowrap; padding:0 2px; background:#fff; transition:background .1s}
+  .cell.dayend{border-right:1px solid var(--line)}
+  .cell.weekend{border-right:2px solid #d8dcec}
+  .cell:hover{background:#f1f4ff}
+  .cell.empty:after{content:"+"; color:#cbd2e2; font-size:13px; font-weight:500; opacity:0; transition:opacity .1s}
+  .cell.empty:hover:after{opacity:1}
+  .cell.filled{box-shadow:inset 0 0 0 1px rgba(15,23,42,.06); border-radius:5px; margin:3px 1px; height:calc(var(--row-h) - 6px); top:3px; border-left-color:transparent}
+  .cell.off{background:repeating-linear-gradient(135deg,#f5f6fa 0 6px,#eceef5 6px 12px); cursor:not-allowed}
+  .cell.off:after{content:""; opacity:0}
+  .cell.over{background:#fee2e2 !important; color:#b91c1c; box-shadow:inset 0 0 0 1.5px #f87171; cursor:pointer}
+  .cell.hover{outline:2px solid var(--brand); outline-offset:-2px; z-index:2}
+  .demo-foot{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; padding:10px 16px; border-top:1px solid var(--line); background:#fbfbfe; font-size:12px; color:var(--muted)}
+  .demo-foot code{font-family:var(--mono); font-size:11px; background:#eef0f7; padding:1px 5px; border-radius:5px; color:var(--ink-2)}
+  .demo-foot .ro{margin-left:auto; color:var(--green); font-weight:650; white-space:nowrap}
+  .toast{position:absolute; left:50%; bottom:54px; transform:translateX(-50%) translateY(8px); background:#0b1220; color:#fff; font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; z-index:9}
+  .toast.show{opacity:.95; transform:translateX(-50%) translateY(0)}
+
+  /* ---------------- Why ---------------- */
+  .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 18px; box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .card .ico{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); margin-bottom:12px}
+  .card.teal .ico{background:#ccfbf1; color:#0f766e}
+  .card.amber .ico{background:var(--amber-soft); color:#b45309}
+  .card.green .ico{background:var(--green-soft); color:var(--green)}
+  .card p{margin:0; font-size:13.5px; color:var(--muted)}
+  .card p b{color:var(--ink-2); font-weight:650}
+
+  /* ---------------- Tables ---------------- */
+  .panel{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:18px}
+  .panel-head{padding:16px 18px 12px; border-bottom:1px solid var(--line-2); display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px}
+  .panel-head h3{margin:0}
+  .panel-head span{font-size:12.5px; color:var(--muted)}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:640px}
+  th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:top}
+  thead th{font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; background:#fbfbfe; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.ours{background:#f5f3ff; font-weight:750; color:#3730a3}
+  th.ours{background:#eef2ff; color:#3730a3}
+  .quote{font-style:italic; color:var(--ink-2)}
+  .quote-src{display:block; font-style:normal; font-size:11.5px; color:var(--muted); margin-top:3px}
+  .price-note{padding:10px 16px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line-2); background:#fbfbfe}
+  .save{color:var(--green); font-weight:700}
+
+  /* ---------------- Pricing ---------------- */
+  .pricing{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch}
+  .plan{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 18px; display:flex; flex-direction:column; position:relative; box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .plan.featured{border-color:#a5b4fc; box-shadow:0 0 0 3px rgba(79,70,229,.10), var(--shadow)}
+  .plan .tag{position:absolute; top:-11px; left:18px; font-size:11px; font-weight:750; background:var(--brand); color:#fff; padding:3px 9px; border-radius:999px; letter-spacing:.01em}
+  .plan h3{font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin:0 0 8px; font-weight:750}
+  .plan .price{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1}
+  .plan .price small{font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0}
+  .plan .who{font-size:12.5px; color:var(--muted); margin:6px 0 12px}
+  .plan ul{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:13px; color:var(--ink-2)}
+  .plan li{display:flex; gap:7px; align-items:flex-start}
+  .plan li:before{content:"✓"; color:var(--brand-2); font-weight:800; flex:none; font-size:12px; margin-top:1px}
+  .plan .btn{margin-top:16px; width:100%}
+  .pricing-foot{margin-top:14px; font-size:12.5px; color:var(--muted)}
+
+  /* ---------------- Early access ---------------- */
+  .ea{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; align-items:start}
+  .ea-copy p{color:var(--muted); font-size:15px}
+  .ea-copy ul{margin:14px 0 0; padding-left:18px; color:var(--muted); font-size:14px; display:grid; gap:6px}
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .field{display:grid; gap:5px; margin-bottom:12px}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  label{font-size:12.5px; font-weight:650; color:var(--ink-2)}
+  input,select,textarea{width:100%; padding:10px 11px; border-radius:9px; border:1px solid #d5d9e6; font:inherit; font-size:14px; color:var(--ink); background:#fff; min-width:0}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35); outline-offset:1px; border-color:#818cf8}
+  textarea{resize:vertical; min-height:74px}
+  .form-note{font-size:11.5px; color:var(--muted); margin:10px 2px 0; line-height:1.5}
+  .form-error{display:none; background:var(--red-soft); color:#991b1b; border:1px solid #fecaca; font-size:12.5px; font-weight:600; padding:8px 10px; border-radius:9px; margin-bottom:10px}
+  .form-error.show{display:block}
+  .ea-result{display:none; margin-top:14px; border:1px solid #c7d2fe; background:#f5f3ff; border-radius:12px; padding:14px}
+  .ea-result.show{display:block}
+  .ea-result h4{margin:0 0 6px; font-size:14px}
+  .ea-result p{margin:0 0 8px; font-size:12.5px; color:#3730a3}
+  .ea-result pre{white-space:pre-wrap; word-break:break-word; background:#fff; border:1px solid #dcdff5; border-radius:9px; padding:10px; font-family:var(--mono); font-size:11.5px; line-height:1.5; margin:0 0 10px; max-height:220px; overflow:auto}
+  .ea-result .acts{display:flex; flex-wrap:wrap; gap:8px}
+  .copied{font-size:11.5px; font-weight:650; color:var(--green); align-self:center}
+
+  /* ---------------- FAQ ---------------- */
+  .faq{display:grid; gap:10px; max-width:840px}
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:0 16px}
+  summary{cursor:pointer; list-style:none; padding:14px 0; font-weight:650; font-size:15px; display:flex; justify-content:space-between; gap:12px; align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+"; font-size:20px; font-weight:400; color:var(--muted); line-height:1}
+  details[open] summary:after{content:"−"}
+  details p{margin:0 0 14px; color:var(--muted); font-size:14px}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 40px; margin-top:24px; background:#fff}
+  .foot{display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between; font-size:12.5px; color:var(--muted)}
+  .foot a{color:var(--ink-2); text-decoration:none; font-weight:600}
+  .foot .legal{flex-basis:100%; font-size:11.5px; line-height:1.55}
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 980px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:repeat(2,1fr)}
+    .nav .links{display:none}
+    .nav .cta{margin-left:auto}
+  }
+  @media (max-width: 820px){
+    .demo-main{grid-template-columns:1fr; min-height:0}
+    .unassigned{border-right:0; border-bottom:1px solid var(--line); flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:8px; padding:10px 12px; max-height:none; overflow:visible}
+    .unassigned h4{flex-basis:100%}
+    .task{width:auto; flex:1 1 150px}
+    .demo-hint{flex-basis:100%; margin:0; padding:0 0 6px}
+    #taskList{grid-template-columns:1fr 1fr; width:100%}
+    .ea{grid-template-columns:1fr}
+    .grid-shell{--lh:138px; --slot-w:54px; --row-h:40px; --head-h:48px; height:420px}
+  }
+  @media (max-width: 640px){
+    .wrap{padding:0 16px}
+    .hero{padding:38px 0 30px}
+    .stats{grid-template-columns:repeat(2,1fr); gap:10px}
+    .stat b{font-size:17px}
+    section{padding:42px 0}
+    .cards{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+    .grid-shell{--lh:124px; --slot-w:50px; --row-h:38px; --head-h:46px; height:380px}
+    .nm{font-size:11.5px}
+    .role{font-size:9.5px}
+    .av{width:20px; height:20px; font-size:8px}
+    .lrow{padding:0 7px; gap:6px}
+    .hweek{font-size:9.5px; padding-left:5px}
+    .hday{font-size:9.5px}
+    .demo-toolbar{padding:12px; gap:8px}
+    .seg button{padding:6px 9px; font-size:12.5px}
+    .demo-foot .ro{margin-left:0}
+    h1{letter-spacing:-.03em}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="HourPlan for Jira home">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+      </span>
+      HourPlan <small>for Jira</small>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#demo">Live demo</a>
+      <a href="#why">Why HourPlan</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm cta" href="#early-access">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><i aria-hidden="true"></i> Early access · For Jira Cloud teams of 15–250</span>
+    <h1>Hour-level capacity planning for Jira Cloud.<br><span class="hl">Fast at 15+. Never touches your issues.</span></h1>
+    <p class="lede">Plan who works on what in <strong>4-hour (half-day) blocks</strong>, week by week — without fighting a slow grid or risking your Jira data. HourPlan is a <strong>read-only Forge app</strong>: it reads your work items and never writes back, not even when you clear a plan.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#demo">Try the live grid demo
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#early-access">Get early access</a>
+    </div>
+    <div class="micro">In development — the grid below is a working in-browser mockup and is not connected to Jira. No sign-up needed to try it.</div>
+    <div class="stats">
+      <div class="stat"><b>4h</b><span>allocation blocks — true 0.5-day planning</span></div>
+      <div class="stat"><b>0 writes</b><span>to Jira issues, ever — read-only by design</span></div>
+      <div class="stat"><b>≤250</b><span>people in one virtualized grid</span></div>
+      <div class="stat"><b>Free</b><span>for teams of up to 10 Jira users</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEMO ===================== -->
+<section id="demo" class="tight">
+  <div class="wrap">
+    <div class="kicker">Live demo</div>
+    <h2>Scroll it. Drag it. Watch what gets rendered.</h2>
+    <p class="sec-lede">This is a real virtualization demo: pick a team size and a horizon, then scroll. Only the rows and 4-hour slots in view are drawn to the DOM, so the grid stays smooth even at 250 people × 6 months. Drag a Jira issue from the left onto a 4-hour slot (or tap a task, then tap a slot). Tap a filled slot to clear it.</p>
+
+    <div class="demo-card" id="demoCard">
+      <div class="demo-toolbar">
+        <span class="seg-label">People</span>
+        <div class="seg" role="group" aria-label="Team size">
+          <button type="button" data-people="15" aria-pressed="false">15</button>
+          <button type="button" data-people="40" aria-pressed="false">40</button>
+          <button type="button" data-people="100" aria-pressed="true">100</button>
+          <button type="button" data-people="250" aria-pressed="false">250</button>
+        </div>
+        <span class="seg-label">Weeks</span>
+        <div class="seg" role="group" aria-label="Planning horizon">
+          <button type="button" data-weeks="4" aria-pressed="false">4</button>
+          <button type="button" data-weeks="13" aria-pressed="true">13</button>
+          <button type="button" data-weeks="26" aria-pressed="false">26</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">Reset demo</button>
+        <span class="spacer"></span>
+        <span class="fps" aria-live="off"><i aria-hidden="true"></i><span id="fpsVal">60</span> fps</span>
+      </div>
+
+      <div class="demo-main">
+        <aside class="unassigned" aria-label="Unassigned Jira issues (mock)">
+          <h4>Unassigned <span id="taskSummary">8 issues · 84h</span></h4>
+          <p class="demo-hint">Mock issues “read” from Jira. <b>Nothing is written back:</b> clearing an allocation here only deletes the plan cell — never a Jira issue.</p>
+          <div id="taskList"></div>
+        </aside>
+
+        <div class="grid-shell" id="gridShell">
+          <div class="gleft" id="gleft" aria-hidden="true">
+            <div class="gleft-inner" id="gleftInner">
+              <div class="corner">Person <span>load / wk</span></div>
+              <div class="lrows" id="lrows"></div>
+            </div>
+          </div>
+          <div class="gright" id="gright" tabindex="0" aria-label="Capacity grid. Use arrow keys or scroll. Select a task, then tap a slot to allocate 4 hours.">
+            <div class="gright-inner" id="grightInner">
+              <div class="rhead" id="rhead"></div>
+              <div class="cells" id="rcells"></div>
+            </div>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="demo-foot">
+        <span>Rendered: <code id="renderedVal">—</code> <span id="totalVal">slots</span></span>
+        <span>Week in view: <code id="weekVal">Week 1</code></span>
+        <span>Over capacity: <code id="overVal">0</code> people</span>
+        <span class="ro">Jira issues modified: 0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="kicker">Why HourPlan</div>
+    <h2>Four things today’s planning apps still get wrong.</h2>
+    <p class="sec-lede">We read the public 1–3★ reviews on the Atlassian Marketplace (735 Jira Cloud reviews across five planning apps, Dec 2026). Here is what people actually complain about — and what HourPlan does differently.</p>
+    <div class="cards">
+      <div class="card teal">
+        <div class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>Stays fast at 15+ people</h3>
+        <p>Only visible rows and slots are rendered, and Jira data is paged and cached. <b>“Extremely slow for long-term projects with more than 15 people”</b> is the exact failure we built against.</p>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>0.5-day / 4-hour blocks</h3>
+        <p>Allocate a morning or an afternoon. One 4-hour slot is the unit — no more <b>“even a 2-hour task is treated as a full-day task.”</b> Default 8h workday, manual leave and half-days.</p>
+      </div>
+      <div class="card green">
+        <div class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>100% read-only on Jira issues</h3>
+        <p>HourPlan only requests Jira read access. Plans, leave and team settings live in Forge storage. <b>Removing a plan never deletes, edits or re-dates a Jira issue.</b></p>
+      </div>
+      <div class="card amber">
+        <div class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>25–53% below BigGantt at 100 users</h3>
+        <p><b>$99/mo for up to 100 Jira users</b> vs $209 BigGantt, $200 ProScheduler and $439 Tempo Capacity Planner. No separate timesheet licence required.</p>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="pill violet">Forge app · runs on Atlassian</span>
+      <span class="pill green">Read-only scope planned: read:jira-work</span>
+      <span class="pill">Virtualized grid</span>
+      <span class="pill">Paid via Atlassian billing</span>
+      <span class="pill">No external server</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARE ===================== -->
+<section id="compare" class="tight">
+  <div class="wrap">
+    <div class="kicker">Compare</div>
+    <h2>What teams say — and what they pay.</h2>
+    <p class="sec-lede">Quotes are verbatim from public Atlassian Marketplace reviews (Jira Cloud, dates shown). Prices are the public list prices on Atlassian Marketplace on 21 Dec 2026, shown per month for 100 Jira users.</p>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Price at 100 Jira users</h3><span>USD · per month · Marketplace list price, Dec 2026</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>App</th>
+              <th class="num">10 users</th>
+              <th class="num">25 users</th>
+              <th class="num">100 users / mo</th>
+              <th class="num">vs HourPlan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ours">HourPlan for Jira <span style="font-weight:600">(planned)</span></td>
+              <td class="num ours">Free</td>
+              <td class="num ours">$29</td>
+              <td class="num ours">$99</td>
+              <td class="num ours">—</td>
+            </tr>
+            <tr>
+              <td>Tempo Capacity Planner</td>
+              <td class="num">$9.17</td>
+              <td class="num">$91.46</td>
+              <td class="num">$439</td>
+              <td class="num"><span class="save">−77%</span></td>
+            </tr>
+            <tr>
+              <td>BigGantt (Appfire)</td>
+              <td class="num">Free</td>
+              <td class="num">$43.54</td>
+              <td class="num">$209</td>
+              <td class="num"><span class="save">−53%</span></td>
+            </tr>
+            <tr>
+              <td>ProScheduler (DevSamurai)</td>
+              <td class="num">Free</td>
+              <td class="num">$41.67</td>
+              <td class="num">$200</td>
+              <td class="num"><span class="save">−51%</span></td>
+            </tr>
+            <tr>
+              <td>WBS Gantt-Chart (Ricksoft)</td>
+              <td class="num">Free</td>
+              <td class="num">$27.50</td>
+              <td class="num">$132</td>
+              <td class="num"><span class="save">−25%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="price-note">Competitor figures: annual plan ÷ 12 for 25 and 100 users (BigGantt annual $522.50 / $2,090; ProScheduler $500 / $2,000; WBS $330 / $1,320; Tempo $1,097.50 / $4,390); Tempo 10-user monthly $11. HourPlan prices are planned launch prices and not yet on sale. Prices change — check the Marketplace listing for the current number.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>What reviewers report about today’s tools</h3><span>Public Atlassian Marketplace reviews, Jira Cloud</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:22%">Recurring complaint</th><th>Reviewer’s words</th><th style="width:20%">App · date · rating</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Deletes or edits Jira issues</b></td>
+              <td class="quote">“When you remove a project from the Gantt view, it actually deletes the corresponding Jira issues from your workspace.”</td>
+              <td>BigGantt · Jun 2026 · 1★</td>
+            </tr>
+            <tr>
+              <td><b>Rewrites dates on your tickets</b></td>
+              <td class="quote">“I installed the app to evaluate. It changed the ‘Updated Date’ on several thousand tickets. My reporting is now messed up.”</td>
+              <td>BigGantt · May 2024 · 1★</td>
+            </tr>
+            <tr>
+              <td><b>Slow past 15 people</b></td>
+              <td class="quote">“Extremely slow for long-term projects with more than 15 people… we are now using Google Spreadsheets instead.”</td>
+              <td>Tempo Capacity Planner · May 2025 · 1★</td>
+            </tr>
+            <tr>
+              <td><b>1-day minimum task length</b></td>
+              <td class="quote">“The minimum task duration in days = 1, which means even a 2-hour task is treated as a full-day task.”</td>
+              <td>BigGantt · Oct 2025 · 3★</td>
+            </tr>
+            <tr>
+              <td><b>Unsaved edits lost</b></td>
+              <td class="quote">“You lose all your unsaved work… Autosave as a feature.... naah... it’s like software from the 1980’s.”</td>
+              <td>WBS Gantt-Chart · Sep 2025 · 2★</td>
+            </tr>
+            <tr>
+              <td><b>Hidden extra licence</b></td>
+              <td class="quote">“A whole lot of features and functions only work if you also have the Tempo Timesheets license.”</td>
+              <td>Tempo Capacity Planner · Aug 2025 · 2★</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="price-note">There are 117 one-to-three-star reviews with text across BigGantt, Tempo Capacity Planner, WBS Gantt-Chart and ProScheduler (Jira Cloud). Full tagging and dates: review-analysis.md.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="kicker">Pricing</div>
+    <h2>Transparent, per-team pricing. No timesheet upsell.</h2>
+    <p class="sec-lede">Planned launch pricing for the Atlassian Marketplace (billed through Atlassian, 30-day refund window). One price for the whole team — not per feature module.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="who">Up to 10 Jira users</div>
+        <ul>
+          <li>1 project grid, 8-week horizon</li>
+          <li>4-hour (0.5-day) slots</li>
+          <li>Read-only on Jira issues</li>
+        </ul>
+        <a class="btn btn-ghost" href="#early-access">Join early access</a>
+      </div>
+      <div class="plan">
+        <h3>Team</h3>
+        <div class="price">$29<small> /mo</small></div>
+        <div class="who">Up to 25 Jira users · $290/yr</div>
+        <ul>
+          <li>Unlimited projects &amp; horizon</li>
+          <li>Leave and half-day capacity</li>
+          <li>Over-capacity warnings</li>
+        </ul>
+        <a class="btn btn-ghost" href="#early-access">Join early access</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag">Best for 15–100 person teams</span>
+        <h3>Business</h3>
+        <div class="price">$99<small> /mo</small></div>
+        <div class="who">Up to 100 Jira users · $990/yr</div>
+        <ul>
+          <li>Everything in Team</li>
+          <li>Virtualized grid at 100 people</li>
+          <li>25–53% below BigGantt, ProScheduler &amp; Tempo</li>
+        </ul>
+        <a class="btn btn-primary" href="#early-access">Join early access</a>
+      </div>
+      <div class="plan">
+        <h3>Scale</h3>
+        <div class="price">$199<small> /mo</small></div>
+        <div class="who">Up to 250 Jira users · $1,990/yr</div>
+        <ul>
+          <li>Everything in Business</li>
+          <li>250 people in one grid</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn-ghost" href="#early-access">Join early access</a>
+      </div>
+    </div>
+    <p class="pricing-foot">Prices are planned and may change before launch. Early-access teams get a founder discount at launch.</p>
+  </div>
+</section>
+
+<!-- ===================== EARLY ACCESS ===================== -->
+<section id="early-access" class="tight">
+  <div class="wrap">
+    <div class="ea">
+      <div class="ea-copy">
+        <div class="kicker">Early access</div>
+        <h2>Get an invite when HourPlan opens.</h2>
+        <p>We’re building HourPlan for Jira now as a Forge app for Jira Cloud and inviting teams in small batches. Tell us your team size and what you use today — it decides what we ship first.</p>
+        <ul>
+          <li>No spam, no sales calls. One email when your invite is ready.</li>
+          <li>Early-access teams get a founder discount at launch.</li>
+          <li>Want to share more? Email <a href="mailto:rlgns7724@gmail.com">rlgns7724@gmail.com</a> directly.</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <div class="form-error" id="eaError" role="alert"></div>
+        <form id="eaForm" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="eaName">Name</label>
+              <input id="eaName" name="name" type="text" autocomplete="name" placeholder="Alex Kim" required>
+            </div>
+            <div class="field">
+              <label for="eaEmail">Work email</label>
+              <input id="eaEmail" name="email" type="email" autocomplete="email" placeholder="alex@company.com" required>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="eaSize">Jira users on your team</label>
+              <select id="eaSize" name="size">
+                <option value="Up to 10">Up to 10</option>
+                <option value="11–25" selected>11–25</option>
+                <option value="26–50">26–50</option>
+                <option value="51–100">51–100</option>
+                <option value="101–250">101–250</option>
+                <option value="250+">250+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eaTool">What do you use today?</label>
+              <select id="eaTool" name="tool">
+                <option value="Google Sheets / Excel">Google Sheets / Excel</option>
+                <option value="BigGantt">BigGantt</option>
+                <option value="Tempo Capacity Planner">Tempo Capacity Planner</option>
+                <option value="WBS Gantt-Chart">WBS Gantt-Chart</option>
+                <option value="ProScheduler">ProScheduler</option>
+                <option value="ActivityTimeline">ActivityTimeline</option>
+                <option value="Nothing yet">Nothing yet</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="eaTeam">Company / team <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+            <input id="eaTeam" name="team" type="text" autocomplete="organization" placeholder="Acme Studio">
+          </div>
+          <div class="field">
+            <label for="eaPain">Biggest planning pain <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+            <textarea id="eaPain" name="pain" placeholder="e.g. Tempo Planner lags at 20 people; we plan in spreadsheets."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Compose my early-access email
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p class="form-note"><b>How this form works:</b> this site is a static page with no server and no tracking. Submitting doesn’t send anything — it opens your own email app with a pre-filled message to rlgns7724@gmail.com (and shows the text so you can copy it). Nothing reaches us until you press Send.</p>
+        </form>
+
+        <div class="ea-result" id="eaResult" aria-live="polite">
+          <h4>Nothing sent yet — one more step</h4>
+          <p>Your email app should now open with this message. If it didn’t, copy the text below and send it to <b>rlgns7724@gmail.com</b>.</p>
+          <pre id="eaPreview"></pre>
+          <div class="acts">
+            <a class="btn btn-primary btn-sm" id="eaMailto" href="mailto:rlgns7724@gmail.com">Open email app again</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="eaCopy">Copy message</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="eaCopyAddr">Copy email address</button>
+            <span class="copied" id="eaCopied" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="tight">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Questions before you join.</h2>
+    <div class="faq">
+      <details open>
+        <summary>Is HourPlan available on the Atlassian Marketplace yet?</summary>
+        <p>Not yet. We’re building it now as a Forge app for Jira Cloud and will open early access in small batches. Join the list and we’ll email you when an invite is ready.</p>
+      </details>
+      <details>
+        <summary>Will it ever change or delete my Jira issues?</summary>
+        <p>No. HourPlan is read-only by design: the app will only request Jira read access (<code>read:jira-work</code>). Allocations, leave and team settings are stored in Forge storage. Removing an allocation from the grid only removes that plan cell — the Jira issue stays untouched. That is the exact opposite of the “removing a project deleted our issues” problem reported on BigGantt.</p>
+      </details>
+      <details>
+        <summary>What does “4-hour blocks” mean in practice?</summary>
+        <p>Each person’s workday is 8 hours by default, split into two 4-hour slots (morning and afternoon). You can allocate a single 4-hour slot, set half-days or leave, and see over-capacity weeks in red. So a 2-hour task no longer forces a whole day.</p>
+      </details>
+      <details>
+        <summary>How is it fast with 100–250 people?</summary>
+        <p>The grid is virtualized: only the rows and slots in the viewport are drawn (try the demo above — the “Rendered” counter shows it), and Jira work items are loaded in pages and cached. There is no write path, so each interaction stays local to the browser.</p>
+      </details>
+      <details>
+        <summary>How will billing work?</summary>
+        <p>Through Atlassian’s Marketplace billing (Paid via Atlassian), with a 30-day refund window and a free plan for teams of up to 10 Jira users. Prices on this page are planned launch prices and may change before launch.</p>
+      </details>
+      <details>
+        <summary>What will you do with my email?</summary>
+        <p>Only contact you about early access and launch. We don’t sell or share it. Ask us to delete it at any time at rlgns7724@gmail.com.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>HourPlan for Jira</strong> · by Ainex Studio (에이넥스 스튜디오) · <a href="mailto:rlgns7724@gmail.com">rlgns7724@gmail.com</a></div>
+    <div><a href="#demo">Live demo</a> · <a href="#pricing">Pricing</a> · <a href="#early-access">Early access</a></div>
+    <div class="legal">HourPlan for Jira is an independent product in development and is not affiliated with, endorsed by, or sponsored by Atlassian. Jira and Atlassian are trademarks of Atlassian Pty Ltd. Competitor names and prices are shown for comparison only and belong to their respective owners. Review quotes are from public Atlassian Marketplace reviews (Jira Cloud) and are reproduced for commentary.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------ data */
+  var FIRST=['Maya','Daniel','Sofia','Liam','Hana','Noah','Priya','Ethan','Yuna','Lucas','Amara','Mateo','Chloe','Arjun','Elena','Jonas','Mei','Omar','Freya','Ravi','Nora','Kenji','Zara','Felix','Ines','Tariq','Lena','Diego','Aya','Marcus','Sara','Hugo','Nadia','Theo','Ivy','Samir','Clara','Leo','Fatima','Owen','Jiwon','Ella','Rafael','Mina','Caleb','Anika','Victor','Tessa','Idris','Nina'];
+  var LAST=['Chen','Park','Rossi','Novak','Kim','Silva','Patel','Brooks','Tanaka','Weber','Okafor','Garcia','Dubois','Sharma','Petrova','Larsen','Zhou','Haddad','Lindqvist','Iyer','Holm','Sato','Khan','Wagner','Costa','Mensah','Fischer','Alvarez','Yamada','Reyes','Hansen','Moreau','Rahman','Berger','Osei','Kaur','Lindberg','Ferrari','Bello','Murphy','Choi','Jensen','Lopez','Fujita','Kowalski','Nair','Bianchi','Vogel','Traore','Sato'];
+  var ROLES=['Backend','Frontend','QA','Design','iOS','Android','DevOps','PM','Data','Support'];
+  var TASK_DEFS=[
+    {key:'PAY-142', title:'Retry failed payouts', est:16, color:'#6366f1'},
+    {key:'PAY-151', title:'Refund flow idempotency', est:12, color:'#8b5cf6'},
+    {key:'WEB-88',  title:'Pricing page A/B test', est:8,  color:'#0ea5e9'},
+    {key:'APP-204', title:'Offline cart sync', est:16, color:'#14b8a6'},
+    {key:'QA-77',   title:'Regression suite — release 4.2', est:12, color:'#f59e0b'},
+    {key:'DES-31',  title:'Onboarding illustrations', est:8, color:'#ec4899'},
+    {key:'DATA-19', title:'Nightly export fix', est:8, color:'#22c55e'},
+    {key:'OPS-12',  title:'Rotate staging secrets', est:4, color:'#64748b'}
+  ];
+  /* Already-planned blocks (read from Jira in the real app). Kept separate so the
+     "Unassigned" list above always has work left to place in the demo. */
+  var PLANNED=[
+    {key:'PAY-88', color:'#6366f1'}, {key:'WEB-72', color:'#0ea5e9'}, {key:'APP-190', color:'#14b8a6'},
+    {key:'QA-64', color:'#f59e0b'}, {key:'DES-27', color:'#ec4899'}, {key:'DATA-11', color:'#22c55e'},
+    {key:'OPS-09', color:'#64748b'}, {key:'PAY-120', color:'#8b5cf6'}
+  ];
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS=['Mon','Tue','Wed','Thu','Fri'];
+  var START=new Date(Date.UTC(2026,11,21)); // Monday 21 Dec 2026 (demo calendar)
+
+  var state={people:100, weeks:13, rows:[], alloc:new Map(), picked:-1, hover:null, lastRange:''};
+  var SLOT_W=58, ROW_H=42, HEAD_H=52, LH=206;
+  var dom={};
+  var dirty=true;
+
+  function $(id){return document.getElementById(id);}
+  function hash(r,c){ var x=Math.sin((r+1)*12.9898+(c+1)*78.233)*43758.5453; return x-Math.floor(x); }
+  function dayIndexOfCol(c){ return Math.floor(c/2); }
+  function weekOfCol(c){ return Math.floor(c/10); }
+  function wdOfCol(c){ return Math.floor(c/2)%5; }
+  function slotName(c){ return (c%2===0)?'AM':'PM'; }
+  function dateOfDay(d){ var dt=new Date(START.getTime()+d*86400000); return dt; }
+  function dayLabel(c){ var dt=dateOfDay(Math.floor(Math.floor(c/2)/5)*7 + (Math.floor(c/2)%5)); return DAYS[wdOfCol(c)]+' '+dt.getUTCDate(); }
+  function weekLabel(w){
+    var a=dateOfDay(w*7), b=dateOfDay(w*7+4);
+    var s='Week '+(w+1)+' · '+MONTHS[a.getUTCMonth()]+' '+a.getUTCDate();
+    if(a.getUTCMonth()!==b.getUTCMonth()) s+='–'+MONTHS[b.getUTCMonth()]+' '+b.getUTCDate();
+    else s+='–'+b.getUTCDate();
+    return s;
+  }
+  /* capacity of a 4h slot: 4 normally, 0 on leave / half-day afternoon */
+  function slotCap(r,c){
+    var d=Math.floor(c/2), w=Math.floor(d/5), wd=d%5;
+    var h=(r*31 + w*17 + wd*7) % 17;
+    if(h===0) return 0;                 // full day off
+    if(h===1 && (c%2===1)) return 0;    // half day (afternoon off)
+    return 4;
+  }
+  function hsl(r){ return 'hsl('+((r*67)%360)+' 48% 46%)'; }
+  function initials(name){ var p=name.split(' '); return (p[0][0]+p[1][0]).toUpperCase(); }
+  function buildRows(){
+    state.rows=[];
+    for(var i=0;i<state.people;i++){
+      var name=FIRST[i%FIRST.length]+' '+LAST[Math.floor(i/FIRST.length)%LAST.length];
+      state.rows.push({name:name, role:ROLES[i%ROLES.length], ini:initials(name), hue:hsl(i)});
+    }
+  }
+  function seedAlloc(){
+    state.alloc=new Map();
+    var maxWeek=Math.min(state.weeks,6);
+    for(var r=0;r<state.people;r++){
+      for(var d=0; d<maxWeek*5; d++){
+        for(var s=0;s<2;s++){
+          var c=d*2+s;
+          var p=hash(r*7+3, c*3+11);
+          var dens=(hash(r,777)<0.25)?0.85:0.22; // a few people are nearly booked out
+          if(p<dens){
+            if(slotCap(r,c)===0 && hash(r+9,c+4)>0.7) continue; // some plans spill onto a day off -> "over"
+            var ti=-(1+Math.floor(hash(r*5+1,c*7+2)*PLANNED.length));
+            state.alloc.set(r+':'+c, ti);
+          }
+        }
+      }
+    }
+  }
+  function layout(){
+    var cs=getComputedStyle(dom.shell);
+    SLOT_W=parseFloat(cs.getPropertyValue('--slot-w'))||58;
+    ROW_H=parseFloat(cs.getPropertyValue('--row-h'))||42;
+    HEAD_H=parseFloat(cs.getPropertyValue('--head-h'))||52;
+    LH=parseFloat(cs.getPropertyValue('--lh'))||206;
+  }
+  function cols(){ return state.weeks*10; }
+  function totalSlots(){ return state.people*cols(); }
+
+  /* ------------------------------------------------------------------ render */
+  function render(force){
+    var g=dom.gright;
+    var sw=SLOT_W, rh=ROW_H, hh=HEAD_H;
+    var nc=cols(), nr=state.people;
+    var totalW=nc*sw, totalH=hh+nr*rh;
+    dom.grightInner.style.width=totalW+'px';
+    dom.grightInner.style.height=totalH+'px';
+    dom.gleftInner.style.height=totalH+'px';
+    dom.rhead.style.width=totalW+'px';
+    dom.rhead.style.height=hh+'px';
+    dom.rcells.style.top=hh+'px';
+    dom.rcells.style.width=totalW+'px';
+    dom.rcells.style.height=(nr*rh)+'px';
+
+    var sl=g.scrollLeft, st=g.scrollTop, vw=g.clientWidth, vh=g.clientHeight;
+    var fc=Math.max(0, Math.floor(sl/sw)-1);
+    var lc=Math.min(nc-1, Math.ceil((sl+vw)/sw)+1);
+    var fr=Math.max(0, Math.floor((st-hh)/rh)-1);
+    var lr=Math.min(nr-1, Math.floor((st+vh-hh)/rh)+1);
+    var key=[fc,lc,fr,lr,state.people,state.weeks].join('|');
+    if(!force && !dirty && key===state.lastRange) return;
+    state.lastRange=key; dirty=false;
+
+    /* header — weeks + days covering visible columns */
+    var hh_html='';
+    var w0=Math.floor(fc/10), w1=Math.floor(lc/10);
+    for(var w=w0; w<=w1; w++){
+      if(w<0||w>=state.weeks) continue;
+      hh_html+='<div class="hweek" style="left:'+(w*10*sw)+'px;width:'+(10*sw)+'px">'+weekLabel(w)+'</div>';
+    }
+    var d0=Math.floor(fc/2), d1=Math.floor(lc/2);
+    for(var d=d0; d<=d1; d++){
+      if(d<0||d>=state.weeks*5) continue;
+      var we=(d%5===0);
+      hh_html+='<div class="hday'+(we?' we':'')+'" style="left:'+(d*2*sw)+'px;width:'+(2*sw)+'px">'+dayLabel(d*2)+'</div>';
+    }
+    dom.rhead.innerHTML=hh_html;
+
+    /* rows + cells */
+    var h='';
+    var rendered=0;
+    overCount=0;
+    for(var r=fr; r<=lr; r++){
+      var row=state.rows[r];
+      h+='<div class="grow" style="top:'+(r*rh)+'px;width:'+totalW+'px">';
+      for(var c=fc; c<=lc; c++){
+        var ti=state.alloc.get(r+':'+c);
+        var cap=slotCap(r,c);
+        var cls='cell';
+        if(c%10===9) cls+=' weekend'; else if(c%2===1) cls+=' dayend';
+        if(cap===0) cls+=' off';
+        var style='left:'+(c*sw)+'px;width:'+sw+'px;';
+        var cellTask = ti===undefined ? null : (ti>=0 ? TASK_DEFS[ti] : PLANNED[-ti-1]);
+        if(cellTask){
+          cls+=' filled';
+          if(cap===0){ cls+=' over'; }
+          style+='background:'+cellTask.color+'1f;border-color:'+cellTask.color+'66;color:#1e293b;';
+        } else {
+          cls+=' empty';
+        }
+        if(state.hover && state.hover.r===r && state.hover.c===c) cls+=' hover';
+        var title=row.name+' · '+dayLabel(c)+' '+slotName(c)+' — '+(cellTask ? (cellTask.key+(cellTask.title?': '+cellTask.title:'')+' · 4h'+(cap===0?' (day off: over capacity)':'')) : (cap===0?'Day off':'Open · 4h'));
+        h+='<div class="'+cls+'" data-r="'+r+'" data-c="'+c+'" style="'+style+'" title="'+title.replace(/"/g,'&quot;')+'">'+(cellTask?cellTask.key:'')+'</div>';
+        rendered++;
+      }
+      h+='</div>';
+    }
+    dom.rcells.innerHTML=h;
+
+    /* left row headers */
+    var lh='';
+    for(var r2=fr; r2<=lr; r2++){
+      var rw=state.rows[r2];
+      var load=weekLoad(r2, weekInView());
+      var cls2='role';
+      if(load.avail>0 && load.used>load.avail) cls2+=' over';
+      else if(load.avail>0 && load.used/load.avail>=0.8) cls2+=' warn';
+      lh+='<div class="lrow" style="top:'+(r2*rh)+'px">'
+        +'<span class="av" style="background:'+rw.hue+'">'+rw.ini+'</span>'
+        +'<div class="rn"><span class="nm">'+rw.name+'</span><span class="'+cls2+'">'+rw.role+' · '+fmtH(load.used)+'/'+fmtH(load.avail)+'h</span></div>'
+        +'</div>';
+    }
+    dom.lrows.innerHTML=lh;
+
+    /* stats */
+    var wv=weekInView();
+    var over=0;
+    for(var r3=0;r3<nr;r3++){
+      var l=weekLoad(r3,wv);
+      if(l.avail>0 && l.used>l.avail) over++;
+      else if(l.avail===0 && l.used>0) over++;
+    }
+    dom.renderedVal.textContent=rendered.toLocaleString('en-US');
+    dom.totalVal.textContent='of '+totalSlots().toLocaleString('en-US')+' slots';
+    dom.weekVal.textContent='Week '+(wv+1);
+    dom.overVal.textContent=over+' people';
+  }
+  var overCount=0;
+  function fmtH(h){ return (h%1===0)?String(h):h.toFixed(1); }
+  function weekInView(){
+    var g=dom.gright, c=Math.floor(((g.scrollLeft+g.clientWidth/2)/SLOT_W));
+    return Math.max(0, Math.min(state.weeks-1, Math.floor(c/10)));
+  }
+  function weekLoad(r,w){
+    var used=0, avail=0;
+    for(var c=w*10;c<w*10+10;c++){
+      if(c>=cols()) break;
+      avail+=slotCap(r,c);
+      if(state.alloc.get(r+':'+c)!==undefined) used+=4;
+    }
+    return {used:used, avail:avail};
+  }
+
+  /* ------------------------------------------------------------------ tasks */
+  function taskRemaining(ti){
+    var used=0;
+    state.alloc.forEach(function(v){ if(v===ti) used+=4; });
+    return Math.max(0, TASK_DEFS[ti].est-used);
+  }
+  function renderTasks(){
+    var totalRem=0, done=0, listHTML='';
+    for(var i=0;i<TASK_DEFS.length;i++){
+      var t=TASK_DEFS[i], rem=taskRemaining(i);
+      totalRem+=rem; if(rem===0) done++;
+      listHTML+='<button type="button" class="task'+(state.picked===i?' picked':'')+(rem===0?' done':'')+'" draggable="true" data-ti="'+i+'" title="Drag onto a 4-hour slot, or click then click a slot">'
+        +'<span class="dot" style="background:'+t.color+'"></span>'
+        +'<span class="meta"><span class="tk">'+t.key+'</span><span class="tt">'+t.title+'</span></span>'
+        +'<span class="hrs">'+(rem===0?'✓':rem+'h')+'</span></button>';
+    }
+    dom.taskList.innerHTML=listHTML;
+    dom.taskSummary.textContent=(TASK_DEFS.length-done)+' open · '+totalRem+'h';
+  }
+  function toast(msg){
+    dom.toast.textContent=msg;
+    dom.toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t=setTimeout(function(){ dom.toast.classList.remove('show'); }, 2200);
+  }
+  function place(ti,r,c){
+    if(!state.rows[r]) return;
+    var existing=state.alloc.get(r+':'+c);
+    if(existing!==undefined){ toast('That slot is already taken — tap it to clear first.'); return; }
+    state.alloc.set(r+':'+c, ti);
+    var t=TASK_DEFS[ti], row=state.rows[r];
+    toast(t.key+' → '+row.name+' · '+dayLabel(c)+' '+slotName(c)+' (4h)');
+    if(taskRemaining(ti)===0){ state.picked=-1; }
+    dirty=true; render(true); renderTasks();
+  }
+  function clearCell(r,c){
+    if(state.alloc.get(r+':'+c)===undefined) return;
+    state.alloc.delete(r+':'+c);
+    toast('Allocation cleared. Jira issues modified: 0');
+    dirty=true; render(true); renderTasks();
+  }
+  function cellFromPoint(clientX,clientY){
+    var rect=dom.gright.getBoundingClientRect();
+    var x=clientX-rect.left+dom.gright.scrollLeft;
+    var y=clientY-rect.top+dom.gright.scrollTop-HEAD_H;
+    if(y<0) return null;
+    var c=Math.floor(x/SLOT_W), r=Math.floor(y/ROW_H);
+    if(r<0||r>=state.people||c<0||c>=cols()) return null;
+    return {r:r,c:c};
+  }
+
+  /* ------------------------------------------------------------------ events */
+  var rafPending=false;
+  function onRightScroll(){
+    dom.gleft.scrollTop=dom.gright.scrollTop;
+    if(!rafPending){ rafPending=true; requestAnimationFrame(function(){ rafPending=false; render(false); }); }
+  }
+  function bind(){
+    dom.gright.addEventListener('scroll', onRightScroll, {passive:true});
+    dom.gleft.addEventListener('wheel', function(e){ dom.gright.scrollTop+=e.deltaY; e.preventDefault(); }, {passive:false});
+
+    /* team size / weeks */
+    document.querySelectorAll('[data-people]').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('[data-people]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        state.people=parseInt(b.dataset.people,10);
+        state.picked=-1;
+        resetData();
+        toast('Team size: '+state.people+' people · '+totalSlots().toLocaleString('en-US')+' slots');
+      });
+    });
+    document.querySelectorAll('[data-weeks]').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('[data-weeks]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        state.weeks=parseInt(b.dataset.weeks,10);
+        state.picked=-1;
+        resetData();
+        toast('Horizon: '+state.weeks+' weeks · '+totalSlots().toLocaleString('en-US')+' slots');
+      });
+    });
+    dom.resetBtn.addEventListener('click', function(){
+      state.picked=-1;
+      resetData();
+      toast('Demo reset');
+    });
+
+    /* task list: drag + click-to-pick */
+    dom.taskList.addEventListener('click', function(e){
+      var el=e.target.closest('.task'); if(!el) return;
+      var ti=parseInt(el.dataset.ti,10);
+      state.picked=(state.picked===ti)?-1:ti;
+      renderTasks();
+      if(state.picked>=0) toast(TASK_DEFS[ti].key+' selected — now tap a 4-hour slot');
+    });
+    dom.taskList.addEventListener('dragstart', function(e){
+      var el=e.target.closest('.task'); if(!el){ return; }
+      var ti=parseInt(el.dataset.ti,10);
+      try{ e.dataTransfer.setData('text/plain', String(ti)); e.dataTransfer.effectAllowed='copy'; }catch(_){}
+      state.picked=ti;
+      renderTasks();
+    });
+    dom.taskList.addEventListener('dragend', function(){ /* keep picked for repeat placement */ });
+
+    /* grid drop targets */
+    dom.gright.addEventListener('dragover', function(e){
+      var p=cellFromPoint(e.clientX,e.clientY);
+      if(!p){ if(state.hover){ state.hover=null; dirty=true; render(true);} return; }
+      e.preventDefault();
+      try{ e.dataTransfer.dropEffect='copy'; }catch(_){}
+      if(!state.hover || state.hover.r!==p.r || state.hover.c!==p.c){
+        state.hover=p; dirty=true; render(true);
+      }
+    });
+    dom.gright.addEventListener('dragleave', function(e){
+      if(e.relatedTarget && dom.gright.contains(e.relatedTarget)) return;
+      if(state.hover){ state.hover=null; dirty=true; render(true); }
+    });
+    dom.gright.addEventListener('drop', function(e){
+      e.preventDefault();
+      var p=cellFromPoint(e.clientX,e.clientY);
+      var raw=''; try{ raw=e.dataTransfer.getData('text/plain'); }catch(_){}
+      var ti=raw!==''?parseInt(raw,10):state.picked;
+      state.hover=null;
+      if(p && ti>=0 && ti<TASK_DEFS.length) place(ti,p.r,p.c);
+      else { dirty=true; render(true); }
+    });
+
+    /* click on grid: place picked task OR clear filled slot */
+    dom.gright.addEventListener('click', function(e){
+      var cell=e.target.closest('.cell'); if(!cell) return;
+      var r=parseInt(cell.dataset.r,10), c=parseInt(cell.dataset.c,10);
+      if(state.picked>=0 && state.alloc.get(r+':'+c)===undefined){ place(state.picked,r,c); }
+      else if(state.alloc.get(r+':'+c)!==undefined){ clearCell(r,c); }
+      else if(state.picked<0){ toast('Select a task on the left first, then tap a slot.'); }
+    });
+
+    window.addEventListener('resize', function(){ layout(); dirty=true; render(true); });
+  }
+  function resetData(){
+    buildRows(); seedAlloc();
+    dom.gright.scrollTop=0; dom.gleft.scrollTop=0; dom.gright.scrollLeft=0;
+    dirty=true; render(true); renderTasks();
+  }
+
+  /* ------------------------------------------------------------------ FPS meter */
+  function startFps(){
+    var frames=0, last=performance.now();
+    function loop(t){
+      frames++;
+      if(t-last>=500){
+        var fps=Math.round(frames*1000/(t-last));
+        dom.fpsVal.textContent=Math.max(1,Math.min(fps,120));
+        frames=0; last=t;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ------------------------------------------------------------------ Early access form (mailto only) */
+  function initForm(){
+    var form=dom.eaForm, err=dom.eaError;
+    function setError(msg){ err.textContent=msg; err.classList.toggle('show', !!msg); }
+    function buildText(){
+      var name=dom.eaName.value.trim(), email=dom.eaEmail.value.trim();
+      var lines=[
+        'Hi Ainex Studio,','',
+        'I would like early access to HourPlan for Jira.','',
+        'Name: '+name,
+        'Work email: '+email,
+        'Team / company: '+(dom.eaTeam.value.trim()||'—'),
+        'Jira users: '+dom.eaSize.value,
+        'Currently using: '+dom.eaTool.value,
+        'Biggest planning pain: '+(dom.eaPain.value.trim()||'—'),'',
+        'Thanks,',
+        name
+      ];
+      return {text:lines.join('\n'), subject:'HourPlan for Jira — early access request ('+name+')', email:email};
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name=dom.eaName.value.trim(), email=dom.eaEmail.value.trim();
+      if(!name){ setError('Please enter your name.'); dom.eaName.focus(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setError('Please enter a valid work email address.'); dom.eaEmail.focus(); return; }
+      setError('');
+      var m=buildText();
+      var href='mailto:rlgns7724@gmail.com?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.text);
+      dom.eaPreview.textContent='To: rlgns7724@gmail.com\nSubject: '+m.subject+'\n\n'+m.text;
+      dom.eaMailto.setAttribute('href', href);
+      dom.eaResult.classList.add('show');
+      dom.eaCopied.textContent='';
+      dom.eaResult.scrollIntoView({behavior:'smooth', block:'nearest'});
+      // Open the user's own email app. Nothing is sent by the page itself.
+      try{ window.location.href=href; }catch(_){}
+    });
+    function copy(txt, msg){
+      function done(){ dom.eaCopied.textContent=msg; setTimeout(function(){ dom.eaCopied.textContent=''; }, 2400); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
+      } else { fallbackCopy(txt); done(); }
+    }
+    function fallbackCopy(txt){
+      var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(ta);
+    }
+    dom.eaCopy.addEventListener('click', function(){ copy(dom.eaPreview.textContent, 'Copied — paste it into an email to rlgns7724@gmail.com'); });
+    dom.eaCopyAddr.addEventListener('click', function(){ copy('rlgns7724@gmail.com', 'Address copied'); });
+  }
+
+  /* ------------------------------------------------------------------ boot */
+  function boot(){
+    dom={
+      shell:$('gridShell'), gleft:$('gleft'), gleftInner:$('gleftInner'), lrows:$('lrows'),
+      gright:$('gright'), grightInner:$('grightInner'), rhead:$('rhead'), rcells:$('rcells'),
+      renderedVal:$('renderedVal'), totalVal:$('totalVal'), weekVal:$('weekVal'), overVal:$('overVal'),
+      taskList:$('taskList'), taskSummary:$('taskSummary'), resetBtn:$('resetBtn'), toast:$('toast'),
+      fpsVal:$('fpsVal'),
+      eaForm:$('eaForm'), eaError:$('eaError'), eaName:$('eaName'), eaEmail:$('eaEmail'), eaTeam:$('eaTeam'),
+      eaSize:$('eaSize'), eaTool:$('eaTool'), eaPain:$('eaPain'), eaResult:$('eaResult'), eaPreview:$('eaPreview'),
+      eaMailto:$('eaMailto'), eaCopy:$('eaCopy'), eaCopyAddr:$('eaCopyAddr'), eaCopied:$('eaCopied')
+    };
+    layout();
+    bind();
+    resetData();
+    startFps();
+    initForm();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
