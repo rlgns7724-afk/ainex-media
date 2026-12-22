@@ -1,5 +1,11 @@
 # AI Coach Backend Starter
 
+공개 위치: <https://github.com/rlgns7724-afk/ainex-media/tree/ai-coach-backend-starter>
+
+```bash
+git clone -b ai-coach-backend-starter https://github.com/rlgns7724-afk/ainex-media.git ai-coach-backend-starter
+```
+
 청년 창업가 AI 코칭 PWA를 위한 **실서비스 백엔드 참고 구현**입니다.
 노코드 프로토타입 뒤에 비어 있던 서버 계층을 **SSE 스트리밍 AI 프록시 + Supabase PostgreSQL(RLS) + 읽기 전용 멘토 대시보드**로 채우는 최소 구조를 보여줍니다.
 
