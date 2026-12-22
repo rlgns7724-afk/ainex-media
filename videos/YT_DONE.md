@@ -19,3 +19,4 @@
 | 2026-12-21 20:14 | 20261218_apollo-door.mp4 | QAlJJ7kTy_o |
 | 2026-12-21 20:27 | 20261221_radium-brush.mp4 | Mrwc8ftJNS4 |
 | 2026-12-22 10:29 | 20261222_five-second-rule.mp4 | XjiJl6fjD_c |
+| 2026-12-22 20:37 | 20261222_slocum-vest.mp4 | JpSVR7ft4AE |
