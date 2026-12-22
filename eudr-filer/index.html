@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUDR Filer for Shopify — EUDR scope scan, supplier geolocation &amp; TRACES-ready DDS filing</title>
+<meta name="description" content="EUDR Filer scans your Shopify catalogue for EUDR in-scope products (coffee, cocoa, wood, paper, rubber, palm oil, soy, cattle), collects supplier geolocation and files the due diligence statement via TRACES — then writes the DDS reference back to your variants. Run the free EUDR Scope Scan in your browser. Aid tool, not legal advice.">
+<meta property="og:title" content="EUDR Filer for Shopify — Free EUDR Scope Scan">
+<meta property="og:description" content="Run a free EUDR in-scope SKU scan on any public Shopify store, right in your browser. EUDR deadlines: 30 Dec 2026 and 30 Jun 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d2e'/%3E%3Cpath d='M32 12c7 8 10 15 10 22a10 10 0 0 1-20 0c0-7 3-14 10-22z' fill='%23a7f3d0'/%3E%3Cpath d='M32 22v30' stroke='%230f3d2e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0c1f18; --ink-2:#1f3a30; --muted:#5c6f67; --line:#dfe7e2; --line-2:#edf2ef;
+    --bg:#f5f8f6; --card:#ffffff; --brand:#0f5132; --brand-2:#15803d; --brand-soft:#e7f4ec; --brand-soft-2:#d5eddd;
+    --amber:#b45309; --amber-soft:#fef3c7; --red:#b91c1c; --red-soft:#fee2e2; --green:#166534; --green-soft:#dcfce7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe;
+    --shadow: 0 1px 2px rgba(12,31,24,.05), 0 12px 32px rgba(12,31,24,.07);
+    --radius: 16px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:76px}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  img,svg{max-width:100%}
+  a{color:inherit}
+  button{font:inherit}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{line-height:1.15; letter-spacing:-.02em}
+  h2{font-size: clamp(26px, 3.6vw, 38px); margin:0 0 12px}
+  h3{font-size:19px; margin:0 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+
+  header.site{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.9); backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; gap:20px; height:62px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:750; letter-spacing:-.02em; font-size:17px; white-space:nowrap}
+  .logo .mark{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#0f5132,#16a34a); display:grid; place-items:center; color:#fff; flex:none}
+  .logo small{font-weight:650; color:var(--muted); font-size:12px; margin-left:2px; letter-spacing:0}
+  .nav .links{display:flex; gap:20px; margin-left:auto}
+  .nav .links a{text-decoration:none; color:var(--ink-2); font-size:14px; font-weight:600; padding:6px 2px}
+  .nav .links a:hover{color:var(--brand)}
+  .nav .cta{margin-left:6px}
+  @media (max-width:940px){ .nav .links{display:none} .nav .cta{margin-left:auto} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:650; font-size:14.5px; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .06s ease, background .15s ease, box-shadow .15s ease; white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand); color:#fff; box-shadow:0 6px 18px rgba(15,81,50,.22)}
+  .btn-primary:hover{background:#0c4429}
+  .btn-ghost{background:#fff; border-color:var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:#c7d5cd}
+  .btn-soft{background:var(--brand-soft); color:var(--brand); border-color:var(--brand-soft-2)}
+  .btn-sm{padding:7px 12px; font-size:13px; border-radius:8px}
+  .btn[disabled]{opacity:.6; cursor:not-allowed}
+
+  /* Hero */
+  .hero{padding:64px 0 40px; position:relative; overflow:hidden}
+  .hero:before{content:""; position:absolute; inset:-200px -120px auto auto; width:640px; height:640px; background:radial-gradient(closest-side, rgba(22,163,74,.16), rgba(22,163,74,0)); pointer-events:none}
+  .hero-grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:40px; align-items:center; position:relative}
+  @media (max-width:940px){ .hero-grid{grid-template-columns:1fr; gap:26px} .hero{padding-top:40px} }
+  .badge{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:650; color:var(--ink-2); margin-bottom:18px; box-shadow:0 1px 2px rgba(12,31,24,.04)}
+  .badge .dot{width:8px; height:8px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+  h1{font-size: clamp(34px, 5vw, 54px); margin:0 0 16px; letter-spacing:-.035em}
+  h1 em{font-style:normal; color:var(--brand-2)}
+  .lede{font-size:18px; color:var(--ink-2); max-width:620px; margin-bottom:22px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px}
+  .hero-note{font-size:12.5px; color:var(--muted); max-width:560px}
+
+  .hero-card{background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px}
+  .hero-card h4{margin:0 0 4px; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+  .hero-card .big{font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+  .hero-card .row{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--line-2)}
+  .hero-card .row:first-of-type{border-top:0}
+  .hero-card .row .t{font-size:13.5px; color:var(--ink-2)}
+  .hero-card .row b{display:block; font-size:14.5px; color:var(--ink); margin-bottom:2px}
+  .pill{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--amber-soft); color:var(--amber); white-space:nowrap}
+  .pill.green{background:var(--green-soft); color:var(--green)}
+  .pill.red{background:var(--red-soft); color:var(--red)}
+  .pill.blue{background:var(--blue-soft); color:var(--blue)}
+  .pill.gray{background:#eef2f0; color:var(--muted)}
+
+  section{padding:56px 0}
+  section.alt{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .kicker{font-size:12.5px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; color:var(--brand-2); margin:0 0 8px}
+  .lead{font-size:17px; color:var(--ink-2); max-width:760px}
+
+  /* Timeline */
+  .tl{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:26px}
+  @media (max-width:820px){ .tl{grid-template-columns:1fr} }
+  .tl-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 1px 2px rgba(12,31,24,.04); position:relative; overflow:hidden}
+  section.alt .tl-card{background:var(--bg)}
+  .tl-card .date{font-family:var(--mono); font-size:14px; font-weight:700; color:var(--brand); letter-spacing:.02em}
+  .tl-card h3{margin:6px 0 6px; font-size:20px}
+  .tl-card p{font-size:14.5px; color:var(--ink-2); margin:0}
+  .tl-card .who{font-size:12.5px; color:var(--muted); margin-top:10px}
+  .tl-card.now{border-color:#fcd34d; background:linear-gradient(180deg,#fffbeb,#fff)}
+  .tl-card.now .date{color:#92400e}
+
+  /* Facts grid */
+  .facts{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:24px}
+  @media (max-width:900px){ .facts{grid-template-columns:1fr} }
+  .fact{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:0 1px 2px rgba(12,31,24,.04)}
+  .fact .ico{width:36px; height:36px; border-radius:10px; background:var(--brand-soft); display:grid; place-items:center; margin-bottom:10px; color:var(--brand)}
+  .fact p{font-size:14px; color:var(--ink-2); margin:0 0 8px}
+  .fact .src{font-size:12px; color:var(--muted)}
+
+  /* Products grid */
+  .prod{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:22px}
+  @media (max-width:900px){ .prod{grid-template-columns: repeat(2, 1fr)} }
+  @media (max-width:520px){ .prod{grid-template-columns: 1fr} }
+  .prod-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .prod-card b{display:block; font-size:15px}
+  .prod-card span{font-size:12.5px; color:var(--muted); font-family:var(--mono)}
+  .prod-card p{font-size:12.5px; color:var(--ink-2); margin:4px 0 0}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:26px}
+  @media (max-width:880px){ .steps{grid-template-columns:1fr} }
+  .step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; position:relative}
+  .step .num{width:30px; height:30px; border-radius:9px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:750; font-size:14px; margin-bottom:12px}
+  .step p{font-size:14.5px; color:var(--ink-2); margin:0}
+  .step ul{margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-2)}
+  .step li{margin:3px 0}
+
+  /* Scanner */
+  .scanner{background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:22px; margin-top:26px}
+  @media (max-width:640px){ .scanner{padding:16px} }
+  .scan-row{display:flex; gap:10px; flex-wrap:wrap}
+  .scan-row input[type=text]{flex:1; min-width:240px; padding:13px 14px; border-radius:11px; border:1px solid #c9d6cf; font-size:15px; font-family:var(--mono); background:#fbfdfc; outline:none}
+  .scan-row input[type=text]:focus{border-color:var(--brand-2); box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+  .scan-opts{display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:12px; font-size:13.5px; color:var(--ink-2)}
+  .scan-opts label{display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none}
+  .scan-status{margin-top:14px; font-size:14px; color:var(--ink-2); display:none; padding:12px 14px; border-radius:11px; background:var(--line-2); border:1px solid var(--line)}
+  .scan-status.show{display:block}
+  .scan-status.err{background:#fef2f2; border-color:#fecaca; color:#991b1b}
+  .scan-status.ok{background:var(--green-soft); border-color:#bbf7d0; color:#14532d}
+  .scan-status.warn{background:#fffbeb; border-color:#fde68a; color:#92400e}
+
+  .results{display:none; margin-top:18px}
+  .results.show{display:block}
+  .sum{display:grid; grid-template-columns: repeat(4, 1fr); gap:10px}
+  @media (max-width:760px){ .sum{grid-template-columns: repeat(2, 1fr)} }
+  .sum-card{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .sum-card .n{font-size:26px; font-weight:800; letter-spacing:-.02em}
+  .sum-card .l{font-size:12px; color:var(--muted); font-weight:650; text-transform:uppercase; letter-spacing:.05em}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .chip{font-size:12.5px; font-weight:650; padding:5px 10px; border-radius:999px; background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-soft-2)}
+  .chip.amber{background:var(--amber-soft); color:#92400e; border-color:#fde68a}
+  .chip.gray{background:#eef2f0; color:var(--muted); border-color:#e2e8e4}
+
+  .tbl-wrap{margin-top:14px; border:1px solid var(--line); border-radius:12px; overflow:auto; max-height:460px}
+  table{border-collapse:collapse; width:100%; font-size:13.5px}
+  th{position:sticky; top:0; background:#f0f6f2; text-align:left; padding:9px 12px; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-bottom:1px solid var(--line); white-space:nowrap; z-index:1}
+  td{padding:9px 12px; border-bottom:1px solid var(--line-2); vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.t{font-weight:600; color:var(--ink); min-width:180px}
+  td.ev{color:var(--muted); font-size:12.5px}
+  .conf{font-size:11.5px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap}
+  .conf.likely{background:var(--red-soft); color:var(--red)}
+  .conf.possible{background:var(--amber-soft); color:var(--amber)}
+  .conf.out{background:#eef2f0; color:var(--muted)}
+
+  details.manual{margin-top:14px; font-size:14px}
+  details.manual summary{cursor:pointer; font-weight:650; color:var(--brand)}
+  details.manual textarea{width:100%; min-height:120px; margin-top:10px; padding:10px 12px; border-radius:10px; border:1px solid #c9d6cf; font-family:var(--mono); font-size:12.5px; resize:vertical}
+  .calc{display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:18px}
+  @media (max-width:720px){ .calc{grid-template-columns:1fr} }
+  .calc-box{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px}
+  .calc-box label{display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:10px 0 4px}
+  .calc-box select{width:100%; padding:9px 10px; border-radius:9px; border:1px solid #c9d6cf; background:#fff; font-size:14px}
+  .calc-out{margin-top:10px; padding:12px; border-radius:10px; background:var(--brand-soft); border:1px solid var(--brand-soft-2); font-size:14px; color:var(--ink)}
+  .calc-out b{color:var(--brand)}
+
+  /* Form */
+  .form-grid{display:grid; grid-template-columns: 1fr 1fr; gap:26px; align-items:start; margin-top:24px}
+  @media (max-width:880px){ .form-grid{grid-template-columns:1fr} }
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .field{margin-bottom:12px}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:5px}
+  .field input, .field select, .field textarea{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #c9d6cf; font-size:14px; background:#fbfdfc; font-family:inherit}
+  .field textarea{min-height:70px}
+  .form-note{font-size:11.5px; color:var(--muted); margin:10px 2px 0; line-height:1.5}
+  .form-error{display:none; background:var(--red-soft); color:#991b1b; border:1px solid #fecaca; font-size:12.5px; font-weight:600; padding:8px 10px; border-radius:9px; margin-bottom:10px}
+  .form-error.show{display:block}
+  .sent{display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--green-soft); border:1px solid #bbf7d0}
+  .sent.show{display:block}
+  .sent pre{white-space:pre-wrap; font-family:var(--mono); font-size:12px; background:#fff; border:1px solid var(--line); border-radius:9px; padding:10px; max-height:220px; overflow:auto; margin:10px 0}
+  .checklist{list-style:none; padding:0; margin:14px 0 0}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line-2); font-size:14px}
+  .checklist li:first-child{border-top:0}
+  .checklist .ck{width:20px; height:20px; border-radius:6px; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; flex:none; margin-top:1px; font-size:12px; font-weight:800}
+
+  /* Pricing */
+  .pricing{display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-top:26px}
+  @media (max-width:920px){ .pricing{grid-template-columns: repeat(2, 1fr)} }
+  @media (max-width:540px){ .pricing{grid-template-columns:1fr} }
+  .plan{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column}
+  .plan.feature{border-color:var(--brand-2); box-shadow:0 10px 30px rgba(22,163,74,.12); position:relative}
+  .plan .name{font-size:13px; font-weight:750; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0}
+  .plan .price{font-size:32px; font-weight:800; letter-spacing:-.03em; margin:6px 0 2px}
+  .plan .price small{font-size:13px; font-weight:600; color:var(--muted)}
+  .plan ul{list-style:none; padding:0; margin:12px 0 16px; font-size:13.5px; color:var(--ink-2)}
+  .plan li{padding:4px 0; border-top:1px solid var(--line-2)}
+  .plan li:first-child{border-top:0}
+  .plan .btn{width:100%; margin-top:auto}
+
+  /* FAQ */
+  .faq{max-width:840px; margin-top:20px}
+  details.qa{background:#fff; border:1px solid var(--line); border-radius:12px; padding:0; margin-bottom:10px; overflow:hidden}
+  details.qa summary{cursor:pointer; padding:15px 18px; font-weight:650; font-size:15.5px; list-style:none}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary:after{content:"+"; float:right; color:var(--brand-2); font-weight:700}
+  details.qa[open] summary:after{content:"–"}
+  details.qa .a{padding:0 18px 16px; font-size:14.5px; color:var(--ink-2)}
+  details.qa .a a{color:var(--brand); word-break:break-word}
+
+  .disclaimer{background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:12px; padding:14px 16px; font-size:13.5px; margin-top:20px}
+  footer{border-top:1px solid var(--line); padding:30px 0 44px; background:#fff; font-size:13px; color:var(--muted)}
+  footer .frow{display:flex; flex-wrap:wrap; gap:12px 26px; justify-content:space-between; align-items:flex-start}
+  footer a{color:var(--ink-2)}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:12px; top:12px; z-index:99; background:#fff; padding:8px 12px; border-radius:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="EUDR Filer home">
+      <span class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3c3 3.6 4.5 6.6 4.5 9.6a4.5 4.5 0 0 1-9 0C7.5 9.6 9 6.6 12 3z" fill="#bbf7d0"/><path d="M12 8v12" stroke="#0f5132" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      EUDR Filer <small>for Shopify</small>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#deadlines">Deadlines</a>
+      <a href="#how">How it works</a>
+      <a href="#scan">Free scan</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm cta" href="#scan">Run free scan</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span> EUDR applies 30 Dec 2026 · 30 Jun 2027 · 30 Dec 2027</div>
+      <h1>EUDR filing for Shopify — <em>scope scan, supplier geo-data &amp; DDS references</em> without leaving your admin.</h1>
+      <p class="lede">Shopify blocks EU labels when a variant has no DDS reference — and Shopify's own help says you <b>can't file a DDS in the Shopify admin</b>. EUDR Filer finds your in-scope SKUs, collects supplier geolocation, files the due diligence statement through TRACES, and writes the reference back to your variants.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#scan">Run the free EUDR Scope Scan</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">The free scan runs 100% in your browser on a store's public <code>/products.json</code> — no sign-up, no upload, no data leaves your device. EUDR Filer is an aid tool, not legal advice.</p>
+    </div>
+    <div class="hero-card" aria-label="Key facts">
+      <h4>What changes for Shopify sellers</h4>
+      <div class="row">
+        <div><b>No DDS reference → no EU label</b><span class="t">Affected variants need a DDS reference number (or an exemption) before you can buy Shopify EU shipping labels.</span></div>
+      </div>
+      <div class="row">
+        <div><b>Filing isn't in Shopify</b><span class="t">"You can't file a DDS in the Shopify admin" — Shopify Help. Filing happens in the EU's TRACES system.</span></div>
+      </div>
+      <div class="row">
+        <div><b>Which products?</b><span class="t">Coffee, cocoa, wood, paper, rubber, palm oil, soy and cattle — and derived products listed in Annex I.</span></div>
+      </div>
+      <div class="row">
+        <div><b>Who is on the hook?</b><span class="t">The operator placing goods on the EU market (importer / manufacturer). Downstream traders must keep and pass on DDS references for 5 years.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEADLINES ======================= -->
+<section class="alt" id="deadlines">
+  <div class="wrap">
+    <p class="kicker">The calendar is fixed by law</p>
+    <h2>Three EUDR dates every EU-facing Shopify store should check</h2>
+    <p class="lead">Under the EU Deforestation Regulation (EU) 2023/1115, the dates depend on company size and on whether you were already an EUTR operator on 31 December 2024. Check which row is yours.</p>
+    <div class="tl">
+      <div class="tl-card now">
+        <div class="date">30 DEC 2026</div>
+        <h3>Large &amp; medium companies</h3>
+        <p>Also applies to small companies that were already EUTR operators (timber) on 31 Dec 2024.</p>
+        <div class="who">Applies to: operators and traders placing in-scope goods on the EU market · also relevant to non-EU sellers shipping into the EU</div>
+      </div>
+      <div class="tl-card">
+        <div class="date">30 JUN 2027</div>
+        <h3>Remaining micro &amp; small companies</h3>
+        <p>Micro and small enterprises not covered by the December 2026 date get six more months — with the simplified declaration (SD) route for some.</p>
+        <div class="who">Most independent roasters, chocolatiers and makers fall here</div>
+      </div>
+      <div class="tl-card">
+        <div class="date">30 DEC 2027</div>
+        <h3>Additional product scope</h3>
+        <p>Further product lines are scheduled to come into scope, so keeping a clean, auditable product &amp; supplier record now pays off twice.</p>
+        <div class="who">Check the EC Green Forum page for the current scope list</div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Source: European Commission — Deforestation Regulation implementation (EC Green Forum, updated 23 Jun 2026). Always confirm your own status with the competent authority.</p>
+  </div>
+</section>
+
+<!-- ======================= GAP ======================= -->
+<section id="gap">
+  <div class="wrap">
+    <p class="kicker">The gap Shopify leaves open</p>
+    <h2>Shopify tells you what's blocked. TRACES is where you actually file.</h2>
+    <p class="lead">Shopify's EUDR help page is explicit: HS codes flag the affected variants, labels are blocked until a DDS reference or exemption is stored, and <b>"You can't file a DDS in the Shopify admin."</b> That leaves a three-part job: find the SKUs, get the data from suppliers, file in TRACES — then get the reference back onto your variants.</p>
+    <div class="facts">
+      <div class="fact">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h10M4 19h7"/></svg></div>
+        <h3>1 · Find the SKUs</h3>
+        <p>HS codes, titles, product types and tags are messy. A machine-assisted first pass shows which variants are likely in scope, which need a second look, and which are clearly out (e.g. leather, which left EUDR scope in 2026).</p>
+        <span class="src">Based on Annex I product scope and CN code references</span>
+      </div>
+      <div class="fact">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>2 · Collect the geo-data</h3>
+        <p>Each plot of production needs geolocation (GeoJSON points or polygons), supplier details, evidence and any upstream DDS number. Chasing that by email is the slowest part of the job.</p>
+        <span class="src">No-login supplier portal with format checks (WGS84, closed polygons, 4 ha point limit)</span>
+      </div>
+      <div class="fact">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 6"/></svg></div>
+        <h3>3 · File &amp; sync the reference</h3>
+        <p>The EU's TRACES V4 API accepts DDS and simplified declarations (SD) with the operator's own EU Login credentials. The issued reference number then goes back to the Shopify variant so EU labels stop being blocked.</p>
+        <span class="src">TRACES Operator API (SOAP, WS-Security) · operator credentials only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRODUCTS ======================= -->
+<section class="alt" id="products">
+  <div class="wrap">
+    <p class="kicker">What's in scope</p>
+    <h2>Eight commodity groups — and the products made from them</h2>
+    <p class="lead">Indicative summary for a first-pass scan. Final classification depends on the CN code of each product and your role in the supply chain.</p>
+    <div class="prod">
+      <div class="prod-card"><b>Coffee</b><span>CN 0901</span><p>Green &amp; roasted coffee, decaf, husks and skins.</p></div>
+      <div class="prod-card"><b>Cocoa</b><span>CN 1801–1806</span><p>Beans, butter, powder, chocolate and cocoa-based food.</p></div>
+      <div class="prod-card"><b>Wood</b><span>CN 44xx · 9403</span><p>Timber, plywood, paper pulp wood, wooden furniture &amp; toys.</p></div>
+      <div class="prod-card"><b>Paper</b><span>CN 48xx · 4901–4911</span><p>Paper, paperboard, notebooks, cards, printed matter.</p></div>
+      <div class="prod-card"><b>Rubber</b><span>CN 4001–4017</span><p>Natural rubber, latex, tyres, gloves, rubber articles.</p></div>
+      <div class="prod-card"><b>Palm oil</b><span>CN 1511 · 1513 · 3401</span><p>Crude &amp; refined palm oil and palm-derived ingredients.</p></div>
+      <div class="prod-card"><b>Soy</b><span>CN 1201 · 1507 · 2304</span><p>Soybeans, soy oil, soy meal and flour.</p></div>
+      <div class="prod-card"><b>Cattle</b><span>CN 0102 · 0201–0202</span><p>Live cattle and beef. <b>Leather was removed from scope in 2026.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOW ======================= -->
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How EUDR Filer works</p>
+    <h2>Three steps inside your Shopify admin</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Scope scan</h3>
+        <p>Match HS codes, titles, product types and tags against the EUDR Annex I list. Every SKU gets a verdict — in scope, possible, or out — with the reason shown.</p>
+        <ul>
+          <li>Uses your real CN/HS codes where present</li>
+          <li>Flags retired items such as leather as out of scope</li>
+          <li>Free plan covers 200 SKUs</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Supplier portal</h3>
+        <p>Send a signed, no-login link to each supplier. They submit their details, plot geolocation as GeoJSON, supporting evidence and any upstream DDS number.</p>
+        <ul>
+          <li>Validates WGS84 coordinates and closed polygons</li>
+          <li>Warns on plots over 4 ha entered as a single point</li>
+          <li>Reminders for suppliers who haven't replied</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>File &amp; sync</h3>
+        <p>Review the DDS before submission, file it through TRACES V4 with your EU Login (or a simplified declaration if you're eligible), then push the reference to your Shopify variants.</p>
+        <ul>
+          <li>Amend or withdraw a filing when data changes</li>
+          <li>Reference number stored on the variant &amp; order line</li>
+          <li>5-year archive &amp; audit log, CSV/ZIP export</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SCANNER ======================= -->
+<section class="alt" id="scan">
+  <div class="wrap">
+    <p class="kicker">Free tool · no sign-up</p>
+    <h2>Run a free EUDR Scope Scan on any public Shopify store</h2>
+    <p class="lead">Enter a store URL. Your browser reads the store's public product feed (<code>/products.json</code> — Shopify allows cross-origin reads) and matches each product against EUDR commodity keywords and CN code hints. Everything runs on your device; nothing is uploaded.</p>
+
+    <div class="scanner">
+      <div class="scan-row">
+        <input id="storeInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourstore.com  (e.g. yourstore.com or https://yourstore.com)" aria-label="Shopify store URL">
+        <button class="btn btn-primary" id="scanBtn" type="button">Scan store</button>
+        <button class="btn btn-ghost" id="sampleBtn" type="button">Try a sample catalogue</button>
+      </div>
+      <div class="scan-opts" id="catOpts" aria-label="Categories to include"></div>
+      <div class="scan-status" id="scanStatus" role="status" aria-live="polite"></div>
+
+      <div class="results" id="results">
+        <div class="sum" id="sumGrid"></div>
+        <div class="chips" id="chips"></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>CN reference</th><th>Match</th><th>Why</th></tr></thead>
+            <tbody id="resBody"></tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:10px" id="resFoot"></p>
+
+        <details class="manual" id="manualWrap">
+          <summary>Product feed not public or not a Shopify store? Paste a product list instead</summary>
+          <p class="small muted" style="margin-top:8px">One product per line: <code>Product title | product type | tags</code> (only the title is required). You can also paste CSV columns: title, type, tags.</p>
+          <textarea id="manualInput" placeholder="Ethiopia Guji Natural — Filter Coffee 250g | Coffee | single origin&#10;Single Origin Dark Chocolate 70% | Chocolate bars | cocoa&#10;Solid Oak Cutting Board | Kitchen | wood"></textarea>
+          <div style="margin-top:10px"><button class="btn btn-soft" id="manualBtn" type="button">Scan pasted list</button></div>
+        </details>
+      </div>
+
+      <div class="calc">
+        <div class="calc-box">
+          <h3 style="font-size:16px; margin-bottom:2px">Which deadline applies to you?</h3>
+          <p class="small muted" style="margin-bottom:4px">Indicative only — verify before relying on it.</p>
+          <label for="sizeSel">Company size</label>
+          <select id="sizeSel">
+            <option value="micro">Micro or small enterprise</option>
+            <option value="medium">Medium or large enterprise</option>
+            <option value="unsure">Not sure</option>
+          </select>
+          <label for="eutrSel">Were you an EUTR operator (timber) on 31 Dec 2024?</label>
+          <select id="eutrSel">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Not sure</option>
+          </select>
+          <label for="marketSel">Do you place these goods on the EU market?</label>
+          <select id="marketSel">
+            <option value="yes">Yes — we sell/purchase into the EU</option>
+            <option value="no">No — we don't sell to EU customers</option>
+            <option value="unsure">Not sure</option>
+          </select>
+          <div class="calc-out" id="calcOut">Choose the options above to see your indicative date.</div>
+        </div>
+        <div class="calc-box">
+          <h3 style="font-size:16px; margin-bottom:6px">What the scanner looks at</h3>
+          <ul class="checklist">
+            <li><span class="ck">1</span><div><b>Title &amp; product type</b> — strong signal (shown as <span class="conf likely">likely in scope</span>).</div></li>
+            <li><span class="ck">2</span><div><b>Tags, vendor &amp; description</b> — weaker signal (shown as <span class="conf possible">possible</span>).</div></li>
+            <li><span class="ck">3</span><div><b>HS / CN codes</b> — if a 4- or 6-digit code like 0901 or 1806 appears next to HS/CN/tariff text.</div></li>
+            <li><span class="ck">4</span><div><b>Not goods</b> — gift cards, vouchers, workshops and courses are separated out.</div></li>
+            <li><span class="ck">5</span><div><b>Excluded items</b> — leather is flagged as out of EUDR scope (removed in the 2026 revision).</div></li>
+          </ul>
+          <p class="small muted" style="margin-top:10px">Only up to 750 products per scan are read (3 pages × 250). For a full report with CN-code review, request one below.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer"><b>Not legal advice.</b> The free scan is a keyword-based first pass and can miss or over-include products. EUDR classification depends on the CN code, the product's end use and your role (operator, trader, downstream). EUDR Filer is an aid tool — the operator remains responsible for the due diligence statement and its accuracy.</div>
+  </div>
+</section>
+
+<!-- ======================= REPORT REQUEST ======================= -->
+<section id="report">
+  <div class="wrap">
+    <p class="kicker">Free full report · early access</p>
+    <h2>Request a free EUDR SKU risk report for your store</h2>
+    <div class="form-grid">
+      <div class="form-card">
+        <div class="form-error" id="reqError" role="alert"></div>
+        <form id="reqForm" novalidate>
+          <div class="field">
+            <label for="reqStore">Shopify store URL *</label>
+            <input id="reqStore" name="store" type="text" placeholder="yourstore.com" autocomplete="url" required>
+          </div>
+          <div class="field">
+            <label for="reqEmail">Work email *</label>
+            <input id="reqEmail" name="email" type="email" placeholder="you@yourstore.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="reqRole">Your role</label>
+            <select id="reqRole" name="role">
+              <option>Operator — we import / manufacture in the EU</option>
+              <option>Trader / downstream — we buy finished goods</option>
+              <option>Non-EU store shipping to the EU</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reqNote">Anything we should know? (optional)</label>
+            <textarea id="reqNote" name="note" placeholder="e.g. 60 coffee SKUs, 4 suppliers in Ethiopia and Colombia. Mostly small — not sure which deadline applies."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Compose my free-report request</button>
+          <p class="form-note"><b>How this form works:</b> this site is a static page with no server and no tracking. Submitting doesn't send anything — it opens your own email app with a pre-filled message to <b>rlgns7724@gmail.com</b> (and shows the text so you can copy it). Nothing reaches us until you press Send.</p>
+        </form>
+        <div class="sent" id="reqSent">
+          <b>Your email app should now open with this message.</b> If it didn't, copy the text below and send it to <b>rlgns7724@gmail.com</b>.
+          <pre id="reqPreview"></pre>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" id="reqMailto" href="mailto:rlgns7724@gmail.com">Open email app again</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="reqCopy">Copy message</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reqCopyAddr">Copy email address</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>What the free report includes</h3>
+        <ul class="checklist">
+          <li><span class="ck">✓</span><div><b>In-scope SKU list</b> — every product that looks covered, with the category and CN hint.</div></li>
+          <li><span class="ck">✓</span><div><b>Deadline &amp; role check</b> — which date likely applies (30 Dec 2026 or 30 Jun 2027) and whether you act as operator or trader.</div></li>
+          <li><span class="ck">✓</span><div><b>Supplier data checklist</b> — what to ask each supplier for (geolocation, evidence, upstream DDS).</div></li>
+          <li><span class="ck">✓</span><div><b>Gaps to fix first</b> — missing CN codes, products with no supplier record, label-blocking risks.</div></li>
+        </ul>
+        <p class="small muted" style="margin-top:14px">We reply from rlgns7724@gmail.com within 1–2 business days. No newsletter, no spam. Free reports are limited during early access.</p>
+        <p class="small muted">Prefer to see the scan first? <a href="#scan" style="color:var(--brand); font-weight:650">Run the free scan yourself</a> — it takes about 20 seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRICING ======================= -->
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <p class="kicker">Simple pricing</p>
+    <h2>Start free. Pay when you file.</h2>
+    <p class="lead">Billed through Shopify, with a 30-day refund window. Early-access stores get onboarding and a free EUDR scope report.</p>
+    <div class="pricing">
+      <div class="plan">
+        <p class="name">Free</p>
+        <div class="price">$0</div>
+        <ul>
+          <li>Scope scan (1 run)</li>
+          <li>Up to 200 SKUs</li>
+          <li>1 supplier</li>
+          <li>View records</li>
+        </ul>
+        <a class="btn btn-ghost" href="#scan">Run free scan</a>
+      </div>
+      <div class="plan feature">
+        <p class="name">Starter</p>
+        <div class="price">$29<small>/mo</small></div>
+        <ul>
+          <li>Up to 1,000 SKUs</li>
+          <li>10 suppliers</li>
+          <li>5 DDS per month</li>
+          <li>Variant sync + audit log</li>
+        </ul>
+        <a class="btn btn-primary" href="#report">Request early access</a>
+      </div>
+      <div class="plan">
+        <p class="name">Growth</p>
+        <div class="price">$59<small>/mo</small></div>
+        <ul>
+          <li>Up to 10,000 SKUs</li>
+          <li>100 suppliers</li>
+          <li>30 DDS per month</li>
+          <li>Multilingual supplier portal</li>
+          <li>Simplified declarations (SD)</li>
+        </ul>
+        <a class="btn btn-ghost" href="#report">Request early access</a>
+      </div>
+      <div class="plan">
+        <p class="name">Scale</p>
+        <div class="price">$149<small>/mo</small></div>
+        <ul>
+          <li>Unlimited SKUs</li>
+          <li>Unlimited suppliers</li>
+          <li>Unlimited DDS</li>
+          <li>Multi-store</li>
+        </ul>
+        <a class="btn btn-ghost" href="#report">Talk to us</a>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Prices are indicative for early access and may change before launch. Shopify's own app billing handles taxes.</p>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>EUDR on Shopify — quick answers</h2>
+    <div class="faq">
+      <details class="qa">
+        <summary>What is EUDR and does it apply to my Shopify store?</summary>
+        <div class="a">The EU Deforestation Regulation (EU) 2023/1115 requires that certain commodities and their derived products placed on the EU market — or exported from it — are deforestation-free and legal. If you import coffee, cocoa, wood, paper, rubber, palm oil, soy or cattle products into the EU, or sell them to EU customers, EUDR is likely relevant to at least some of your SKUs. Traders and downstream businesses must keep and pass on DDS references for 5 years.</div>
+      </details>
+      <details class="qa">
+        <summary>Can I file a DDS in the Shopify admin?</summary>
+        <div class="a">No. Shopify's own help says "You can't file a DDS in the Shopify admin". Shopify can store a DDS reference number on affected variants and will block EU label purchase for variants that have none — but the actual filing happens in the EU's TRACES information system. EUDR Filer is built to close that gap: collect supplier data, file via the TRACES V4 API with your EU Login credentials, and write the reference back to your variants. <span class="small muted">(Source: help.shopify.com — EU Deforestation Regulation)</span></div>
+      </details>
+      <details class="qa">
+        <summary>When is my deadline — 30 December 2026 or 30 June 2027?</summary>
+        <div class="a">Large and medium companies must comply from 30 December 2026. Small and micro companies that were already EUTR operators (for timber) on 31 December 2024 also fall on that date; other micro and small companies get until 30 June 2027. A further scope expansion is scheduled for 30 December 2027. Use the deadline checker in the free scan above for an indicative answer, and confirm your status with your competent authority.</div>
+      </details>
+      <details class="qa">
+        <summary>What data does the free scan read? Is anything uploaded?</summary>
+        <div class="a">Nothing is uploaded. The page asks your browser to fetch the store's public <code>/products.json</code> feed, which Shopify serves with a permissive cross-origin header, and analyses the product list in memory on your device. It reads up to 750 products (3 pages of 250). If a store's feed is disabled or protected, the scan says so and you can paste a product list instead.</div>
+      </details>
+      <details class="qa">
+        <summary>Is the scan result legally binding or a full classification?</summary>
+        <div class="a">No. It is a keyword-based first pass: it flags likely in-scope products and points to the relevant CN code family, but final classification depends on each product's CN code, composition and end use. EUDR Filer is an aid tool, not legal advice, and does not guarantee compliance or a particular TRACES outcome. The operator remains responsible for the due diligence statement.</div>
+      </details>
+      <details class="qa">
+        <summary>Do I need an EU Login and a TRACES account?</summary>
+        <div class="a">Yes — the operator files the DDS (or simplified declaration) in TRACES using their own EU Login credentials. Software providers are not the users of the information system: EUDR Filer submits on your behalf with the credentials you connect, and you review every filing before it is sent.</div>
+      </details>
+      <details class="qa">
+        <summary>What about leather and non-food products?</summary>
+        <div class="a">Leather was removed from EUDR scope in the 2026 revision and the free scan flags it as out of scope. Wooden furniture, paper stationery, rubber gloves and tyres are all in scope when they fall under the relevant Annex I CN codes. When in doubt, check Annex I and your product's CN code.</div>
+      </details>
+    </div>
+    <div class="disclaimer"><b>Disclaimer:</b> EUDR Filer is an aid tool, not legal advice. It does not guarantee compliance, and it does not replace the operator's own due diligence or the official TRACES system. Figures, dates and product scope are indicative; always check the current text of Regulation (EU) 2023/1115 and European Commission guidance.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <div>
+      <div style="font-weight:750; color:var(--ink); font-size:14px; margin-bottom:4px">EUDR Filer · for Shopify</div>
+      <div>by Ainex Studio (에이넥스 스튜디오) · Seoul, Republic of Korea · <a href="mailto:rlgns7724@gmail.com">rlgns7724@gmail.com</a></div>
+      <div style="margin-top:6px">Aid tool, not legal advice. Not affiliated with Shopify or the European Commission.</div>
+    </div>
+    <div>
+      <div style="margin-bottom:4px"><a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en" target="_blank" rel="noopener">EC · EUDR implementation &amp; dates</a></div>
+      <div style="margin-bottom:4px"><a href="https://help.shopify.com/en/manual/international/shipping/eu-deforestation-regulation" target="_blank" rel="noopener">Shopify Help · EU Deforestation Regulation</a></div>
+      <div><a href="https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/index.html" target="_blank" rel="noopener">TRACES · EUDR operator API</a></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:16px">© 2026 Ainex Studio. Static page — no cookies, no analytics, no tracking.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================ Categories ============================ */
+  var CATS = [
+    { id:"coffee", name:"Coffee", cn:"CN 0901", on:true,
+      rx: /\b(coffee|espresso|kaffee|caf[eé]|caff[eè]|koffie|kahvi|k[aá]va|kawa|omniroast|omni roast|gesha|geisha|arabica|robusta|decaf|decaffein[a-z]*|entkoffeini[a-z]*|torr[eé]fact[a-z]*|paahto[a-z]*|filterkaffee)\b/i },
+    { id:"cocoa", name:"Cocoa", cn:"CN 1801–1806", on:true,
+      rx: /\b(chocolat[a-z]*|cioccolat[a-z]*|schokolad[a-z]*|chocolade|suklaa[a-z]*|czekolad[a-z]*|cocoa|cacao|kakao[a-z]*|praline[a-z]*|truffle[a-z]*|kakaobohn[a-z]*|cocoa nibs|hot chocolate|drinking chocolate)\b/i },
+    { id:"wood", name:"Wood", cn:"CN 44xx · 9403", on:true,
+      rx: /\b(wooden?|oak|pine|birch|beech|walnut|rubberwood|plywood|timber|solid wood|furniture|shelv(?:e|es|ing)|wardrobe|stool|climbing triangle|climbing arch|pikler|kitchen tower|cutting board|serving board|houten|madera|legno|bois|drewno|d[řr]ev[a-z]*|puinen|tr[æa]|rovere|faggio|acero|holz[a-z]*|m[öo]bel|meble|mueble[s]?)\b/i },
+    { id:"paper", name:"Paper", cn:"CN 48xx · 4901–4911", on:true,
+      rx: /\b(paper|papier|papel|papper|notebook|notizbuch|notizblock|notepad|postcard|postkarte|gru(?:ss|ß)karte|greeting card|kalender|calendar|journal|planner|stationery|papeterie|envelope|geschenkpapier|gift wrap)\b/i },
+    { id:"rubber", name:"Rubber", cn:"CN 4001–4017", on:true,
+      rx: /\brubber(?!wood)\b|\blatex\b|\bgummi[a-z]*\b|\bcaoutchouc\b|\bgomma\b|\bkautschuk\b|\btyres?\b|\btires?\b|\bcoperton[ei]\b|\bpneumatic[a-z]*\b|\bcondoms?\b|\bradiergummi[a-z]*\b/i },
+    { id:"palm", name:"Palm oil", cn:"CN 1511 · 1513 · 3401", on:true,
+      rx: /\b(palm oil|palm[öo]l|palmeolie[a-z]*|palmeolja|huile de palme|olio di palma|palmolie|red palm|zomi|sodium palmate|elaeis guineensis)\b/i },
+    { id:"soy", name:"Soy", cn:"CN 1201 · 1507 · 2304", on:true,
+      rx: /\b(soy ?beans?|soya ?beans?|sojabohn[a-z]*|soja|soy ?flour|soy ?oil|soy ?protein|soybean[s]?|tofu|edamame|miso|tamari|soy ?sauce)\b/i },
+    { id:"cattle", name:"Cattle", cn:"CN 0102 · 0201–0202", on:true,
+      rx: /\b(beef|cattle|veal)\b/i }
+  ];
+  /* Items explicitly out of EUDR scope (removed in the 2026 revision) */
+  var OUT_RX = /\b(leather|kalbsleder|cuir|cuoio|leder)\b/i;
+  /* Equipment / merch phrases are stripped from the strong text before matching,
+     so "Ceramic Coffee Dripper" is not counted as coffee — but "V60 Paper Filters" stays paper. */
+  var EQUIP_RX = /\b(?:coffee|espresso|kaffee|caff[eè]|caf[eé]|tea|cocoa|chocolate)[\s-]?(?:dripper|grinder|machine|maker|kettle|scale|mug|cup|tasse|tazza|becher|tamper|press|brewer|pot|server|carafe|filter holder|equipment|zubeh[oö]r|accessor[a-z]*|gear|tools?)[a-z]*\b|\b(?:dripper|grinder|kettle|tamper|portafilter|chemex|aeropress|v60|moka\s?pot|tasse|tazza|becher|mug|cup|thermos|bottle|merch|t-shirt|tshirt|socks|hoodie|apron|poster|sticker|hario|kalita|fellow|origami|brewer|carafe|scale|weighing|levagomme|lega\s?gomme|tire\s?lever|tyre\s?lever|repair\s?kit|puncture|tire\s?plug|attrezzi|utensili|utensile|attrezzo)[a-z]*\b/gi;
+  var NONGX = /\b(gift ?card|gift ?voucher|gift ?certificate|voucher|gutschein|gutscheincode|geschenkgutschein|cadeaubon|cadeaubons|carte cadeau|buono regalo|workshop|webinar|course|kurs|kurstermin|atelier|ticket[s]?|admission|subscription box|shipping protection|digital (download|product|ticket))\b/i;
+
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var stripHtml = function(s){ return String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); };
+
+  /* ============================ Classification ============================ */
+  function classifyProduct(p){
+    var title = String(p.title || "");
+    var type  = String(p.product_type || "");
+    var tags  = Array.isArray(p.tags) ? p.tags.join(", ") : String(p.tags || "");
+    var vendor = String(p.vendor || "");
+    var body  = stripHtml(p.body_html || "").slice(0, 700);
+    var sku = "";
+    if (p.variants && p.variants.length) sku = String(p.variants[0].sku || "");
+    var strongText = (title + " | " + type).toLowerCase().replace(EQUIP_RX, " ");
+    var weakText   = (tags + " | " + vendor + " | " + body + " | " + sku).toLowerCase();
+    var full = strongText + " | " + weakText;
+
+    if (NONGX.test(title) || NONGX.test(type)) {
+      return { verdict:"out", cat:"Not a physical good", cn:"—", reason:"voucher / service / digital" };
+    }
+    // Explicit HS/CN code mentions near HS/CN/tariff keywords
+    var hsHits = [];
+    var hsRx = /(?:hs|cn|tariff|commodity)\s*(?:code)?[\s:#-]*(\d{4}(?:\.?\d{2})?)/gi, m;
+    while ((m = hsRx.exec(full)) !== null) { hsHits.push(m[1]); }
+
+    var found = [];
+    for (var i = 0; i < CATS.length; i++){
+      var c = CATS[i];
+      if (!c.on) continue;
+      var inStrong = c.rx.test(strongText);
+      var inWeak = !inStrong && c.rx.test(weakText);
+      if (inStrong || inWeak){
+        var mm = (strongText.match(c.rx) || weakText.match(c.rx) || [""])[0];
+        found.push({ cat:c, likely:inStrong, term:String(mm).replace(/\s+/g," ").slice(0,40) });
+      }
+    }
+    // Leather → out of scope (but if other categories matched, still show)
+    if (!found.length){
+      if (OUT_RX.test(title + " " + type)){
+        return { verdict:"out", cat:"Leather — excluded", cn:"—", reason:"leather removed from EUDR scope (2026)" };
+      }
+      return null;
+    }
+    // pick the longest matched term (most specific signal)
+    found.sort(function(a,b){ return b.term.length - a.term.length; });
+    var f = found[0];
+    var extra = found.length > 1 ? " + " + found.slice(1,3).map(function(x){return x.cat.name;}).join(", ") : "";
+    var hsn = hsHits.length ? " · HS " + hsHits[0] : "";
+    return {
+      verdict: f.likely ? "likely" : "possible",
+      cat: f.cat.name + extra,
+      cn: f.cat.cn,
+      reason: (f.likely ? "title/type “" + esc(f.term) + "”" : "tag/description “" + esc(f.term) + "”") + hsn
+    };
+  }
+
+  /* ============================ Scanner state ============================ */
+  var state = { source:"", products:0, rows:[], counts:{likely:0,possible:0,out:0,none:0}, catCounts:{}, shownAll:false, label:"" };
+
+  function scanProducts(products, sourceLabel){
+    state.source = sourceLabel; state.products = products.length;
+    state.rows = []; state.counts = {likely:0,possible:0,out:0,none:0}; state.catCounts = {}; state.shownAll = false;
+    for (var i = 0; i < products.length; i++){
+      var r = classifyProduct(products[i]);
+      if (r){
+        state.rows.push({ title: products[i].title || "(untitled)", type: products[i].product_type || "", v: r });
+        state.counts[r.verdict]++;
+        if (r.verdict !== "out"){
+          var key = r.cat.split(" + ")[0];
+          state.catCounts[key] = (state.catCounts[key] || 0) + 1;
+        }
+      } else {
+        state.counts.none++;
+      }
+    }
+    // sort: likely, possible, out
+    var order = { likely:0, possible:1, out:2 };
+    state.rows.sort(function(a,b){ return order[a.v.verdict] - order[b.v.verdict]; });
+    renderResults();
+  }
+
+  function renderResults(){
+    var res = document.getElementById("results");
+    res.classList.add("show");
+    var inScope = state.counts.likely + state.counts.possible;
+    document.getElementById("sumGrid").innerHTML =
+      '<div class="sum-card"><div class="n">' + state.products + '</div><div class="l">Products scanned</div></div>' +
+      '<div class="sum-card"><div class="n" style="color:#b91c1c">' + state.counts.likely + '</div><div class="l">Likely in scope</div></div>' +
+      '<div class="sum-card"><div class="n" style="color:#b45309">' + state.counts.possible + '</div><div class="l">Possible — verify</div></div>' +
+      '<div class="sum-card"><div class="n" style="color:#5c6f67">' + (state.counts.out + state.counts.none) + '</div><div class="l">Out of scope / not goods</div></div>';
+
+    var chips = "";
+    var keys = Object.keys(state.catCounts).sort(function(a,b){ return state.catCounts[b]-state.catCounts[a]; });
+    for (var i = 0; i < keys.length; i++){
+      chips += '<span class="chip">' + esc(keys[i]) + ' · ' + state.catCounts[keys[i]] + '</span>';
+    }
+    if (state.counts.out) chips += '<span class="chip gray">Excluded / not goods · ' + state.counts.out + '</span>';
+    if (!chips) chips = '<span class="chip gray">No EUDR-matching keywords found</span>';
+    document.getElementById("chips").innerHTML = chips;
+
+    var body = document.getElementById("resBody");
+    var rowsToShow = state.shownAll ? state.rows : state.rows.slice(0, 60);
+    var html = "";
+    for (var j = 0; j < rowsToShow.length; j++){
+      var r = rowsToShow[j].v;
+      var label = r.verdict === "likely" ? "Likely" : (r.verdict === "possible" ? "Possible" : "Out");
+      html += '<tr><td class="t">' + esc(state.rows[j].title) + (state.rows[j].type ? '<div class="small muted">' + esc(state.rows[j].type) + '</div>' : '') + '</td>' +
+              '<td>' + esc(r.cat) + '</td><td class="ev">' + esc(r.cn) + '</td>' +
+              '<td><span class="conf ' + (r.verdict || "out") + '">' + label + '</span></td>' +
+              '<td class="ev">' + esc(r.reason) + '</td></tr>';
+    }
+    if (!html) html = '<tr><td colspan="5" class="ev">No matching products. Try adding more categories or check that the feed returned products.</td></tr>';
+    body.innerHTML = html;
+
+    var foot = "Source: " + esc(state.label || state.source) + ". " + (inScope ? inScope + " product(s) look EUDR-relevant." : "No EUDR-relevant products detected.") +
+      (state.rows.length > 60 && !state.shownAll ? " Showing 60 of " + state.rows.length + " matches." : "");
+    if (state.rows.length > 60 && !state.shownAll){
+      foot += ' <a href="#scan" id="showAllLink" style="color:var(--brand); font-weight:650">Show all ' + state.rows.length + "</a>";
+    }
+    document.getElementById("resFoot").innerHTML = foot;
+    var sal = document.getElementById("showAllLink");
+    if (sal) sal.addEventListener("click", function(e){ e.preventDefault(); state.shownAll = true; renderResults(); });
+
+    // Prefill the report form with the scanned store
+    var rs = document.getElementById("reqStore");
+    if (rs && !rs.value) rs.value = state.source.replace(/^https?:\/\//, "");
+  }
+
+  function setStatus(kind, msg){
+    var el = document.getElementById("scanStatus");
+    el.className = "scan-status show " + kind;
+    el.innerHTML = msg;
+  }
+
+  function normalizeStore(input){
+    var s = String(input || "").trim();
+    if (!s) return null;
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    try{
+      var u = new URL(s);
+      if (!u.hostname || u.hostname.indexOf(".") < 0) return null;
+      if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+      return u.origin;
+    }catch(e){ return null; }
+  }
+
+  function fetchProducts(origin){
+    var all = [], page = 1;
+    function next(){
+      if (page > 3) return Promise.resolve({ ok:true, products:all, status:200 });
+      var url = origin + "/products.json?limit=250&page=" + page;
+      return fetch(url, { headers: { "Accept": "application/json" }, mode: "cors", credentials: "omit" })
+        .then(function(res){
+          if (page === 1 && !res.ok) return { ok:false, status:res.status, products:all };
+          if (!res.ok) return { ok:true, products:all, status:200 };
+          return res.json().then(function(data){
+            var ps = (data && Array.isArray(data.products)) ? data.products : [];
+            all = all.concat(ps);
+            if (ps.length < 250) return { ok:true, products:all, status:200 };
+            page++; return next();
+          });
+        });
+    }
+    return next();
+  }
+
+  function runUrlScan(){
+    var input = document.getElementById("storeInput").value;
+    var origin = normalizeStore(input);
+    if (!origin){ setStatus("err", "Please enter a store URL like <b>yourstore.com</b>."); return; }
+    var btn = document.getElementById("scanBtn");
+    btn.disabled = true; btn.textContent = "Scanning…";
+    setStatus("", "Reading <code>" + esc(origin) + "/products.json</code> from your browser…");
+    document.getElementById("results").classList.remove("show");
+    fetchProducts(origin).then(function(out){
+      btn.disabled = false; btn.textContent = "Scan store";
+      if (!out.ok){
+        if (out.status === 404 || out.status === 430 || out.status === 401 || out.status === 403){
+          setStatus("warn", "<b>This store's public product feed isn't available</b> (HTTP " + out.status + "). The store may be password-protected, the feed disabled, or it may not be a Shopify store. You can still <b>paste a product list</b> below to test the scanner, or request the free full report.");
+        } else {
+          setStatus("warn", "<b>No public product feed found</b> (HTTP " + out.status + "). This may not be a Shopify store, or its <code>/products.json</code> is turned off. Paste a product list below to try the scanner.");
+        }
+        document.getElementById("manualWrap").open = true;
+        return;
+      }
+      var ps = out.products;
+      if (!ps.length){
+        setStatus("warn", "<b>The feed returned 0 products.</b> This store may hide its catalogue, or it may not be Shopify. Paste a product list below to try the scanner.");
+        document.getElementById("manualWrap").open = true;
+        return;
+      }
+      scanProducts(ps, origin);
+      var inScope = state.counts.likely + state.counts.possible;
+      if (inScope){
+        setStatus("ok", "<b>Scan complete.</b> Read " + ps.length + " products from " + esc(origin) + " — <b>" + inScope + "</b> look EUDR-relevant (" + state.counts.likely + " likely, " + state.counts.possible + " possible). See the table below.");
+      } else {
+        setStatus("ok", "<b>Scan complete.</b> Read " + ps.length + " products — no EUDR-matching keywords found with the selected categories.");
+      }
+    }).catch(function(err){
+      btn.disabled = false; btn.textContent = "Scan store";
+      setStatus("warn", "<b>Couldn't read the product feed from this page.</b> Shopify usually allows cross-origin reads of <code>/products.json</code>, but some stores or networks block them, or the domain doesn't resolve. Paste a product list below to try the scanner — or request the free report and we'll run the full scan.");
+      document.getElementById("manualWrap").open = true;
+    });
+  }
+
+  function parseManual(text){
+    var lines = String(text || "").split(/\r?\n/);
+    var out = [];
+    for (var i = 0; i < lines.length; i++){
+      var line = lines[i].trim();
+      if (!line) continue;
+      var parts = line.split(/\s*[|\t]\s*/);
+      if (parts.length < 2 && line.indexOf(",") >= 0) parts = line.split(/\s*,\s*/);
+      out.push({ title: parts[0] || "", product_type: parts[1] || "", tags: parts.slice(2).join(", "), body_html:"" });
+    }
+    return out;
+  }
+
+  function runManualScan(){
+    var ps = parseManual(document.getElementById("manualInput").value);
+    if (!ps.length){ setStatus("err", "Paste at least one product line (title | product type | tags)."); return; }
+    scanProducts(ps, "pasted list");
+    setStatus("ok", "<b>Scanned your pasted list.</b> " + ps.length + " product(s) analysed — " + (state.counts.likely + state.counts.possible) + " look EUDR-relevant.");
+  }
+
+  var SAMPLE = [
+    { title:"Ethiopia Guji Natural — Filter Coffee 250 g", product_type:"Coffee", tags:"single origin, filter", body_html:"Roasted to order. Notes of peach and jasmine." },
+    { title:"Colombia Aurelia Espresso Blend 1 kg", product_type:"Espresso", tags:"blend", body_html:"" },
+    { title:"Roaster's Choice Coffee Subscription", product_type:"Subscription", tags:"coffee", body_html:"" },
+    { title:"Single Origin Dark Chocolate 70% — Ghana", product_type:"Chocolate bars", tags:"cocoa, single origin", body_html:"" },
+    { title:"Drinking Chocolate Flakes 250 g", product_type:"Hot chocolate", tags:"cocoa", body_html:"" },
+    { title:"V60 Paper Filters — 100 pcs", product_type:"Brewing", tags:"paper", body_html:"Oxygen bleached paper filters for V60." },
+    { title:"Ceramic Coffee Dripper 02", product_type:"Equipment", tags:"ceramic", body_html:"" },
+    { title:"Solid Oak Serving Board", product_type:"Home & Kitchen", tags:"wood", body_html:"Solid oak, oiled." },
+    { title:"Natural Latex Household Gloves — size M", product_type:"Home", tags:"rubber, latex", body_html:"FSC natural rubber latex." },
+    { title:"Red Palm Oil 1 L — Ghana", product_type:"Pantry", tags:"palm oil", body_html:"" },
+    { title:"Leather Journal A5", product_type:"Stationery", tags:"paper, leather", body_html:"Refillable paper notebook in leather." },
+    { title:"Organic Soybeans 500 g", product_type:"Pantry", tags:"soy", body_html:"" },
+    { title:"Gift Card €50", product_type:"Gift card", tags:"", body_html:"" },
+    { title:"Barista Workshop Voucher", product_type:"Workshop", tags:"", body_html:"" }
+  ];
+
+  function runSample(){
+    document.getElementById("storeInput").value = "";
+    scanProducts(SAMPLE, "sample catalogue (14 demo products)");
+    setStatus("ok", "<b>Sample catalogue loaded.</b> 14 demo products across coffee, cocoa, paper, wood, rubber, palm oil, soy, leather and a gift card. Scan your own store URL above.");
+  }
+
+  /* ============================ Category checkboxes ============================ */
+  function buildCatOpts(){
+    var box = document.getElementById("catOpts");
+    var h = '<span class="small muted" style="font-weight:650">Scan for:</span>';
+    for (var i = 0; i < CATS.length; i++){
+      h += '<label><input type="checkbox" data-cat="' + CATS[i].id + '" checked> ' + CATS[i].name + '</label>';
+    }
+    box.innerHTML = h;
+    box.addEventListener("change", function(e){
+      var id = e.target && e.target.getAttribute("data-cat");
+      if (!id) return;
+      for (var k = 0; k < CATS.length; k++) if (CATS[k].id === id) CATS[k].on = e.target.checked;
+    });
+  }
+
+  /* ============================ Deadline checker ============================ */
+  function updateCalc(){
+    var size = document.getElementById("sizeSel").value;
+    var eutr = document.getElementById("eutrSel").value;
+    var market = document.getElementById("marketSel").value;
+    var el = document.getElementById("calcOut");
+    var out;
+    if (market === "no"){
+      out = "<b>Outside direct operator scope</b> — if you don't place goods on the EU market you're likely not the operator. If you sell to EU customers from outside the EU, check who is the importer of record — and keep DDS references if you act as a trader.";
+    } else if (size === "medium"){
+      out = "<b>30 December 2026</b> — large and medium companies. Start collecting supplier geolocation now; filing takes time.";
+    } else if (size === "unsure"){
+      out = "<b>Assume 30 December 2026</b> until you confirm your size class and EUTR status. Micro/small companies not covered by the 2026 date get <b>30 June 2027</b>.";
+    } else if (eutr === "yes"){
+      out = "<b>30 December 2026</b> — small companies that were already EUTR operators on 31 Dec 2024 remain on the first date.";
+    } else if (eutr === "unsure"){
+      out = "<b>30 June 2027</b> is likely for micro/small companies that were <i>not</i> EUTR operators — but confirm your 31 Dec 2024 status, because EUTR operators are on <b>30 December 2026</b>.";
+    } else {
+      out = "<b>30 June 2027</b> — remaining micro and small companies (not EUTR operators on 31 Dec 2024). Simplified declaration (SD) may be available.";
+    }
+    el.innerHTML = out + " <span class='small muted'>Indicative only — verify with your competent authority.</span>";
+  }
+
+  /* ============================ Request form ============================ */
+  function initForm(){
+    var form = document.getElementById("reqForm"), err = document.getElementById("reqError");
+    var sent = document.getElementById("reqSent"), preview = document.getElementById("reqPreview"), mailto = document.getElementById("reqMailto");
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      err.classList.remove("show");
+      var store = document.getElementById("reqStore").value.trim();
+      var email = document.getElementById("reqEmail").value.trim();
+      var role = document.getElementById("reqRole").value;
+      var note = document.getElementById("reqNote").value.trim();
+      if (!store || !/\./.test(store)){ err.textContent = "Please enter your Shopify store URL (e.g. yourstore.com)."; err.classList.add("show"); return; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Please enter a valid work email."; err.classList.add("show"); return; }
+      var scanLine = state.products ? ("Free-scan result in my browser: " + state.products + " products scanned, " + state.counts.likely + " likely, " + state.counts.possible + " possible.") : "";
+      var subj = "Free EUDR Scope Scan request — " + store;
+      var body = [
+        "Hi Ainex Studio team,",
+        "",
+        "I'd like the free EUDR SKU risk report for my Shopify store.",
+        "",
+        "Store: " + store,
+        "Email: " + email,
+        "Role: " + role,
+        scanLine,
+        note ? ("Notes: " + note) : "",
+        "",
+        "Please keep it to one reply — no newsletter.",
+        "",
+        email
+      ].filter(function(l){ return l !== ""; }).join("\n");
+      var href = "mailto:rlgns7724@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+      mailto.href = href;
+      preview.textContent = "To: rlgns7724@gmail.com\nSubject: " + subj + "\n\n" + body;
+      sent.classList.add("show");
+      window.location.href = href;
+    });
+    document.getElementById("reqCopy").addEventListener("click", function(){
+      var t = preview.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ this.textContent = "Copied!"; }, function(){});
+    });
+    document.getElementById("reqCopyAddr").addEventListener("click", function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("rlgns7724@gmail.com");
+    });
+  }
+
+  /* ============================ Init ============================ */
+  document.addEventListener("DOMContentLoaded", function(){
+    buildCatOpts();
+    document.getElementById("scanBtn").addEventListener("click", runUrlScan);
+    document.getElementById("storeInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); runUrlScan(); } });
+    document.getElementById("sampleBtn").addEventListener("click", runSample);
+    document.getElementById("manualBtn").addEventListener("click", runManualScan);
+    ["sizeSel","eutrSel","marketSel"].forEach(function(id){ document.getElementById(id).addEventListener("change", updateCalc); });
+    updateCalc();
+    initForm();
+
+    // ?store=example.com → prefill and auto-run (used for personalised outreach links)
+    try{
+      var qp = new URLSearchParams(window.location.search);
+      var s = qp.get("store");
+      if (s){
+        document.getElementById("storeInput").value = s;
+        runUrlScan();
+      }
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
