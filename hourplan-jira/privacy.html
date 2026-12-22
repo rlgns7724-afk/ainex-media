@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — HourPlan for Jira</title>
+<meta name="description" content="Privacy Policy for HourPlan for Jira (Ainex Studio, Seoul, South Korea). HourPlan is a Runs on Atlassian, read-only Forge app: scopes read:jira-work and storage:app only, no external servers, no Jira issue writes. Contact support@hourplan.app.">
+<meta property="og:title" content="Privacy Policy — HourPlan for Jira">
+<meta property="og:description" content="Read-only Jira Cloud capacity planning app. Runs on Atlassian. No external servers. Data stays in Atlassian Forge storage.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 22h28M18 32h28M18 42h18'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="HourPlan for Jira home">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+      </span>
+      HourPlan <small>for Jira</small>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html#demo">Live demo</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <a class="btn btn-primary btn-sm cta" href="index.html#early-access">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap">
+      <p class="kicker">Legal · Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p class="lede"><strong>HourPlan for Jira</strong> is a read-only capacity-planning app for Jira Cloud, operated by <strong>Ainex Studio</strong> (Seoul, South Korea). This policy explains what data the app reads and stores, where it lives, and how to have it deleted.</p>
+      <div class="doc-meta">
+        <span class="pill">Effective date: December 23, 2026</span>
+        <span class="pill green">Runs on Atlassian</span>
+        <span class="pill violet">Read-only on Jira · 0 writes</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="doc">
+      <p class="updated">Last updated: December 23, 2026 · Contact: <a href="mailto:support@hourplan.app">support@hourplan.app</a></p>
+
+      <div class="callout green">
+        <p><strong>The short version.</strong> HourPlan reads Jira issue data with the single read scope <code>read:jira-work</code> and stores your plan in Atlassian-hosted Forge app storage with <code>storage:app</code>. It never writes to, edits, or deletes Jira issues. It has no external server, sends no data off Atlassian, and uses no advertising, analytics, or third-party trackers. Removing the app from your Jira site removes its data.</p>
+      </div>
+
+      <div class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#who-we-are">Who we are</a></li>
+          <li><a href="#data-we-process">Data we process</a></li>
+          <li><a href="#how-we-use">How we use data</a></li>
+          <li><a href="#where-stored">Where data is stored</a></li>
+          <li><a href="#read-only">Read-only and Runs on Atlassian</a></li>
+          <li><a href="#retention">Retention and deletion</a></li>
+          <li><a href="#your-rights">Your rights</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#children">Children's privacy</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </div>
+
+      <h2 id="who-we-are">1. Who we are</h2>
+      <p>HourPlan for Jira ("HourPlan", "the app", "we", "us") is a Jira Cloud app built on the Atlassian Forge platform and provided by <strong>Ainex Studio</strong>, a sole proprietorship registered in the Republic of Korea, with its business address in Seoul, South Korea ("Ainex Studio", "we", "us").</p>
+      <p>For the purposes of the EU/UK General Data Protection Regulation, Ainex Studio is a data controller for the limited account and support information described in this policy. For Jira content processed inside your Jira site, your organization (the Jira site owner) is the data controller and Ainex Studio acts as a processor on its behalf.</p>
+      <p>You can reach us at <a href="mailto:support@hourplan.app">support@hourplan.app</a> about anything in this policy.</p>
+
+      <h2 id="data-we-process">2. Data we process</h2>
+      <h3>a) Jira data read from your Jira Cloud site (read-only)</h3>
+      <p>When HourPlan loads, it reads issues from the Jira projects you open in the app using the Jira Cloud REST API with the <code>read:jira-work</code> scope. Calls are made as the signed-in Jira user, so you only see data you already have permission to see in Jira. For each issue, HourPlan reads:</p>
+      <ul>
+        <li>issue key and project key; issue type; status; priority;</li>
+        <li>summary — stored snapshots keep at most the first 160 characters;</li>
+        <li>assignee — display name and Atlassian account ID;</li>
+        <li>time estimates — original estimate and remaining estimate;</li>
+        <li>due date; parent issue; labels (up to 20 labels in a snapshot).</li>
+      </ul>
+      <p>HourPlan does <strong>not</strong> read or store issue descriptions, comments, attachments, or any other free-text Jira content. It does not request, and cannot use, any Jira write permission.</p>
+
+      <h3>b) Planning data you enter in HourPlan</h3>
+      <ul>
+        <li>the plan grid — which issue is allocated to which person and to which 2-hour, 4-hour (half-day AM/PM), or 8-hour block;</li>
+        <li>leave, half-days, and capacity settings (working hours, block size, horizon, week start);</li>
+        <li>the planning roster — names and roles shown in the grid, derived from issue assignees or as you edit them;</li>
+        <li>Sync Review decisions — which detected Jira changes you Accepted or Skipped, and when.</li>
+      </ul>
+
+      <h3>c) Support and early-access information</h3>
+      <p>If you email us (for example to <a href="mailto:support@hourplan.app">support@hourplan.app</a>) or join the early-access list on our website, we receive the information you choose to send — your name, email address, team size, message and any attachment — and use it only to answer you and manage the early-access list. Our website is a static page with no server-side form and no tracking cookies; the early-access form opens your own email app, and nothing is sent until you press Send.</p>
+
+      <h3>d) What we do not collect</h3>
+      <p>We do not collect analytics, device identifiers, advertising IDs, or location data, and we do not use cookies or third-party trackers in the app or on this website. We do not sell or share personal information with data brokers.</p>
+
+      <h2 id="how-we-use">3. How we use data</h2>
+      <ul>
+        <li>to display the capacity grid and compute each person's planned, capacity, and open hours;</li>
+        <li>to compare a fresh Jira snapshot with the last accepted snapshot and show the Sync Review differences;</li>
+        <li>to generate the CSV export you request;</li>
+        <li>to store your plan so it is there next time you open the app;</li>
+        <li>to respond to support requests and send the early-access email you asked for.</li>
+      </ul>
+      <p>We do not use your data for profiling, advertising, model training, or any purpose you would not expect from a capacity planning app. Under the GDPR, our legal bases are performance of a contract (providing the app to the customer that installed it), our legitimate interest in operating and securing the app, and consent where we rely on it (for example, early-access emails, which you can opt out of at any time).</p>
+
+      <h2 id="where-stored">4. Where data is stored</h2>
+      <ul>
+        <li><strong>Atlassian Forge app storage (KVS)</strong> — hosted and operated by Atlassian, in the app's data partition for your Jira site. Planning data is stored under keys of the form <code>hourplan:v1:project:&lt;PROJECT_KEY&gt;</code> and sync snapshots under <code>hourplan:v1:sync:&lt;PROJECT_KEY&gt;</code>.</li>
+        <li><strong>No external storage</strong> — HourPlan has no external server, database, or cloud bucket. It makes no outbound network calls outside Atlassian (no <code>external.fetch</code>, no remotes). We do not have a console or tool that lets us read your Forge storage.</li>
+        <li><strong>Your email inbox</strong> — if you email us, the message lives in our support inbox (Google Workspace / Gmail) for as long as needed to answer and keep a record of the request.</li>
+      </ul>
+
+      <h2 id="read-only">5. Read-only and Runs on Atlassian</h2>
+      <p>HourPlan requests exactly two permissions when installed:</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Scope</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>read:jira-work</code></td><td>Read issue keys, summaries, status, assignee, time estimates, due dates, issue type, project, parent, labels and priority so they can be shown in the planning grid. Read-only — HourPlan never creates, edits, transitions, or deletes Jira issues.</td></tr>
+          <tr><td><code>storage:app</code></td><td>Store plan cells, leave, settings, roster, and the last Jira snapshot in Atlassian-hosted Forge app storage for this installation.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>HourPlan is designed to be eligible for Atlassian's <strong>Runs on Atlassian</strong> program: all processing runs on Atlassian's Forge platform, there is no external egress, and no data is sent to us or to any third party. Accepting or skipping a change in Sync Review updates only HourPlan's own snapshot; the Jira issue is untouched. Clearing a plan cell removes only the allocation; the Jira issue remains as it was.</p>
+
+      <h2 id="retention">6. Retention and deletion</h2>
+      <ul>
+        <li><strong>While the app is installed</strong> — plan and snapshot data stays in Forge app storage for your Jira site until you clear it or remove the app. You can clear allocations inside the app at any time; clearing a cell never changes Jira.</li>
+        <li><strong>When the app is uninstalled</strong> — Atlassian soft-deletes the installation's Forge-hosted storage and retains it for up to 28 days under Atlassian's Forge data lifecycle, after which it is deleted. Reinstalling creates a new installation and does not restore the old data automatically.</li>
+        <li><strong>Deletion requests</strong> — to ask us to confirm deletion of your app data, or to have it erased, email <a href="mailto:support@hourplan.app">support@hourplan.app</a> with your Jira site URL (for example <code>yourteam.atlassian.net</code>) and the project key(s) concerned. We reply within 2 business days and coordinate with you and Atlassian Support as needed. We may ask you to verify that you are a Jira admin of the site.</li>
+        <li><strong>Support emails</strong> — kept only as long as needed to handle your request and meet legal or accounting obligations, then deleted.</li>
+      </ul>
+
+      <h2 id="your-rights">7. Your rights</h2>
+      <p>Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, to data portability, and to withdraw consent at any time. You may also lodge a complaint with your local data protection authority (in Korea, the Personal Information Protection Commission; in the EU/UK, your national supervisory authority).</p>
+      <p>To exercise a right, email <a href="mailto:support@hourplan.app">support@hourplan.app</a>. Because Jira content belongs to your organization's Jira site, some requests (for example access to issues or account details) are best handled by your Jira administrator or Atlassian. We will respond within the time required by applicable law.</p>
+
+      <h2 id="security">8. Security</h2>
+      <ul>
+        <li>HourPlan runs entirely on Atlassian Forge, inheriting Atlassian's platform security, authentication, and encryption in transit and at rest.</li>
+        <li>Access to Jira data follows your existing Jira permissions — the app calls the Jira API as the signed-in user and never bypasses Jira permission checks.</li>
+        <li>The app requests the minimum scopes (<code>read:jira-work</code>, <code>storage:app</code>), has no write path to Jira, no external network egress, and no third-party subprocessors.</li>
+        <li>If you discover a security issue, please email <a href="mailto:support@hourplan.app">support@hourplan.app</a> with "Security" in the subject line. We aim to acknowledge security reports within 1 business day.</li>
+      </ul>
+
+      <h2 id="children">9. Children's privacy</h2>
+      <p>HourPlan is a workplace planning tool for Jira Cloud teams. It is not directed to children under 16, and we do not knowingly collect personal data from children. If you believe a child has sent us personal data, contact us and we will delete it.</p>
+
+      <h2 id="changes">10. Changes to this policy</h2>
+      <p>We may update this policy when the app or the law changes. The updated policy will be posted on this page with a new effective date, and material changes will also be noted in the app's Marketplace listing or in-app. Where required, we will ask for your consent. Continuing to use the app after an update takes effect means you accept the updated policy.</p>
+
+      <h2 id="contact">11. Contact</h2>
+      <div class="contact-card">
+        <div>
+          <b>Ainex Studio — HourPlan for Jira</b>
+          <span>Seoul, South Korea · Privacy contact: support@hourplan.app</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="mailto:support@hourplan.app">Email support@hourplan.app</a>
+      </div>
+      <p style="margin-top:16px">See also: <a href="support.html">Support &amp; SLA</a> · <a href="terms.html">Terms of Use</a> · <a href="index.html">HourPlan for Jira home</a></p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>HourPlan for Jira</strong> · by Ainex Studio (에이넥스 스튜디오) · <a href="mailto:support@hourplan.app">support@hourplan.app</a></div>
+    <div><a href="index.html#demo">Live demo</a> · <a href="index.html#pricing">Pricing</a> · <a href="index.html#early-access">Early access</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+    <div class="legal">HourPlan for Jira is an independent product and is not affiliated with, endorsed by, or sponsored by Atlassian. Jira and Atlassian are trademarks of Atlassian Pty Ltd. Competitor names and prices are shown for comparison only and belong to their respective owners. Review quotes are from public Atlassian Marketplace reviews (Jira Cloud) and are reproduced for commentary.</div>
+  </div>
+</footer>
+</body>
+</html>
