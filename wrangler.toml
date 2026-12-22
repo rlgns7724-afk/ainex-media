@@ -1,0 +1,17 @@
+name = "ai-coach-backend-starter"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Static demo UI. Requests to /api/* go to the worker; other paths are served from public/.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Secrets (set with `wrangler secret put`, never in this file):
+#   SESSION_SECRET, OPENAI_API_KEY or ANTHROPIC_API_KEY, TEAM_CODE_PEPPER, IP_HASH_SALT
+# Plain vars can be added here, for example:
+# [vars]
+# AI_PROVIDER = "mock"
+# DEMO_MODE = "false"
+# ALLOWED_ORIGINS = "https://your-pwa.example.com"
