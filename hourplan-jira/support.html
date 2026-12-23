@@ -91,8 +91,8 @@
         <summary id="faq-readonly">How can I confirm HourPlan is really read-only?</summary>
         <p>HourPlan is read-only by design and by permission. You can check it four ways:</p>
         <ul>
-          <li><strong>Install screen:</strong> when a Jira admin installs HourPlan, Jira lists only two scopes — <code>read:jira-work</code> (read Jira issues) and <code>storage:app</code> (store HourPlan's own plan data). There is no <code>write:jira-work</code> or any other write scope.</li>
-          <li><strong>Jira admin:</strong> go to <em>Jira Settings → Apps → Manage apps → HourPlan</em> and check its permissions; only the two scopes above are shown.</li>
+          <li><strong>Install screen:</strong> when a Jira admin installs HourPlan, Jira lists only three scopes — <code>read:jira-work</code> (read Jira issues), <code>storage:app</code> (store HourPlan's own plan data) and <code>report:personal-data</code> (report stored assignee account IDs to Atlassian's Personal Data Reporting API and erase them when required). There is no <code>write:jira-work</code> or any other write scope.</li>
+          <li><strong>Jira admin:</strong> go to <em>Jira Settings → Apps → Manage apps → HourPlan</em> and check its permissions; only the three scopes above are shown.</li>
           <li><strong>In the app:</strong> the grid footer always shows <em>"Jira issues modified: 0"</em>. Accepting or skipping a change in Sync Review changes only HourPlan's own snapshot, never the Jira issue. Clearing a cell removes only the allocation.</li>
           <li><strong>In Jira:</strong> plan a few issues in HourPlan, then open the issues in Jira. Their fields and "Updated" dates are unchanged, and no comment or history entry has been added.</li>
         </ul>

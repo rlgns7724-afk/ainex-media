@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — HourPlan for Jira</title>
-<meta name="description" content="Privacy Policy for HourPlan for Jira (Ainex Studio, Seoul, South Korea). HourPlan is a Runs on Atlassian, read-only Forge app: scopes read:jira-work and storage:app only, no external servers, no Jira issue writes. Contact support@hourplan.app.">
+<meta name="description" content="Privacy Policy for HourPlan for Jira (Ainex Studio, Seoul, South Korea). HourPlan is a Runs on Atlassian, read-only Forge app: scopes read:jira-work, storage:app and report:personal-data only, no external servers, no Jira issue writes. Contact support@hourplan.app.">
 <meta property="og:title" content="Privacy Policy — HourPlan for Jira">
 <meta property="og:description" content="Read-only Jira Cloud capacity planning app. Runs on Atlassian. No external servers. Data stays in Atlassian Forge storage.">
 <meta property="og:type" content="website">
@@ -52,7 +52,7 @@
       <p class="updated">Last updated: December 23, 2026 · Contact: <a href="mailto:support@hourplan.app">support@hourplan.app</a></p>
 
       <div class="callout green">
-        <p><strong>The short version.</strong> HourPlan reads Jira issue data with the single read scope <code>read:jira-work</code> and stores your plan in Atlassian-hosted Forge app storage with <code>storage:app</code>. It never writes to, edits, or deletes Jira issues. It has no external server, sends no data off Atlassian, and uses no advertising, analytics, or third-party trackers. Removing the app from your Jira site removes its data.</p>
+        <p><strong>The short version.</strong> HourPlan reads Jira issue data with the read scope <code>read:jira-work</code> and stores your plan in Atlassian-hosted Forge app storage with <code>storage:app</code>. It uses <code>report:personal-data</code> only to report the assignee account IDs it stores to Atlassian's Personal Data Reporting API, and to erase them when Atlassian says the account was closed or updated. It never writes to, edits, or deletes Jira issues. It has no external server, sends no data off Atlassian, and uses no advertising, analytics, or third-party trackers. Removing the app from your Jira site removes its data.</p>
       </div>
 
       <div class="toc" aria-label="Contents">
@@ -115,19 +115,20 @@
 
       <h2 id="where-stored">4. Where data is stored</h2>
       <ul>
-        <li><strong>Atlassian Forge app storage (KVS)</strong> — hosted and operated by Atlassian, in the app's data partition for your Jira site. Planning data is stored under keys of the form <code>hourplan:v1:project:&lt;PROJECT_KEY&gt;</code> and sync snapshots under <code>hourplan:v1:sync:&lt;PROJECT_KEY&gt;</code>.</li>
+        <li><strong>Atlassian Forge app storage (KVS)</strong> — hosted and operated by Atlassian, in the app's data partition for your Jira site. Planning data is stored under keys of the form <code>hourplan:v1:project:&lt;PROJECT_KEY&gt;</code>, sync snapshots under <code>hourplan:v1:sync:&lt;PROJECT_KEY&gt;</code>, and the small account registry used for Personal Data Reporting under <code>hourplan:v1:account:&lt;accountId&gt;</code> (account ID, display name as read from Jira, and the time it was read).</li>
         <li><strong>No external storage</strong> — HourPlan has no external server, database, or cloud bucket. It makes no outbound network calls outside Atlassian (no <code>external.fetch</code>, no remotes). We do not have a console or tool that lets us read your Forge storage.</li>
         <li><strong>Your email inbox</strong> — if you email us, the message lives in our support inbox (Google Workspace / Gmail) for as long as needed to answer and keep a record of the request.</li>
       </ul>
 
       <h2 id="read-only">5. Read-only and Runs on Atlassian</h2>
-      <p>HourPlan requests exactly two permissions when installed:</p>
+      <p>HourPlan requests exactly three permissions when installed:</p>
       <div class="table-scroll">
       <table>
         <thead><tr><th>Scope</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td><code>read:jira-work</code></td><td>Read issue keys, summaries, status, assignee, time estimates, due dates, issue type, project, parent, labels and priority so they can be shown in the planning grid. Read-only — HourPlan never creates, edits, transitions, or deletes Jira issues.</td></tr>
           <tr><td><code>storage:app</code></td><td>Store plan cells, leave, settings, roster, and the last Jira snapshot in Atlassian-hosted Forge app storage for this installation.</td></tr>
+          <tr><td><code>report:personal-data</code></td><td>Atlassian's Personal Data Reporting API (inside Atlassian only, no egress). A weekly job reports the assignee account IDs HourPlan stores — account ID and the time it was read from Jira — and erases that person's display name and account ID from HourPlan's stored roster, allocations, leave and snapshots when Atlassian answers that the account was closed or updated.</td></tr>
         </tbody>
       </table>
       </div>
@@ -137,6 +138,7 @@
       <ul>
         <li><strong>While the app is installed</strong> — plan and snapshot data stays in Forge app storage for your Jira site until you clear it or remove the app. You can clear allocations inside the app at any time; clearing a cell never changes Jira.</li>
         <li><strong>When the app is uninstalled</strong> — Atlassian soft-deletes the installation's Forge-hosted storage and retains it for up to 28 days under Atlassian's Forge data lifecycle, after which it is deleted. Reinstalling creates a new installation and does not restore the old data automatically.</li>
+        <li><strong>Automatic erasure (Personal Data Reporting)</strong> — once a week HourPlan reports the assignee account IDs it stores to Atlassian's Personal Data Reporting API. If Atlassian answers that an account was closed or has been updated, HourPlan erases that person's display name and account ID from its stored roster, allocations, leave and snapshots; the next Jira sync simply re-reads the current value. The placeholder account ID "unknown" is never stored or reported.</li>
         <li><strong>Deletion requests</strong> — to ask us to confirm deletion of your app data, or to have it erased, email <a href="mailto:support@hourplan.app">support@hourplan.app</a> with your Jira site URL (for example <code>yourteam.atlassian.net</code>) and the project key(s) concerned. We reply within 2 business days and coordinate with you and Atlassian Support as needed. We may ask you to verify that you are a Jira admin of the site.</li>
         <li><strong>Support emails</strong> — kept only as long as needed to handle your request and meet legal or accounting obligations, then deleted.</li>
       </ul>
@@ -149,7 +151,7 @@
       <ul>
         <li>HourPlan runs entirely on Atlassian Forge, inheriting Atlassian's platform security, authentication, and encryption in transit and at rest.</li>
         <li>Access to Jira data follows your existing Jira permissions — the app calls the Jira API as the signed-in user and never bypasses Jira permission checks.</li>
-        <li>The app requests the minimum scopes (<code>read:jira-work</code>, <code>storage:app</code>), has no write path to Jira, no external network egress, and no third-party subprocessors.</li>
+        <li>The app requests the minimum scopes (<code>read:jira-work</code>, <code>storage:app</code>, <code>report:personal-data</code>), has no write path to Jira, no external network egress, and no third-party subprocessors.</li>
         <li>If you discover a security issue, please email <a href="mailto:support@hourplan.app">support@hourplan.app</a> with "Security" in the subject line. We aim to acknowledge security reports within 1 business day.</li>
       </ul>
 
