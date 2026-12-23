@@ -861,7 +861,7 @@
 
     // Prefill the report form with the scanned store
     var rs = document.getElementById("reqStore");
-    if (rs && !rs.value) rs.value = state.source.replace(/^https?:\/\//, "");
+    if (rs && !rs.value && /^https?:\/\//i.test(state.source)) rs.value = state.source.replace(/^https?:\/\//, "");
   }
 
   function setStatus(kind, msg){
