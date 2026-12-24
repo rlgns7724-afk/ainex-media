@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rlgns7724-afk.github.io/ainex-media/yearend-tax-calc/sitemap.xml
