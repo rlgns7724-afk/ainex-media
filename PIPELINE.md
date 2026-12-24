@@ -102,9 +102,14 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
   - 바로 공개된다(publish_at 예약은 파트너 계정 전용이라 안 씀). 결과의 `id`(11자)와 privacyStatus public을 확인한다.
   - **한 번만 부른다.** 실패 응답이 와도 같은 영상을 다시 올리기 전에 채널에 이미 올라갔는지 먼저 확인(중복 업로드 금지).
   - Zapier 호출은 업로드에만 쓴다(조회·확인용 호출 금지 — 무료 한도 절약).
-- **유튜브 대기 목록 `videos/YT_QUEUE.json`:** 위에서부터 차례. **매 실행 처음에** 맨 위 1편을 위 방식으로 올리고, 올린 항목은 지우고 `videos/YT_DONE.md`에 날짜·파일·id를 한 줄 추가한다. 그다음 새 영상을 만들고 그것도 바로 올린다. (한 실행에 유튜브 최대 2편)
+- **유튜브 시간 나누기 (2026-12-25 변경, 몰려 올라가는 문제 해결):** 오전 실행(10:13)은 Zapier가 자주 429(한도)로 거절해서 저녁에 두 편이 15분 간격으로 몰렸다. 그래서 실행마다 길을 나눈다.
+  - **오전 실행(10:13):** 새 영상을 Buffer 유튜브(채널 `6b1d547c5ead0a865da9840a`)로 **같은 날 12:00** 예약(`create_post` customScheduled, dueAt "YYYY-MM-DDT12:00:00+09:00", metadata.youtube {type "short", title, categoryId "27", privacy "public", madeForKids false, isAiGenerated false, notifySubscribers true}, text = 설명란). Buffer 유튜브는 하루 1개만 쓴다. 12:00이 이미 지났거나 실패하면 YT_QUEUE.json 끝에 넣는다. Zapier는 쓰지 않는다.
+  - **저녁 실행(20:13):** 새 영상을 Zapier로 바로 올린다(약 20:30 공개). YT_QUEUE.json에 항목이 있으면 그날 저녁에는 새 영상 대신 **대기 맨 위 1편만** 올리고 새 영상은 대기 끝에 넣는다(한 실행에 유튜브 1편, 두 편이 몰리지 않게). Zapier 429면 다음 저녁으로 넘긴다.
+  - 대기 항목이 2편 이상 쌓이면 다음 오전 실행은 새 영상 대신 대기 1편을 Buffer 12:00으로 예약한다.
+  - 올린 영상은 `videos/YT_DONE.md`에 날짜·파일·id(Buffer면 post id와 dueAt)를 한 줄 추가한다.
   - 대기 목록 항목의 `tiktok_due`가 다음 실행 전에 오면 그 항목을 먼저 올린다.
-- **Zapier 한도:** 2027-01-05 전까지는 MCP 호출 무료. 그 뒤로는 무료 플랜 한 달 100작업(호출 1번 = 2작업 → 한 달 약 50번)이라 하루 2편을 못 버틴다. 2027-01-05부터는 하루 1편만 Zapier로 올리고, 나머지 1편은 Buffer 유튜브 12:00 자리(하루 1개, 대기열 10개)로 예약한다. Zapier가 한도 초과로 실패하면 그 영상은 YT_QUEUE.json 끝에 넣는다.
+- **Zapier 한도:** 2027-01-05 전까지는 MCP 호출 무료, 그 뒤로는 한 달 약 50번. 위 방식은 Zapier를 하루 1번(저녁)만 쓰므로 2027-01-05 뒤에도 그대로 간다.
+- **틱톡 시각:** 유튜브 공개 시각 이후의 빈 12:00/19:00. 오전 영상(유튜브 12:00)은 같은 날 19:00 이후, 저녁 영상(유튜브 20:30)은 다음 날 12:00 이후.
 - **틱톡 (Buffer):** organizationId `6b1d3df917cda70250298c40`, 시간대 Asia/Seoul, 틱톡 채널 `6b1d54ce5ead0a865da98af3`.
   - `upload_asset`(url = raw 링크, name = 파일명) → processing이면 `list_assets`로 ready 확인 → `create_post` schedulingType "automatic", mode "customScheduled", dueAt = 유튜브 업로드 이후의 가장 빠른 빈 12:00 또는 19:00(지금 이후), text = 캡션 2~3문장 + 질문 + 해시태그 5개, metadata.tiktok {title, isAiGenerated true}.
   - 틱톡 예약은 채널당 10개까지. 꽉 차면 다음 실행으로 미룬다.
