@@ -25,4 +25,4 @@
 | 2026-12-24 20:16 | 2026-12-24_reindeer-eyes.mp4 | KMFAR6eJsF8 |
 | 2026-12-24 20:31 | 2026-12-24_quebec-bridge.mp4 | NKf5bmgzMpw |
 | 2026-12-25 12:00 (Buffer 예약) | 2026-12-25_refund-own-money.mp4 | Buffer post 6b2dc73d1190b2fe84667636, dueAt 2026-12-25T12:00+09:00 |
-- 2026-12-25 20261225_stfrancis-dam.mp4 | Zapier 바로 공개 cSPGYfocucA (12/25 20:27) | 틱톡 Buffer 12/28 19:00 (post 6b2e53219150bd720a3740f1)
+| 2026-12-25 20:27 | 20261225_stfrancis-dam.mp4 | cSPGYfocucA (틱톡 Buffer 12/28 19:00, post 6b2e53219150bd720a3740f1) |
