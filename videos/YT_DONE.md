@@ -27,3 +27,4 @@
 | 2026-12-25 12:00 (Buffer 예약) | 2026-12-25_refund-own-money.mp4 | Buffer post 6b2dc73d1190b2fe84667636, dueAt 2026-12-25T12:00+09:00 |
 | 2026-12-25 20:27 | 20261225_stfrancis-dam.mp4 | cSPGYfocucA (틱톡 Buffer 12/28 19:00, post 6b2e53219150bd720a3740f1) |
 | 2026-12-26 12:00 (Buffer 예약) | 2026-12-26_pension-2027.mp4 | Buffer post 6b2f170ab240e18b87bd3193, dueAt 2026-12-26T12:00+09:00 (틱톡 Buffer 12/29 12:00, post 6b2f171173b72b98a4e99aab) |
+| 2026-12-27 12:00 (Buffer 예약) | 20261226_minwage-2027.mp4 | Buffer post 6b2f3e836a8dfd2bf70f2c85 (틱톡 12/27 19:00, post 6b2f3e832b0a8710741904bd) |
