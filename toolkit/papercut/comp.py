@@ -66,6 +66,14 @@ TOP=text_layer([[("● ",c(AMBER)),("알고 보면 다른 돈",c(NAVY,0.78))]],2
 CAP=text_layer([[("1월 월급부터",c(NAVY))],[("국민연금 ",c(NAVY)),("또 오른다",c(AMBER))]],1640,80)
 CAPGLOW=blur(CAP[...,3:4]*np.array([CREAM[0]/255,CREAM[1]/255,CREAM[2]/255,1],np.float32),14)*0.85
 cf=sorted(glob.glob('cf/*.png'))
+NEXH=270
+def load_nex(e):
+    im=cv2.imread(f'nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
+NEX={e:load_nex(e) for e in ['idle','shock']}
+NX,NY=850,1335  # top-left; feet at ~1600
+nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
+NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,0]=NAVY[0]/255*nsh; NEXSH[...,1]=NAVY[1]/255*nsh; NEXSH[...,2]=NAVY[2]/255*nsh; NEXSH[...,3]=nsh
 GR=[(rng.normal(0,1,(H//2,W//2)).astype(np.float32)) for _ in range(6)]
 yy,xx=np.mgrid[0:H,0:W]; VIG=(1-0.22*(((xx-W/2)/(W*0.75))**2+((yy-H*0.45)/(H*0.7))**2)).clip(0.7,1)[...,None].astype(np.float32)
 def ease(t): return t*t*(3-2*t)
@@ -85,6 +93,11 @@ for f in range(N):
     cardL=over(over(CARDSH,CARD),chl)*k
     fr=over(fr,warp(cardL,1+0.05*e,dy=dy))
     fr=over(fr,warp(TOP,1+0.05*e))
+    nx=NEX['shock' if 52<=f<110 else 'idle']; br=1+0.02*math.sin(2*math.pi*f/90)
+    nh,nw=nx.shape[:2]; nb=cv2.resize(nx,(nw,int(nh*br)),interpolation=cv2.INTER_LINEAR); nL=np.zeros((H,W,4),np.float32)
+    nL[NY+nh-nb.shape[0]:NY+nh,NX:NX+nw]=nb
+    nk=ease(min(1,max(0,(f-8)/10)))
+    fr=over(fr,warp(over(NEXSH,nL)*nk,1+0.05*e,dy=(1-nk)*30))
     ck=ease(min(1,max(0,(f-6)/12))); capL=over(CAPGLOW,CAP)*ck
     fr=over(fr,warp(capL,1+0.05*e,dy=(1-ck)*24))
     fr=over(fr,warp(FG,1+0.09*e))
