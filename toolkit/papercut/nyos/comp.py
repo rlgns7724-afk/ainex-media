@@ -42,7 +42,7 @@ for x,y,s_ in ((90,1500,1.1),(220,1470,0.85),(1000,1470,0.8)): hut(x,y,s_,NAVY)
 for x in (330,700): ctx.move_to(x-40,1450); ctx.line_to(x+40,1450); ctx.line_to(x,1340); ctx.close_path(); ctx.set_source_rgba(*c(SAGE)); ctx.fill()
 MID=arr(s); MID=over(shadow_of(MID,14,10,10,0.25),MID); MID=blur(MID,4.5)
 BASE0=over(over(BG,DESK),MID)  # static back stack (single parallax value used below for speed)
-s,ctx=surf(); CX,CY,CW,CH=110,300,860,1000
+s,ctx=surf(); CX,CY,CW,CH=110,250,860,960  # 쇼츠 안전 영역: 카드 아래 끝 1210(2026-12-27)
 def card(ctx):
     r=34; x,y,w,h=CX,CY,CW,CH; ctx.new_path(); ctx.arc(x+w-r,y+r,r,-math.pi/2,0); ctx.arc(x+w-r,y+h-r,r,0,math.pi/2); ctx.arc(x+r,y+h-r,r,math.pi/2,math.pi); ctx.arc(x+r,y+r,r,math.pi,1.5*math.pi); ctx.close_path()
 g=cairo.LinearGradient(CX,CY,CX+CW,CY+CH); g.add_color_stop_rgba(0,*c((0xF8,0xF4,0xEC))); g.add_color_stop_rgba(1,*c((0xEE,0xE7,0xDA)))
@@ -88,8 +88,12 @@ CAPS=[(0.0,3.49,[[("불도 없이, 하룻밤에",N_)],[("1,700명",A_),("이 숨
  (47.67,49.96,[[("사람들을 삼킨 건",N_)],[("화산이 아니라,",N_)]]),
  (49.96,51.75,[[("거대한 ",N_),("탄산수",A_),("였습니다",N_)]]),
  (51.75,END,[[("여러분이라면,",N_)],[("이 호숫가에 ",N_),("다시 살까요?",A_)]])]
-CAPL=[(a,b,text_layer(l,1668,80 if max(sum(len(t) for t,_ in ln) for ln in l)<=14 else 66)) for a,b,l in CAPS]
-SRC=text_layer([[("출처: 스미스소니언, 미국지질조사국(USGS), NASA, 사이언티픽 아메리칸",c(NAVY,0.6))]],1860,26,"Pretendard Medium")
+def cap_layer(l):
+    sz=80 if max(sum(len(t) for t,_ in ln) for ln in l)<=14 else 66
+    return text_layer(l,CAP_BOTTOM-(len(l)-1)*sz*1.18,sz)  # 마지막 줄 기준선을 CAP_BOTTOM에 고정
+CAP_BOTTOM=1400  # 유튜브 쇼츠 정보창(제목·채널·설명, 약 y 1440 아래)에 가리지 않게(2026-12-27 사용자 요청)
+CAPL=[(a,b,cap_layer(l)) for a,b,l in CAPS]
+SRC=text_layer([[("출처: 스미스소니언, 미국지질조사국(USGS), NASA, 사이언티픽 아메리칸",c(NAVY,0.6))]],CY+CH-36,26,"Pretendard Medium")  # 출처: 카드 안 아래(1860은 정보창에 가림)
 # scenes: (start,end,dir)  twist 14.42-15.93 has no card
 SC=[(0.0,7.56,'S1'),(7.56,13.65,'S2'),(13.65,22.50,'S3'),(22.50,24.85,'S4'),(25.95,34.57,'S5'),(34.57,40.77,'S6'),(40.77,47.67,'S7'),(47.67,END,'S8')]
 FR={d:sorted(glob.glob(f'cf_{d}/*.png')) for _,_,d in SC}
@@ -106,7 +110,7 @@ def load_nex(e):
     im=cv2.imread(f'nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
 NEX={e:load_nex(e) for e in ['idle','shock','think','point']}
-NX,NY=850,1335
+NX,NY=850,1450  # 자막과 겹치지 않게 아래로(2026-12-27)
 nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
 NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,:3]=np.array(NAVY,np.float32)/255*nsh[...,None]; NEXSH[...,3]=nsh
 def nex_expr(t):

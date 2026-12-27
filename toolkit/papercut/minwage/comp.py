@@ -32,7 +32,7 @@ def coin_stack(cx,by,n,col):
 coin_stack(150,1470,7,AMBER); coin_stack(935,1450,9,SAGE); coin_stack(1035,1500,4,AMBER)
 MID=arr(s); MID=over(shadow_of(MID,14,10,10,0.25),MID); MID=blur(MID,4.5)
 BASE0=over(over(BG,DESK),MID)  # static back stack (single parallax value used below for speed)
-s,ctx=surf(); CX,CY,CW,CH=110,300,860,1000
+s,ctx=surf(); CX,CY,CW,CH=110,250,860,960  # 쇼츠 안전 영역: 카드 아래 끝 1210(2026-12-27)
 def card(ctx):
     r=34; x,y,w,h=CX,CY,CW,CH; ctx.new_path(); ctx.arc(x+w-r,y+r,r,-math.pi/2,0); ctx.arc(x+w-r,y+h-r,r,0,math.pi/2); ctx.arc(x+r,y+h-r,r,math.pi/2,math.pi); ctx.arc(x+r,y+r,r,math.pi,1.5*math.pi); ctx.close_path()
 g=cairo.LinearGradient(CX,CY,CX+CW,CY+CH); g.add_color_stop_rgba(0,*c((0xF8,0xF4,0xEC))); g.add_color_stop_rgba(1,*c((0xEE,0xE7,0xDA)))
@@ -68,8 +68,12 @@ CAPS=[(0.0,3.41,[[("2027년 최저시급",N_)],[("10,700원",A_)]]),
  (35.45,39.16,[[("월급이 오르면",N_)],[("같은 비율이어도 금액이 커지니까요",N_)]]),
  (39.16,42.48,[[("율은 그대로여도,",N_)],[("액",A_),("은 오릅니다",N_)]]),
  (42.48,END,[[("여러분은 오른 월급,",N_)],[("체감되세요?",A_)]])]
-CAPL=[(a,b,text_layer(l,1640,80 if max(sum(len(t) for t,_ in ln) for ln in l)<=14 else 66)) for a,b,l in CAPS]
-SRC=text_layer([[("출처: 고용노동부 최저임금 고시(2026.8), 보건복지부(국민연금·건강보험)",c(NAVY,0.6))]],1860,26,"Pretendard Medium")
+def cap_layer(l):
+    sz=80 if max(sum(len(t) for t,_ in ln) for ln in l)<=14 else 66
+    return text_layer(l,CAP_BOTTOM-(len(l)-1)*sz*1.18,sz)  # 마지막 줄 기준선을 CAP_BOTTOM에 고정
+CAP_BOTTOM=1400  # 유튜브 쇼츠 정보창(제목·채널·설명, 약 y 1440 아래)에 가리지 않게(2026-12-27 사용자 요청)
+CAPL=[(a,b,cap_layer(l)) for a,b,l in CAPS]
+SRC=text_layer([[("출처: 고용노동부 최저임금 고시(2026.8), 보건복지부(국민연금·건강보험)",c(NAVY,0.6))]],CY+CH-36,26,"Pretendard Medium")  # 출처: 카드 안 아래(1860은 정보창에 가림)
 # scenes: (start,end,dir)  twist 14.42-15.93 has no card
 SC=[(0.0,7.56,'S1'),(7.56,14.42,'S2'),(15.93,26.20,'S3'),(26.20,30.91,'S4'),(30.91,39.16,'S5'),(39.16,END,'S6')]
 FR={d:sorted(glob.glob(f'cf_{d}/*.png')) for _,_,d in SC}
@@ -86,7 +90,7 @@ def load_nex(e):
     im=cv2.imread(f'nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
 NEX={e:load_nex(e) for e in ['idle','shock','think','point']}
-NX,NY=850,1335
+NX,NY=850,1450  # 자막과 겹치지 않게 아래로(2026-12-27)
 nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
 NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,:3]=np.array(NAVY,np.float32)/255*nsh[...,None]; NEXSH[...,3]=nsh
 def nex_expr(t):

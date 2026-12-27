@@ -42,7 +42,7 @@ def coin_stack(cx,by,n,col):
 coin_stack(150,1470,7,AMBER); coin_stack(935,1450,9,SAGE); coin_stack(1035,1500,4,AMBER)
 MID=arr(s); MID=over(shadow_of(MID,14,10,10,0.25),MID); MID=blur(MID,4.5)
 # card (sharp)
-s,ctx=surf(); CX,CY,CW,CH=110,300,860,1000
+s,ctx=surf(); CX,CY,CW,CH=110,250,860,960  # 쇼츠 안전 영역: 카드 아래 끝 1210(2026-12-27)
 def card(ctx):
     r=34; x,y,w,h=CX,CY,CW,CH; ctx.new_path(); ctx.arc(x+w-r,y+r,r,-math.pi/2,0); ctx.arc(x+w-r,y+h-r,r,0,math.pi/2); ctx.arc(x+r,y+h-r,r,math.pi/2,math.pi); ctx.arc(x+r,y+r,r,math.pi,1.5*math.pi); ctx.close_path()
 g=cairo.LinearGradient(CX,CY,CX+CW,CY+CH); g.add_color_stop_rgba(0,*c((0xF8,0xF4,0xEC))); g.add_color_stop_rgba(1,*c((0xEE,0xE7,0xDA)))
@@ -63,7 +63,7 @@ def text_layer(lines,y0,size,weight_face="Pretendard ExtraBold",lh=1.18):
             ctx.move_to(x,y); ctx.text_path(t); ctx.set_source_rgba(*col); ctx.fill(); x+=ctx.text_extents(t).x_advance
     return arr(s)
 TOP=text_layer([[("● ",c(AMBER)),("알고 보면 다른 돈",c(NAVY,0.78))]],205,38,"Pretendard SemiBold")
-CAP=text_layer([[("1월 월급부터",c(NAVY))],[("국민연금 ",c(NAVY)),("또 오른다",c(AMBER))]],1640,80)
+CAP=text_layer([[("1월 월급부터",c(NAVY))],[("국민연금 ",c(NAVY)),("또 오른다",c(AMBER))]],1306,80)  # 쇼츠 안전 영역(2026-12-27)
 CAPGLOW=blur(CAP[...,3:4]*np.array([CREAM[0]/255,CREAM[1]/255,CREAM[2]/255,1],np.float32),14)*0.85
 cf=sorted(glob.glob('cf/*.png'))
 NEXH=270
@@ -71,7 +71,7 @@ def load_nex(e):
     im=cv2.imread(f'nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
 NEX={e:load_nex(e) for e in ['idle','shock']}
-NX,NY=850,1335  # top-left; feet at ~1600
+NX,NY=850,1450  # 자막과 겹치지 않게 아래로(2026-12-27)
 nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
 NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,0]=NAVY[0]/255*nsh; NEXSH[...,1]=NAVY[1]/255*nsh; NEXSH[...,2]=NAVY[2]/255*nsh; NEXSH[...,3]=nsh
 GR=[(rng.normal(0,1,(H//2,W//2)).astype(np.float32)) for _ in range(6)]
