@@ -1,7 +1,7 @@
 from manim import *
 NAVY="#1E2A3A"; CREAM="#F2ECE1"; SAGE="#8FA39A"; AMBER="#E9A23B"
-config.pixel_width=780; config.pixel_height=902; config.frame_rate=30
-config.frame_width=9; config.frame_height=10.4; config.background_opacity=0.0
+config.pixel_width=780; config.pixel_height=860; config.frame_rate=30
+config.frame_width=9; config.frame_height=9.92  # 860px로 줄여도 글자 크기는 같게(2026-12-27, 카드 아래 끝 1160); config.background_opacity=0.0
 F="Pretendard"
 def T(s,size,col=NAVY,w=BOLD,op=1): return Text(s,font=F,weight=w,font_size=size,color=col).set_opacity(op)
 def house(x,y,s=1.0,col=NAVY):

@@ -32,7 +32,7 @@ def coin_stack(cx,by,n,col):
 coin_stack(150,1470,7,AMBER); coin_stack(935,1450,9,SAGE); coin_stack(1035,1500,4,AMBER)
 MID=arr(s); MID=over(shadow_of(MID,14,10,10,0.25),MID); MID=blur(MID,4.5)
 BASE0=over(over(BG,DESK),MID)  # static back stack (single parallax value used below for speed)
-s,ctx=surf(); CX,CY,CW,CH=110,250,860,960  # 쇼츠 안전 영역: 카드 아래 끝 1210(2026-12-27)
+s,ctx=surf(); CX,CY,CW,CH=110,250,860,910  # 쇼츠 안전 영역: 카드 아래 끝 1160, 자막 첫 줄 1250(2026-12-27)
 def card(ctx):
     r=34; x,y,w,h=CX,CY,CW,CH; ctx.new_path(); ctx.arc(x+w-r,y+r,r,-math.pi/2,0); ctx.arc(x+w-r,y+h-r,r,0,math.pi/2); ctx.arc(x+r,y+h-r,r,math.pi/2,math.pi); ctx.arc(x+r,y+r,r,math.pi,1.5*math.pi); ctx.close_path()
 g=cairo.LinearGradient(CX,CY,CX+CW,CY+CH); g.add_color_stop_rgba(0,*c((0xF8,0xF4,0xEC))); g.add_color_stop_rgba(1,*c((0xEE,0xE7,0xDA)))
@@ -70,8 +70,8 @@ CAPS=[(0.0,3.41,[[("2027년 최저시급",N_)],[("10,700원",A_)]]),
  (42.48,END,[[("여러분은 오른 월급,",N_)],[("체감되세요?",A_)]])]
 def cap_layer(l):
     sz=80 if max(sum(len(t) for t,_ in ln) for ln in l)<=14 else 66
-    return text_layer(l,CAP_BOTTOM-(len(l)-1)*sz*1.18,sz)  # 마지막 줄 기준선을 CAP_BOTTOM에 고정
-CAP_BOTTOM=1400  # 유튜브 쇼츠 정보창(제목·채널·설명, 약 y 1440 아래)에 가리지 않게(2026-12-27 사용자 요청)
+    return text_layer(l,CAP_Y,sz)
+CAP_Y=1250  # 자막 첫 줄 기준선 = ainex-style-spec 승인값(화면 65%). 2줄이면 끝 약 1360, 유튜브 정보창(약 1440 아래)에 안 가림(2026-12-27 사용자 요청)
 CAPL=[(a,b,cap_layer(l)) for a,b,l in CAPS]
 SRC=text_layer([[("출처: 고용노동부 최저임금 고시(2026.8), 보건복지부(국민연금·건강보험)",c(NAVY,0.6))]],CY+CH-36,26,"Pretendard Medium")  # 출처: 카드 안 아래(1860은 정보창에 가림)
 # scenes: (start,end,dir)  twist 14.42-15.93 has no card

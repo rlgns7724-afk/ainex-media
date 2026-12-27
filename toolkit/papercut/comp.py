@@ -42,7 +42,7 @@ def coin_stack(cx,by,n,col):
 coin_stack(150,1470,7,AMBER); coin_stack(935,1450,9,SAGE); coin_stack(1035,1500,4,AMBER)
 MID=arr(s); MID=over(shadow_of(MID,14,10,10,0.25),MID); MID=blur(MID,4.5)
 # card (sharp)
-s,ctx=surf(); CX,CY,CW,CH=110,250,860,960  # 쇼츠 안전 영역: 카드 아래 끝 1210(2026-12-27)
+s,ctx=surf(); CX,CY,CW,CH=110,250,860,910  # 쇼츠 안전 영역: 카드 아래 끝 1160, 자막 첫 줄 1250(2026-12-27)
 def card(ctx):
     r=34; x,y,w,h=CX,CY,CW,CH; ctx.new_path(); ctx.arc(x+w-r,y+r,r,-math.pi/2,0); ctx.arc(x+w-r,y+h-r,r,0,math.pi/2); ctx.arc(x+r,y+h-r,r,math.pi/2,math.pi); ctx.arc(x+r,y+r,r,math.pi,1.5*math.pi); ctx.close_path()
 g=cairo.LinearGradient(CX,CY,CX+CW,CY+CH); g.add_color_stop_rgba(0,*c((0xF8,0xF4,0xEC))); g.add_color_stop_rgba(1,*c((0xEE,0xE7,0xDA)))
@@ -63,7 +63,7 @@ def text_layer(lines,y0,size,weight_face="Pretendard ExtraBold",lh=1.18):
             ctx.move_to(x,y); ctx.text_path(t); ctx.set_source_rgba(*col); ctx.fill(); x+=ctx.text_extents(t).x_advance
     return arr(s)
 TOP=text_layer([[("● ",c(AMBER)),("알고 보면 다른 돈",c(NAVY,0.78))]],205,38,"Pretendard SemiBold")
-CAP=text_layer([[("1월 월급부터",c(NAVY))],[("국민연금 ",c(NAVY)),("또 오른다",c(AMBER))]],1306,80)  # 쇼츠 안전 영역(2026-12-27)
+CAP=text_layer([[("1월 월급부터",c(NAVY))],[("국민연금 ",c(NAVY)),("또 오른다",c(AMBER))]],1250,80)  # 쇼츠 안전 영역(2026-12-27)
 CAPGLOW=blur(CAP[...,3:4]*np.array([CREAM[0]/255,CREAM[1]/255,CREAM[2]/255,1],np.float32),14)*0.85
 cf=sorted(glob.glob('cf/*.png'))
 NEXH=270
