@@ -1,0 +1,25 @@
+exec(open('/home/claude/ainex-media/toolkit/tools/audio_base.py').read().split('def mx(')[0])
+def mx(*a):
+    n=max(len(v) for v in a); o=np.zeros(n)
+    for v in a: o[:len(v)]+=v
+    return o
+def amb(d,f=500): n=int(d*SR); return lp(rng.standard_normal(n),f)*env(n,.3,.6)
+put(mx(thump(.6,90,35),.5*whoosh(.5,False)),0.0,-14)
+put(mx(ping(1568,.4,8),.6*ping(2093,.4,8)),0.4,-22)
+for t in (2.45,5.0,9.1,15.0,22.55,26.75,30.3,34.9): put(whoosh(.4,True),t-0.15,-20)
+put(amb(2.4,300),2.5,-27)
+put(mx(pop(),.5*ping(700,.2,20)),5.6,-19)
+put(mx(thump(.6,120,40),.6*whoosh(.4,False)),7.85,-10)
+put(lp(rng.standard_normal(int(.6*SR)),2500)*env(int(.6*SR),.05,.3),9.3,-24)
+put(mx(pop(),.4*ping(990,.2,15)),12.4,-20)
+put(mx(pop(),.5*ping(1100,.2,20)),15.5,-19); put(mx(thump(.4,140,60),.5*ping(1320,.3,10)),16.3,-17)
+put(pop(),20.1,-20); put(pop(),21.2,-21)
+put(mx(thump(.5,100,40),.4*whoosh(.3,False)),23.5,-15)
+put(mx(ping(1319,.5,6),.6*ping(1760,.5,6)),24.6,-19)
+put(mx(thump(.4,160,50),pop()),27.35,-15)
+for k in range(6): put(tick(),28.5+k*0.3,-25)
+put(mx(thump(.6,110,38),.5*whoosh(.5,True)),33.2,-13)
+put(mx(ping(1319,.5,6),.6*ping(1760,.5,6)),33.4,-20)
+put(amb(3.5,400),35.0,-29)
+import wave
+y=np.clip(out,-1,1); w=wave.open('out/sfx.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype(np.int16).tobytes()); w.close(); print('sfx ok')
