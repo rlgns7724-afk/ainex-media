@@ -366,7 +366,7 @@ def top_label(s_txt,y=205):
     x.move_to(X+w1,y); x.text_path(s_txt); x.set_source_rgba(*c(INK,0.9)); x.set_line_width(7); x.stroke_preserve(); x.set_source_rgba(*c(CREAM,0.92)); x.fill()
     return s
 # ---------- 넥스 (구석에 작게, 버튼 구역 피함: 왼쪽 아래) ----------
-NEXH=210
+NEXH=170  # 2026-12-28 기훈님 지적: 넥스가 유튜브 정보창·오른쪽 버튼에 가림 → 작게
 def load_nex(e):
     im=cv2.imread(f'{HERE}/nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA)
     a=im[...,3:4].astype(np.float32)/255; pm=(im[...,:3].astype(np.float32)*a).astype(np.uint8)
@@ -376,7 +376,7 @@ def nex_expr(t):
     if 25.73<=t<27.99 or t>=36.14: return 'think'
     if 11.07<=t<16.71 or 31.71<=t<36.14 or 20.12<=t<25.73: return 'point'
     return 'idle'
-NX,NY=40,1500
+NX,NY=40,995  # 왼쪽, 자막 바로 위(아래 끝 1165). y≥1440 정보창·x≥940 버튼 구역 금지(2026-12-28)
 def render(x,f,t):
     x.set_source_rgb(0,0,0); x.paint()
     for i,(st,en,fn) in enumerate(SCENES):

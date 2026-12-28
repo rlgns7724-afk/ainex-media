@@ -105,12 +105,12 @@ def chart(d,i):
         ch=cv2.imread(FR[d][i],cv2.IMREAD_UNCHANGED).astype(np.float32)/255; a=ch[...,3:4]
         L=np.zeros((H,W,4),np.float32); ox,oy=CX+40,CY+50; L[oy:oy+ch.shape[0],ox:ox+ch.shape[1]]=np.concatenate([ch[...,2::-1]*a,a],-1); cache[k]=L
     return cache[k]
-NEXH=270
+NEXH=170  # 2026-12-28 기훈님 지적: 넥스가 유튜브 정보창·오른쪽 버튼에 가림 → 작게
 def load_nex(e):
     im=cv2.imread(f'nex/nex_{e}.png',-1); w=int(im.shape[1]*NEXH/im.shape[0]); im=cv2.resize(im,(w,NEXH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
 NEX={e:load_nex(e) for e in ['idle','shock','think','point']}
-NX,NY=850,1450  # 자막과 겹치지 않게 아래로(2026-12-27)
+NX,NY=40,995  # 왼쪽, 자막 바로 위(아래 끝 1165). y≥1440 정보창·x≥940 버튼 구역 금지(2026-12-28)
 nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
 NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,:3]=np.array(NAVY,np.float32)/255*nsh[...,None]; NEXSH[...,3]=nsh
 def nex_expr(t):
