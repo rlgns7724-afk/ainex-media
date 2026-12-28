@@ -91,7 +91,7 @@ def load_nex(e):
     a=im[...,3:4]; return np.concatenate([im[...,2::-1]*a,a],-1)
 NEX={e:load_nex(e) for e in ['idle','shock','think','point']}
 NX,NY=40,995  # 왼쪽, 자막 바로 위(아래 끝 1165). y≥1440 정보창·x≥940 버튼 구역 금지(2026-12-28)
-nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+105,NY+262),(80,12),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
+nsh=np.zeros((H,W),np.float32); cv2.ellipse(nsh,(NX+int(NEXH*0.39),NY+NEXH-8),(int(NEXH*0.3),9),0,0,360,1,-1); nsh=blur(nsh,7)*0.35
 NEXSH=np.zeros((H,W,4),np.float32); NEXSH[...,:3]=np.array(NAVY,np.float32)/255*nsh[...,None]; NEXSH[...,3]=nsh
 def nex_expr(t):
     if 14.42<=t<17.5: return 'shock'
