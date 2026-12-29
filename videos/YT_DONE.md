@@ -32,4 +32,4 @@
 | 2026-12-27 20:15 | 2026-12-27_bermuda-triangle-trim.mp4 | E9D1LnobkTE (AI 라벨 containsSyntheticMedia=true, 태그 5개; 틱톡 Buffer 12/30 12:00, post 6b30f388e1a66c0620b7d80c) |
 | 2026-12-28 12:00 (Buffer 예약) | 2026-12-28_napoleon-height.mp4 | Buffer post 6b31bac8ff2c8162daa40ea8, dueAt 2026-12-28T12:00+09:00, isAiGenerated true (틱톡 Buffer 12/30 19:00, post 6b31bacdcd21efd262d4c85c) |
 | 2026-12-28 20:28 | 2026-12-27_pisa-tower.mp4 (넥스 40,995 재렌더) | uJOgqPwVSXQ (AI 라벨 containsSyntheticMedia=true, 태그 5개; 틱톡 Buffer 12/31 12:00, post 6b3247dddb0813d082ca6432) |
-| 2026-12-29 12:07 KST (YouTube Studio 직접 업로드, 그록1) | 2026-12-28_marie-antoinette-cake.mp4 | u1-0VNGwMZ8 (Studio AI 사용=예, 태그 5개; 틱톡 Buffer 예약 미처리 — 클로드 인계) |
+| 2026-12-29 12:07 KST (YouTube Studio 직접 업로드, 그록1) | 2026-12-28_marie-antoinette-cake.mp4 | u1-0VNGwMZ8 (Studio AI 사용=예, 태그 5개; 틱톡 Buffer 12/31 19:00, post 6b3325e828d8733306dc67dd, isAiGenerated true) |
