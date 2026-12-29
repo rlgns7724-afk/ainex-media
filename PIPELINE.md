@@ -6,7 +6,8 @@
 ## 0. 채널 규칙 (반드시 지킴)
 - **[최최최우선 — 유튜브 업로드는 그록 담당, 2026-12-29 기훈님 지시 "이제부터 그록이 업로드할거야, 그록 업로드 담당이 올릴 수 있게 공용에 올려". 아래 §11의 Buffer 유튜브 12:00 예약·Zapier 업로드보다 우선]**
   - 클로드는 영상 제작 → 저장소 videos/ 커밋·푸시 → `videos/YT_QUEUE.json` 끝에 항목 추가(file·url·title·description 실제 글·tags·tags5·tiktok_caption·tiktok_title·ai_label·duration_sec) → `shared/UPLOAD_QUEUE.md`(공용 업로드 대기, 그록용 복사·붙여넣기 형식)를 YT_QUEUE.json 내용으로 다시 만든다. 유튜브에는 직접 올리지 않는다(Buffer 유튜브 create_post·Zapier youtube_upload_video 호출 금지).
-  - 그록이 올리면 `videos/YT_DONE.md`에 영상 id를 적고 대기에서 지운다. 클로드는 매 실행 시작 때 YT_DONE.md에서 틱톡이 '미처리'인 항목을 찾아 Buffer 틱톡을 예약하고(유튜브 공개 시각 이후의 가장 빠른 빈 12:00/19:00) YT_DONE.md·LOG.md에 post id를 적는다.
+  - 그록이 올리면 `videos/YT_DONE.md`에 영상 id를 적고 대기에서 지운다.
+  - **틱톡도 그록1 담당(2026-12-29 12:58 KST 확정, 기훈님 @ainexstory 로그인 완료).** 그록1이 유튜브 공개 뒤 TikTok Studio에서 빈 12:00/19:00으로 예약한다. 클로드는 Buffer 틱톡 신규 예약을 하지 않는다(§11 틱톡 Buffer 절차는 쓰지 않음). marie-antoinette-cake만 기존 Buffer 12/31 19:00 예약(post 6b3325e828d8733306dc67dd) 유지.
   - 보고에는 '유튜브: 공용 대기(그록 업로드 담당) N편'으로 적는다.
 - **[최우선 — 장면별 그래픽 기법 + 자막 기준, 2026-12-28 19:57 KST 기훈님 승인, ops-bridge `results/2026-12-28-ainex-fx-caption-standard.md`] (아래 자막·효과 규칙과 다르면 이것이 우선)**
   - **기법은 장면마다 필요한 것만** — `toolkit/papercut/fxkit.py`(전체 예시 `toolkit/papercut/fx/pisa_fx2_example.py`). 한 장면에 6가지를 다 켜지 않는다. 장면 대사가 말하는 것을 돕는 것만:
@@ -140,6 +141,7 @@ git add -A && git commit -m "video: <날짜> <slug>" && git -c push.negotiate=tr
 - 공개 링크: `https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일명>` (파일명은 영문·숫자만).
 
 ## 11. 올리기 (유튜브 = Zapier 직접 업로드, 틱톡 = Buffer 예약, 2026-12-18 변경)
+- **[2026-12-29부터 이 절 전체 미사용 — 유튜브·틱톡 업로드 모두 그록1 담당, §0 최최최우선 참고. 아래는 기록용.]**
 - **유튜브 우선.** 모든 영상은 유튜브에 먼저 올린다. 틱톡은 유튜브에 올라간 뒤의 시각으로만 예약한다(유튜브보다 먼저 나가면 안 됨).
 - **유튜브 업로드 (Zapier):** `execute_zapier_write_action` — selected_api `YouTubeV4CLIAPI`, action `upload_video`, tool_name `youtube_upload_video`. params:
   video = raw 공개 링크(`https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/<파일>`, 커밋·푸시가 끝난 뒤), title(앞 25자에 핵심, 끝에 #Shorts), description(첫 줄 질문, 결론 2줄, 출처, "영상 속 이미지는 설명을 위한 그래픽입니다.", 해시태그 — **실제 글을 그대로 넣는다. sha256: 같은 파일 참조 형식은 쓰지 않는다(실패함)**), tags(목록 10~15개), category_id "27", privacy_status "public", made_for_kids "false", notify_subscribers "true", default_language "ko", default_audio_language "ko".
