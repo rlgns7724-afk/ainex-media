@@ -4,6 +4,10 @@
 사용자에게 중간 승인을 받지 않는다(사용자 지시). 모든 메시지는 한국어로 쓴다.
 
 ## 0. 채널 규칙 (반드시 지킴)
+- **[최최최우선 — 유튜브 업로드는 그록 담당, 2026-12-29 기훈님 지시 "이제부터 그록이 업로드할거야, 그록 업로드 담당이 올릴 수 있게 공용에 올려". 아래 §11의 Buffer 유튜브 12:00 예약·Zapier 업로드보다 우선]**
+  - 클로드는 영상 제작 → 저장소 videos/ 커밋·푸시 → `videos/YT_QUEUE.json` 끝에 항목 추가(file·url·title·description 실제 글·tags·tags5·tiktok_caption·tiktok_title·ai_label·duration_sec) → `shared/UPLOAD_QUEUE.md`(공용 업로드 대기, 그록용 복사·붙여넣기 형식)를 YT_QUEUE.json 내용으로 다시 만든다. 유튜브에는 직접 올리지 않는다(Buffer 유튜브 create_post·Zapier youtube_upload_video 호출 금지).
+  - 그록이 올리면 `videos/YT_DONE.md`에 영상 id를 적고 대기에서 지운다. 클로드는 매 실행 시작 때 YT_DONE.md에서 틱톡이 '미처리'인 항목을 찾아 Buffer 틱톡을 예약하고(유튜브 공개 시각 이후의 가장 빠른 빈 12:00/19:00) YT_DONE.md·LOG.md에 post id를 적는다.
+  - 보고에는 '유튜브: 공용 대기(그록 업로드 담당) N편'으로 적는다.
 - **[최우선 — 장면별 그래픽 기법 + 자막 기준, 2026-12-28 19:57 KST 기훈님 승인, ops-bridge `results/2026-12-28-ainex-fx-caption-standard.md`] (아래 자막·효과 규칙과 다르면 이것이 우선)**
   - **기법은 장면마다 필요한 것만** — `toolkit/papercut/fxkit.py`(전체 예시 `toolkit/papercut/fx/pisa_fx2_example.py`). 한 장면에 6가지를 다 켜지 않는다. 장면 대사가 말하는 것을 돕는 것만:
     훅·분위기 첫 장면 → `volumetric`(빛줄기·안개) + `bloom`(해·빛) / 반전·부정 한 마디("아닙니다", "그런데 말이죠") → 효과 끄고 주인공만 / 시간 흐름·규모·많아짐 → 대량 배치(줄마다 솟아오름) + `bloom`(창문 발광) / 땅·물·바닥이 원인 → `reflection`(젖은 바닥) / 모든 장면 → 주인공 `texture` + `grade`(색보정).
