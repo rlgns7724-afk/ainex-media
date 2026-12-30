@@ -34,3 +34,4 @@
 | 2026-12-28 20:28 | 2026-12-27_pisa-tower.mp4 (넥스 40,995 재렌더) | uJOgqPwVSXQ (AI 라벨 containsSyntheticMedia=true, 태그 5개; 틱톡 Buffer 12/31 12:00, post 6b3247dddb0813d082ca6432) |
 | 2026-12-29 12:07 KST (YouTube Studio 직접 업로드, 그록1) | 2026-12-28_marie-antoinette-cake.mp4 | u1-0VNGwMZ8 (Studio AI 사용=예, 태그 5개; 틱톡 Buffer 12/31 19:00, post 6b3325e828d8733306dc67dd, isAiGenerated true) |
 | 2026-12-29 21:31 KST (YouTube Studio 직접 업로드, 그록1) | 2026-12-29_columbus-flat-earth.mp4 | 30iJyyIRvsk (https://youtube.com/shorts/30iJyyIRvsk; Studio AI 사용=예, 태그 5개; 틱톡 @ainexstory TikTok Studio 2027-01-01 12:00 KST 예약, post 7724703423936990472, 틱톡 AI표시=켬(확인 2026-12-29 21:34 KST)) |
+| 2026-12-30 12:16 KST (YouTube Studio 직접 업로드, 그록1) | 2026-12-29_pompeii-not-lava.mp4 | PC4CNJNSD9U (https://youtube.com/shorts/PC4CNJNSD9U; Studio AI 사용=예, 태그 5개; 틱톡 @ainexstory TikTok Studio 2027-01-01 19:00 KST 예약, post 7724931595802529031, 틱톡 AI표시=켬(확인 2026-12-30 12:19 KST)) |
