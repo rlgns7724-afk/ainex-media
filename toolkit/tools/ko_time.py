@@ -4,7 +4,7 @@
 사용: python3 ko_time.py script.txt [--cps 5.4] [--min 50] [--max 62]
 - [태그]와 공백·문장부호는 세지 않는다. 한글 음절·영문·숫자만 센다.
 - 줄마다 글자 수, 초, 누적 시간을 표로 보여 주고, 범위를 벗어나면 경고하며 종료 코드 1.
-- 첫 줄이 3초를 넘으면 경고(훅은 짧게).
+- 첫 줄이 1.5초를 넘으면 경고(훅은 짧게, 2026-12-30 21:43 기훈님 확정).
 - 기본 속도 5.4자/초 = Manbo v4 기준(290~320음절 ≈ 52~60초). 실제 TTS 길이를 재면
   --calib 실제초 로 다음 번에 쓸 속도를 알려 준다.
 """
@@ -29,7 +29,7 @@ for i, l in enumerate(lines, 1):
     tot += s + (a.pause if i < len(lines) else 0)
     chars_all += n
     print(f"{i:>2} {n:>4} {s:>5.1f} {tot:>6.1f}  {l[:40]}")
-    if i == 1 and s > 3.0: warn.append(f"첫 줄 {s:.1f}초 → 3초 안으로 줄이기")
+    if i == 1 and s > 1.5: warn.append(f"첫 줄 {s:.1f}초 → 1.5초 안으로 줄이기(8자 안팎)")
     if s > 6.0: warn.append(f"{i}번째 줄 {s:.1f}초 → 둘로 나누기")
 print(f"\n총 {chars_all}자, 예상 {tot:.1f}초 (속도 {a.cps}자/초, 범위 {a.min:.0f}~{a.max:.0f}초)")
 if tot > a.max: warn.append(f"예상 {tot:.1f}초 > {a.max:.0f}초 → 약 {int((tot-a.max)*a.cps)+1}자 줄이기")
