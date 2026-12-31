@@ -10,43 +10,7 @@
 
 ## 대기 (위에서부터 올림)
 
-### 1. 2026-12-30_lemming-cliff.mp4
-
-- 영상 링크: https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/2026-12-30_lemming-cliff.mp4
-- 길이: 38.6초, 넥스·안전 영역 확인됨
-
-**제목**
-```
-레밍은 정말 절벽에서 뛰어들까? 1958년 다큐의 비밀 #Shorts
-```
-**설명**
-```
-여러분, 레밍 얘기 믿었어요, 안 믿었어요?
-
-레밍 떼가 절벽에서 스스로 물로 뛰어든다는 이야기는 사실이 아닙니다. 널리 퍼진 계기는 1958년 디즈니 자연 다큐멘터리 'White Wilderness'(아카데미상 수상)의 장면인데, 이 장면은 연출된 것이었습니다.
-촬영지는 레밍이 살지 않고 바다도 없는 캐나다 앨버타였고, 데려온 레밍을 눈 덮인 회전판 위에서 달리게 한 뒤 촬영팀이 절벽 아래로 밀어 떨어뜨렸습니다. 아래는 바다가 아니라 강이었습니다. 1983년 캐나다 방송(CBC) 조사로 알려졌습니다.
-실제 레밍은 개체 수가 크게 늘고 먹이가 모자라면 흩어져 새 땅을 찾고, 물을 건너다 빠지기도 하지만 스스로 뛰어드는 것은 아닙니다.
-
-출처: Alaska Department of Fish and Game 'Do Lemmings Really Commit Mass Suicide?', Live Science 'Do lemmings actually jump off of cliffs?', Snopes 'White Wilderness Lemming Suicides', Mental Floss
-영상 속 이미지는 설명을 위한 그래픽입니다.
-
-#레밍 #디즈니 #반전 #동물 #알고보면다른사건
-```
-**태그 5개**
-```
-레밍, 디즈니, 반전, 동물, 알고 보면 다른 사건
-```
-**태그 전체(참고)**
-```
-레밍, 레밍 절벽, 디즈니, 디즈니 다큐, White Wilderness, 1958, 동물 상식, 동물 미스터리, 반전, 역사, 알고 보면 다른 사건, 에이넥스, 쇼츠
-```
-**틱톡 제목 / 캡션**
-```
-레밍 절벽 다이빙의 진실
-레밍이 절벽에서 스스로 뛰어든다고요? 1958년 디즈니 다큐 속 그 장면은 촬영팀이 밀어서 만든 거였어요. 진짜 레밍은 먹이가 모자라면 흩어질 뿐이죠. 여러분, 레밍 얘기 믿었어요, 안 믿었어요? #레밍 #디즈니 #반전 #동물 #알고보면다른사건
-```
-
-### 2. 2026-12-31_brain-10-percent.mp4
+### 1. 2026-12-31_brain-10-percent.mp4
 
 - 영상 링크: https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/2026-12-31_brain-10-percent.mp4
 - 길이: 38.6초, 넥스·안전 영역 확인됨
