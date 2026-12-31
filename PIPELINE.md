@@ -4,6 +4,15 @@
 사용자에게 중간 승인을 받지 않는다(사용자 지시). 모든 메시지는 한국어로 쓴다.
 
 ## 0. 채널 규칙 (반드시 지킴)
+- **[최최최우선 — 2D 즉시 체감 4종, 2026-12-31 11:06 KST 기훈님 직접 승인("응"), ops-bridge `shared/requests/2026-12-31-claude-video-upgrade-ab-pilot.md`. **병자호란 1호가 videos/에 커밋된 그다음 신규 제작 회차부터** 모든 페이퍼컷 렌더러(fs.py)에 적용(병자호란 1호 자체는 지금 방식 그대로 만들고 중단하지 않는다. 12/31 10:13 기준 병자호란 1호 아직 미제작). 길이 36~42초·첫 줄 1.5초 이하·대본·지도·사실 관계는 이 항목 때문에 바꾸지 않는다]**
+  - 코드: `toolkit/papercut/up4.py`(numpy + Pillow, 새 설치 없음). fs.py 위쪽에서 `import up4`(fxkit 옆). 기존 fxkit.py는 그대로.
+  - **① 1.5초 리듬 카메라(줌/패닝):** render()에서 색보정 뒤·`from_np` 앞에 `sc=up4.beat_cam(sc,t,cur[1],SCENES[cur[0]][1],cur[0])`. 장면 안에서 1.5초마다 줌인·줌아웃·패닝 방향이 바뀌어 정지 화면이 2초 이상 머물지 않는다(최대 줌 4.5%·패닝 36px, 프레임 사이 끊김 없음). 장면 자체 카메라(`cam_begin`)는 그대로 두고 그 위에 얹는다.
+  - **② 색보정 1톤 통일 + 옅은 대기·비네팅:** `sc=fxkit.grade(sc)` 대신 `sc=up4.air_haze(sc,t); sc=up4.film_grade(sc,MOOD)`. `MOOD`는 편마다 1개(과학·밤·실내 `'night'`, 역사·종이·노을 `'warm'`, 바다·겨울·우주 `'cold'`), 위기·반전 장면만 `'danger'` 허용. 효과를 끄는 장면(아주 밝은 종이·화면이 주인공, 예: 고지서)은 `film_grade(sc,MOOD,halation=0)`이고 air_haze는 생략. 비네트·그레인은 지금 코드 그대로.
+  - **③ 키네틱 자막 강조(핵심어 1개만):** CAPL을 만들 때 `fxkit.caption_layer(l)` 대신 `body,bxy,kw,kc=up4.caption_layer_kw(l)` → `CAPL.append((a,b,pil2surf(body),bxy,pil2surf(kw) if kw else None,kc,(kw.width,kw.height) if kw else (0,0)))`. 그릴 때 `up4.cairo_caption_kw(x,BS,bxy,KS,kc,ksz,t-a,k)`(k는 지금처럼 훅 첫 자막 1.0, 나머지 0.2초 페이드). 자막 한 덩어리에 노란 핵심어 1개만 0.12초 뒤 0.3초 동안 1.0→1.15→1.0 팝업. 노란 조각이 2개면 `caption_layer_kw(l,kw=(줄,조각))`로 하나만 고른다. 네온·흔들림·반짝임 금지. 자막 위치·크기·색 규격(흰 80/테두리 10/노랑 88, y=1250)은 그대로.
+  - **④ 효과음 3~4포인트:** sfx.py에서 `up4.accent_plan(0.0, T_핵심전환, T_반전[, T_클라이맥스])` 시각에만 `up4.ACCENT_DB`(-10dB) 굵은 소리(thump+whoosh 등 audio_base.py 합성음)를 두고, 나머지 전환 휙·톡·배경음은 `up4.SMALL_DB_MAX`(-22dB) 이하로 낮춰 3~4곳이 확실히 튀게. 훅 강조음은 0~1초 안. 무료·로컬 합성음만(유료 SFX·다운로드 금지).
+  - (선택) 3D 맛보기 훅 1컷: 이번 1호에서는 하지 않는다(렌더 시간 + 훅은 토론 A/B 변수 구간). LOG에 '3D 맛보기 생략: 렌더 시간·A/B 훅 보호'라고 적는다.
+  - **렌더 시간:** 4종 추가분 약 0.2초/프레임(클로드 12/31 측정: film_grade 약 0.12·air_haze 약 0.05·beat_cam 약 0.07초 중 기존 grade 약 0.04초 대체). 시간 안전장치에 걸리면 air_haze → beat_cam 순서로 끄고(핵심어 팝업·효과음은 유지) LOG에 적는다.
+  - **기록:** LOG.md와 ops-bridge `shared/logs/claude.md`에 '[업그레이드 4종 1호] 적용 기법: 리듬 카메라·1톤 색보정+대기·핵심어 팝업·효과음 N곳(시각)', 첫 줄 실측 초, 총 길이 실측 초, 렌더 소요를 적는다. 전/후 캡처(훅 0.5초·영상 중간)는 클로드 작업 스레드가 커밋된 mp4에서 뽑아 ops-bridge `results/2026-12-31-claude-video-upgrade-pilot/`에 올린다(제작 루틴은 캡처를 따로 만들 필요 없음).
 - **[최최최우선 — 첫 줄 1.5초 이하·틱톡 3곳 키워드 일치, 2026-12-30 21:43 KST 기훈님 직접 확정(피크르 등록), ops-bridge `shared/requests/2026-12-30-7channel-algorithm-overhaul.md` 1·3절. 2026-12-31 10:13 제작분부터, 아래 '첫 줄 2초 이하'·'첫 줄 3초' 규칙보다 우선]**
   - 첫 줄(훅)은 1.5초 이하: 5.4자/초 기준 한글·숫자 8자 안팎의 통념 부정·질문(예: '레밍, 뛰어든다고요?' 8자·약 1.5초). `ko_time.py` 경고 기준도 1.5초로 바꿈. TTS 후 실제 첫 줄 길이(초)를 LOG에 적는다(직전 pompeii 약 2.4초·nero 약 3.4초).
   - 틱톡 3곳 검색어 일치: 첫 음성의 핵심 단어(사건명·대상 이름)를 0초 화면 큰 글씨와 `tiktok_caption` 첫 문장에 똑같이 넣는다. LOG에 '3곳 키워드 일치 O/X'를 적는다.
