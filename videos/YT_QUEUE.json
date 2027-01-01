@@ -33,7 +33,8 @@
   "duration_sec": 41.4,
   "nex_checked": true,
   "up4": "X",
-  "3d": "O"
+  "3d": "O",
+  "publish_at": "2027-01-02T12:00+09:00"
  },
  {
   "file": "2027-01-01_goldfish-memory.mp4",
@@ -67,6 +68,7 @@
   "duration_sec": 38.6,
   "nex_checked": true,
   "up4": "O",
-  "3d": "O"
+  "3d": "O",
+  "publish_at": "2027-01-01T21:00+09:00"
  }
 ]

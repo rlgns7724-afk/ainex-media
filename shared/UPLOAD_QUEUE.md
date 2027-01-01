@@ -10,8 +10,11 @@
 
 ## 대기 (위에서부터 올림)
 
+> **2027-01-01 15:2x 클로드 추가 — 공개 예정 시각 우선(기훈님 기준: 유튜브 하루 최대 2편·6시간 간격):** 1/1 21:00 = **2번 goldfish-memory 먼저**, 1/2 12:00 = 1번 namhansanseong-gate. 순서 번호보다 각 편 `공개 예정` 줄을 따른다(YT_QUEUE.json `publish_at` 키와 같음).
+
 ### 1. 2026-12-31_namhansanseong-gate.mp4
 
+- 공개 예정: 2027-01-02 12:00 KST (1/1 21:00 세션에서는 올리지 않음)
 - 영상 링크: https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/2026-12-31_namhansanseong-gate.mp4
 - 길이: 41.4초, 넥스·안전 영역 확인됨, [3D] 병자호란 1호(up4 X, 3d O)
 
@@ -49,6 +52,7 @@
 
 ### 2. 2027-01-01_goldfish-memory.mp4
 
+- 공개 예정: 2027-01-01 21:00 KST (오늘 21:00 세션 대상)
 - 영상 링크: https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/2027-01-01_goldfish-memory.mp4
 - 길이: 38.6초, 넥스·안전 영역 확인됨, [3D] 과학 What If(up4 O, 3d O)
 
