@@ -162,10 +162,10 @@ python3 /home/claude/clock/sheet.py $W/chk/s1.png ...   # 또는 ffmpeg hstack�
 ffmpeg -y -i narr.mp3 -i out/sfx.wav -filter_complex "[0:a]aresample=48000,aformat=channel_layouts=mono,apad[n];[n][1:a]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11" -t <TOTAL> -ar 48000 out/mix.wav
 ```
 
-- **트루피크 규칙(2027-01-02 20:13 제작 회차부터, 피크르 15:12 채택·ops-bridge pickle.md):** 기준은 **최종 경량 mp4의 트루피크 ≤ -1.0 dBFS**(mix.wav 값이 아님). 위 loudnorm TP=-1.5를 거쳐도 AAC 인코딩 뒤 남한산성 -0.4·viking -0.6·tongue-map -0.2로 3편 연속 초과했고, tongue-map 소리에 loudnorm TP=-1.0만 다시 걸어도 AAC 128k 뒤 -0.5(클로드 실측 1/2 15:15)라 loudnorm만으로는 안 된다. 경량 인코딩 직후 `ffmpeg -i <경량>.mp4 -af ebur128=peak=true -f null -`로 잰 Peak가 -1.0 초과면 mix.wav에 `volume=0.6dB,aresample=192000,alimiter=limit=0.708:level=disabled:attack=0.1:release=50:asc=1,aresample=48000`을 걸어 다시 합치고(같은 실측: 트루피크 -2.2~-2.3, 음량 -15.1~-15.2 LUFS), 음량이 -14±0.5 밖이면 volume 값을 0.5dB씩 올려 두 조건을 같이 맞춘다. LOG에 '최종 TP <값>'을 적는다.
+- **트루피크 규칙(2027-01-02 20:13 제작 회차부터, 피크르 15:12 채택·ops-bridge pickle.md):** 기준은 **최종 경량 mp4의 트루피크 ≤ -1.0 dBFS**(mix.wav 값이 아님). 위 loudnorm TP=-1.5를 거쳐도 AAC 인코딩 뒤 남한산성 -0.4·viking -0.6·tongue-map -0.2로 3편 연속 초과했고, tongue-map 소리에 loudnorm TP=-1.0만 다시 걸어도 AAC 128k 뒤 -0.5(클로드 실측 1/2 15:15)라 loudnorm만으로는 안 된다. 경량 인코딩 직후 `ffmpeg -i <경량>.mp4 -af ebur128=peak=true -f null -`로 잰 Peak가 -1.0 초과면 mix.wav에 `volume=0.6dB,aresample=192000,alimiter=limit=0.708:level=disabled:attack=0.1:release=50:asc=1,aresample=48000`을 걸어 다시 합치고(같은 실측: 트루피크 -2.2~-2.3, 음량 -15.1~-15.2 LUFS), 음량이 -14±0.5 밖이면 volume 값을 0.5dB씩 올려 두 조건을 같이 맞춘다. LOG에 '최종 LUFS <값>·최종 TP <값>' 2값을 경량 mp4 실측으로 함께 적는다(리미터를 건 회차는 '리미터 적용'도 표기 — 피크르 16:12 인계).
 
 ## 9. 합치기·검수·경량화
-- concat → mix.wav 결합 → 프레임 수, ebur128(-17±0.5), 18장 시트 확인.
+- concat → mix.wav 결합 → 프레임 수, ebur128(-14±0.5, 2026-11-23 변경 기준·최종 경량 mp4로 확인), 18장 시트 확인.
 - 경량: `ffmpeg -i full.mp4 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart <날짜>_<slug>.mp4`
 
 ## 10. 저장소에 올리기
