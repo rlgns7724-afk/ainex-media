@@ -91,7 +91,7 @@
 혀 지도, 단맛은 혀끝이라고요? 교과서 속 그 그림, 시작은 그래프 한 장이었어요. 여러분, 혀끝에 설탕, 소금, 뭐부터 올릴래요? #혀지도 #미각 #과학 #반전 #알고보면다른과학
 ```
 
-### 3. 2027-01-02_eiffel-tower-antenna.mp4
+### 4. 2027-01-02_eiffel-tower-antenna.mp4
 
 - 공개 예정: 2027-01-03 21:00 KST 가안 (⑤ 규칙: 1/3 12:00 tongue-map 실제 완료 시각+6시간 이후, 1/3 2/2편)
 - 영상 링크: https://raw.githubusercontent.com/rlgns7724-afk/ainex-media/main/videos/2027-01-02_eiffel-tower-antenna.mp4
